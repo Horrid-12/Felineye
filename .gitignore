@@ -60,6 +60,11 @@ backend/tests/fixtures/breed-validation/images/
 backend/tests/fixtures/breed-validation/report.json
 # Breed dataset candidates (images gitignored; manifest tracked for provenance)
 backend/datasets/breed-v1/images/
+# Frozen audit snapshots carry copies of the same licensed images; the frozen
+# manifest, checksums and reports are tracked, the bytes stay out of git.
+backend/datasets/frozen/*/images/
+# Experimental head checkpoints (config/metrics are tracked; binaries are not)
+backend/experiments/*/model.npz
 backend/datasets/breed-v1/progress.json
 backend/datasets/breed-v1/pilot_summary.json
 backend/datasets/breed-v1/review_gallery*.html

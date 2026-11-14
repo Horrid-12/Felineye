@@ -1,0 +1,795 @@
+{
+  "freeze_version": "breed-v1-freeze-2026-11-14",
+  "generated_at": "2026-11-14T10:07:22Z",
+  "total_records": 70,
+  "class_imbalance": {
+    "counts": {
+      "manx": 9,
+      "norwegian-forest-cat": 16,
+      "siamese": 4,
+      "siberian": 24,
+      "tonkinese": 17
+    },
+    "total": 70,
+    "breeds": 5,
+    "smallest": 4,
+    "largest": 24,
+    "imbalance_ratio": 6.0
+  },
+  "per_breed": {
+    "manx": {
+      "images": 9,
+      "groups": 9,
+      "resolution_buckets": {
+        "400_799": 7,
+        "800_999": 2
+      },
+      "greyscale_by_pixels": 0,
+      "reviewer_counts": {
+        "1": 9
+      },
+      "collector_quality_flags": {}
+    },
+    "norwegian-forest-cat": {
+      "images": 16,
+      "groups": 15,
+      "resolution_buckets": {
+        "400_799": 12,
+        "800_999": 4
+      },
+      "greyscale_by_pixels": 0,
+      "reviewer_counts": {
+        "1": 16
+      },
+      "collector_quality_flags": {
+        "greyscale": 2
+      }
+    },
+    "siamese": {
+      "images": 4,
+      "groups": 4,
+      "resolution_buckets": {
+        "400_799": 1,
+        "800_999": 3
+      },
+      "greyscale_by_pixels": 0,
+      "reviewer_counts": {
+        "1": 4
+      },
+      "collector_quality_flags": {}
+    },
+    "siberian": {
+      "images": 24,
+      "groups": 23,
+      "resolution_buckets": {
+        "400_799": 11,
+        "800_999": 13
+      },
+      "greyscale_by_pixels": 0,
+      "reviewer_counts": {
+        "1": 24
+      },
+      "collector_quality_flags": {}
+    },
+    "tonkinese": {
+      "images": 17,
+      "groups": 16,
+      "resolution_buckets": {
+        "800_999": 5,
+        "400_799": 12
+      },
+      "greyscale_by_pixels": 0,
+      "reviewer_counts": {
+        "1": 17
+      },
+      "collector_quality_flags": {}
+    }
+  },
+  "resolution": {
+    "buckets": {
+      "400_799": 43,
+      "800_999": 27
+    },
+    "width_min": 500,
+    "width_max": 960,
+    "height_min": 408,
+    "height_max": 1603,
+    "aspect_ratio_min": 0.599,
+    "aspect_ratio_max": 1.701,
+    "below_400_short_side": 0
+  },
+  "duplicates": {
+    "exact": [],
+    "exact_duplicate_rows": 0,
+    "near_duplicate_pairs": [
+      {
+        "distance": 6,
+        "left": "05b0e79f30e50ef5c33490315d2dc0e640b83caf68b5c297084276bf8afa841e",
+        "right": "58217d2aa852502bcdf9d881c76ed2ed63e6a5a497aec00a5c0c3b94542ef890",
+        "left_title": "File:Gatto Siberiano cuccioli (cropped).JPG",
+        "right_title": "File:Gatto Siberiano cuccioli.JPG",
+        "same_breed": true
+      },
+      {
+        "distance": 10,
+        "left": "8ab1255df584504b74ab5b4cdeaacc358e6e99139701fee8940982ea81cfa91c",
+        "right": "b5a3b5eee10b3b24a855d9f4d7ad6c510fa0dda0bc5198259ed00b215631b7a0",
+        "left_title": "File:BlackNorwegianForestCatWinter.jpg",
+        "right_title": "File:BlackNorwegianForestCatWinter (2009; cropped 2023).jpg",
+        "same_breed": true
+      }
+    ],
+    "near_duplicate_rows": 3,
+    "groups": [
+      {
+        "group_id": "grp-10d39fbd2fa5",
+        "size": 2,
+        "breed_ids": [
+          "norwegian-forest-cat"
+        ],
+        "ids": [
+          "8ab1255df584504b74ab5b4cdeaacc358e6e99139701fee8940982ea81cfa91c",
+          "b5a3b5eee10b3b24a855d9f4d7ad6c510fa0dda0bc5198259ed00b215631b7a0"
+        ],
+        "titles": [
+          "File:BlackNorwegianForestCatWinter (2009; cropped 2023).jpg",
+          "File:BlackNorwegianForestCatWinter.jpg"
+        ],
+        "authors": [
+          "Don Williams (talk) / Don Williams at en.wikipedia"
+        ],
+        "mixed_breed": false,
+        "relations": [
+          "near_duplicate",
+          "same_title_author"
+        ],
+        "phash_distance_min": 10
+      },
+      {
+        "group_id": "grp-6bc8e3c7adb9",
+        "size": 2,
+        "breed_ids": [
+          "tonkinese"
+        ],
+        "ids": [
+          "0f624c47ab52eeee06c119e76aae2156d91e790d1fd0cf35108d018e3b60a280",
+          "f40821a79a59ef944bd312e3d0d3cd7f770fab82e521120106257993877d4e3f"
+        ],
+        "titles": [
+          "File:Eoleet Arcadia (2010; cropped 2026).jpg",
+          "File:Eoleet Arcadia.jpg"
+        ],
+        "authors": [
+          "Edenvane Chatterie de l'ESprit d'Edenvane"
+        ],
+        "mixed_breed": false,
+        "relations": [
+          "same_title_author"
+        ],
+        "phash_distance_min": null
+      },
+      {
+        "group_id": "grp-b9ebbbd0366d",
+        "size": 2,
+        "breed_ids": [
+          "siberian"
+        ],
+        "ids": [
+          "05b0e79f30e50ef5c33490315d2dc0e640b83caf68b5c297084276bf8afa841e",
+          "58217d2aa852502bcdf9d881c76ed2ed63e6a5a497aec00a5c0c3b94542ef890"
+        ],
+        "titles": [
+          "File:Gatto Siberiano cuccioli (cropped).JPG",
+          "File:Gatto Siberiano cuccioli.JPG"
+        ],
+        "authors": [
+          "Gatto Siberiano Murmur's"
+        ],
+        "mixed_breed": false,
+        "relations": [
+          "near_duplicate",
+          "same_title_author"
+        ],
+        "phash_distance_min": 6
+      }
+    ],
+    "group_count": 67,
+    "singleton_count": 64,
+    "mixed_breed_groups": 0
+  },
+  "quality": {
+    "collector_flags": {
+      "greyscale": 2
+    },
+    "greyscale_by_pixels": 0,
+    "smallest_file_bytes": 21111,
+    "largest_file_bytes": 6946252,
+    "manifest_mismatches": [
+      {
+        "id": "2e996bca15c3727d2accc365fb6efde2128a33f7d4cff5cf16b8ae0c75a63b8a",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2448,
+          3264
+        ],
+        "actual": [
+          960,
+          1280
+        ]
+      },
+      {
+        "id": "4522c6519ca1c81a44fead4f976dedc0e2a94d0acf0ad0de6142cc25f484a578",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          3264,
+          2448
+        ],
+        "actual": [
+          960,
+          720
+        ]
+      },
+      {
+        "id": "87553f51d25ca67572ae070ba5641cbee9a7a788151e23dc959e52d4449b423c",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1600,
+          1200
+        ],
+        "actual": [
+          960,
+          720
+        ]
+      },
+      {
+        "id": "bf8b15af2c892b3ff88b5a2947c8f73fd038c6ebded6cf1e89ba5201be27641a",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2448,
+          3264
+        ],
+        "actual": [
+          960,
+          1280
+        ]
+      },
+      {
+        "id": "1c2d5d8f0bc8f9aadbd2f399887343a001e941e2f5ec229d18a9491218b77db3",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          4608,
+          3456
+        ],
+        "actual": [
+          960,
+          720
+        ]
+      },
+      {
+        "id": "23ed6312d9f3c6a9c3edd956450cf55ff74afb4c9caf998dd715d0c52d52622f",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          972,
+          648
+        ],
+        "actual": [
+          960,
+          640
+        ]
+      },
+      {
+        "id": "29c43e9c7df118d07fcf5c36daca1b3fd5f551277398849434c8af1ffffdf68d",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          3931,
+          2775
+        ],
+        "actual": [
+          960,
+          678
+        ]
+      },
+      {
+        "id": "371f04b0159b15a1feeac4da4e60a8488f3c359b05eaf2ed02e33584c27c9dc3",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2000,
+          3008
+        ],
+        "actual": [
+          960,
+          1444
+        ]
+      },
+      {
+        "id": "4ed8c54c0c6a35cdd86c11cf90b4bf7811345b18989a9cb2794098acc1f8ad57",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          3008,
+          2000
+        ],
+        "actual": [
+          960,
+          638
+        ]
+      },
+      {
+        "id": "5ec7b62962fd90a2fd608b534aa93666469ac1cb614a8104876d73f671ecdd73",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          5616,
+          3744
+        ],
+        "actual": [
+          960,
+          640
+        ]
+      },
+      {
+        "id": "78efec70995e415946e94a778bf4530588df4541ace6a5e2155f99e97ad78d58",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1729,
+          1296
+        ],
+        "actual": [
+          960,
+          720
+        ]
+      },
+      {
+        "id": "875a715aeae1facf44e6b8f0a3a42f1735e1266ff8404b758b17c0f7e3174738",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1635,
+          1234
+        ],
+        "actual": [
+          960,
+          725
+        ]
+      },
+      {
+        "id": "8ab1255df584504b74ab5b4cdeaacc358e6e99139701fee8940982ea81cfa91c",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1000,
+          800
+        ],
+        "actual": [
+          960,
+          768
+        ]
+      },
+      {
+        "id": "8ff4004029e6413b6bd49a3427f133f25a826eae200a36ba463e8bbe4c68cb0f",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1259,
+          1579
+        ],
+        "actual": [
+          960,
+          1204
+        ]
+      },
+      {
+        "id": "b32d979702945f63e516a120ddf28dc5b6e9c95bfebacdba57e245c89cc43943",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          3008,
+          2000
+        ],
+        "actual": [
+          960,
+          638
+        ]
+      },
+      {
+        "id": "c9b1d6dd8329dece08ee184455ff4c821e97c3da605f16e3aa3cf60d3bb95251",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          3008,
+          2000
+        ],
+        "actual": [
+          960,
+          638
+        ]
+      },
+      {
+        "id": "e06180da916f598f6b0668646068237db8c0ede8a93e1ee6c726dfa0451d50dd",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2000,
+          3008
+        ],
+        "actual": [
+          960,
+          1444
+        ]
+      },
+      {
+        "id": "1a94dfa471785dcd7b99ed176edd0c511f7e451368fd093d83982ffb2a6b4f30",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          3515,
+          2458
+        ],
+        "actual": [
+          960,
+          671
+        ]
+      },
+      {
+        "id": "86bfbc7e429b25a7200b9d9ab2654e342a5af1597427435420e423d0593b8333",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1937,
+          2582
+        ],
+        "actual": [
+          960,
+          1280
+        ]
+      },
+      {
+        "id": "8c59eabb0f9fa3c904c3ff37017061f1039a465c93349b72f298a448f2a421eb",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1811,
+          3024
+        ],
+        "actual": [
+          960,
+          1603
+        ]
+      },
+      {
+        "id": "946805e4174fc50abdfa40354ff34fe7a7f38b5b61a38ed7677327e2047d7ab0",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1536,
+          2048
+        ],
+        "actual": [
+          960,
+          1280
+        ]
+      },
+      {
+        "id": "098d2c95875e557e205a1ec74f43271d786c02a192ece75078d9fbca2877b15e",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          3479,
+          2549
+        ],
+        "actual": [
+          960,
+          703
+        ]
+      },
+      {
+        "id": "0db076252452eb8c8781e379bb36739bb5fa3cb8fdf384be08903947092f0a0a",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          3608,
+          5192
+        ],
+        "actual": [
+          960,
+          1381
+        ]
+      },
+      {
+        "id": "2b01a7935bf881d10dd55ba055622201f4b38f8a49af8f5367055e2f9f7ab35f",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          3612,
+          4816
+        ],
+        "actual": [
+          960,
+          1280
+        ]
+      },
+      {
+        "id": "3fa371c3b7951c049b127837c80eac8fed9e8706eea1f842c5c06e429423d5ba",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2900,
+          4000
+        ],
+        "actual": [
+          960,
+          1324
+        ]
+      },
+      {
+        "id": "670e0ecfa036e28d5a3424125b2f219d20ddda886002c486c5fb2a23936d8c0d",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1058,
+          1133
+        ],
+        "actual": [
+          960,
+          1028
+        ]
+      },
+      {
+        "id": "8dbac2c6ddd697f9c142ca4fa067a6f9bd2a454c1aee4d488338a6d005ddcb63",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2908,
+          3076
+        ],
+        "actual": [
+          960,
+          1015
+        ]
+      },
+      {
+        "id": "a13ecd821e56edb98eeb4cca0339e1d52f15add202c7f4f2c3bcc95a53955d8c",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1109,
+          1622
+        ],
+        "actual": [
+          960,
+          1404
+        ]
+      },
+      {
+        "id": "abc07ad99cf15cb20ec1c0f76e416947917794ab3da5595f01579071e6ee6f01",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1000,
+          667
+        ],
+        "actual": [
+          960,
+          640
+        ]
+      },
+      {
+        "id": "bddee2f8c021fb8b824cfa660098e1dfd0bcb2699a5ace673034e8b811654c30",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1220,
+          1830
+        ],
+        "actual": [
+          960,
+          1440
+        ]
+      },
+      {
+        "id": "c180a33f3b040dbee5a7a7f35bd3d4f81f2620959e6f82c9e8ca88d4cdaabcc2",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2496,
+          2801
+        ],
+        "actual": [
+          960,
+          1077
+        ]
+      },
+      {
+        "id": "ccfc3818dc21c8b89046f29d03480cd4c81d6b6fadd0f6bb5aaf5e73ba4867d1",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2900,
+          4000
+        ],
+        "actual": [
+          960,
+          1324
+        ]
+      },
+      {
+        "id": "eed8d3d1e3cced833e72c20cd933176b5424b1206f022ba20c7cb66373098316",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1536,
+          1803
+        ],
+        "actual": [
+          960,
+          1127
+        ]
+      },
+      {
+        "id": "ffc0b97a62fbe6edccce4fc551bd20fb7ad91b3ed90d4c7b953c7004ac8d1319",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2800,
+          4300
+        ],
+        "actual": [
+          960,
+          1474
+        ]
+      },
+      {
+        "id": "07502eb60d263174558811b00b8b6802d2f28c8e9b6d542ca33726aebe0e35e7",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2676,
+          2304
+        ],
+        "actual": [
+          960,
+          827
+        ]
+      },
+      {
+        "id": "12f6c44b5b189bbeca7da7abb24b1067637c012d7398fd78e89a72d6bc62d8db",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1200,
+          1220
+        ],
+        "actual": [
+          960,
+          976
+        ]
+      },
+      {
+        "id": "41ad3bdbc423459a7ba9f2bbc7dc261aff2881e0793107289e70729f256bdb97",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1600,
+          1200
+        ],
+        "actual": [
+          960,
+          720
+        ]
+      },
+      {
+        "id": "5b0311ada11b1b32b26b42bebca0978de57ed1bb0ed73d071c411d6d87cbe2f0",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1600,
+          1200
+        ],
+        "actual": [
+          960,
+          720
+        ]
+      },
+      {
+        "id": "7e83930f43cada86de0ce751fcd2bc0bcdf1371dee9824f8db1d15f2551e4d23",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1053,
+          1029
+        ],
+        "actual": [
+          960,
+          938
+        ]
+      },
+      {
+        "id": "98c1897e56bc6d01cc328af958285b12a56ca3f1f237a60d857c6a3bee9836d2",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2645,
+          2645
+        ],
+        "actual": [
+          960,
+          960
+        ]
+      },
+      {
+        "id": "a6905cedef53fbe3f9d648c61e15f8ceba9a6da39148ce0d35ce53f1f3aaccbc",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1200,
+          800
+        ],
+        "actual": [
+          960,
+          640
+        ]
+      },
+      {
+        "id": "d21abfeab1edcf0a319c93032b05bd9fd9ef05a20a8e2cf4a1809c1c788fdb25",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1608,
+          2608
+        ],
+        "actual": [
+          960,
+          1557
+        ]
+      },
+      {
+        "id": "d9a0713bf146efb851cb5089fcd6a55038719c4b50a8953deccf6ea5cc28ceb3",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          2592,
+          1944
+        ],
+        "actual": [
+          960,
+          720
+        ]
+      },
+      {
+        "id": "f40821a79a59ef944bd312e3d0d3cd7f770fab82e521120106257993877d4e3f",
+        "reason": "dimension_mismatch",
+        "manifest": [
+          1100,
+          750
+        ],
+        "actual": [
+          960,
+          655
+        ]
+      }
+    ]
+  },
+  "labels": {
+    "single_reviewer_records": 70,
+    "verified_by": {
+      "Howwid": 70
+    },
+    "label_confidence": {
+      "verified": 70
+    },
+    "review_status": {
+      "verified": 70
+    },
+    "confusable_pairs": [
+      [
+        "siamese",
+        "tonkinese"
+      ],
+      [
+        "siberian",
+        "norwegian-forest-cat"
+      ],
+      [
+        "manx",
+        "japanese-bobtail"
+      ]
+    ],
+    "note": "Commons category membership is a weak label. Every row has one human approval; no pedigree or microchip evidence exists. Cross-breed confusions remain possible even for verified rows."
+  },
+  "provenance": {
+    "sources": {
+      "wikimedia-commons": 70
+    },
+    "licenses": {
+      "CC BY 2.0": 9,
+      "CC BY 3.0": 8,
+      "CC BY 4.0": 1,
+      "CC BY-SA 2.0": 9,
+      "CC BY-SA 2.0 de": 1,
+      "CC BY-SA 3.0": 15,
+      "CC BY-SA 4.0": 20,
+      "CC0": 3,
+      "Public domain": 4
+    },
+    "non_commercial_licenses": [],
+    "missing_license_url": 70,
+    "missing_description_url": 0,
+    "missing_author": 0,
+    "attribution_not_required": 0,
+    "distinct_authors": 46,
+    "note": "All rows are Wikimedia Commons files with a description page and a named author. license_url is not stored by the collector, so the licence string is the recorded evidence; verify at the description page before redistribution."
+  },
+  "limitations": [
+    "Five breeds only; all other CFA breeds are absent.",
+    "One human reviewer per row; no inter-reviewer agreement estimate.",
+    "The label is Commons category membership plus a visual review, not pedigree.",
+    "There is no individual_id field; same-cat grouping is inferred from hashes, pHash, title and author.",
+    "Scores from the production breed classifier are uncalibrated softmax values."
+  ]
+}

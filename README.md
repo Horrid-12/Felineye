@@ -287,6 +287,10 @@ npm run build --prefix frontend      # tsc -b && vite build
 - [Taskflow](Documentation/Taskflow.md) — living roadmap with phase status, completed work, and next priorities.
 - [Identification Model](Documentation/Identification-Model.md) — real model setup, response contract, verification record, and limitations.
 - [Breed Validation](Documentation/Breed-Validation.md) — real-photo breed coverage report behind the `BREED_MIN_CONFIDENCE` / `BREED_MIN_MARGIN` thresholds.
+- [Breed Training Readiness](Documentation/Breed-Training-Readiness-Audit.md) — frozen 70-image snapshot, duplicate/quality/label audit, and the limits of the current collection.
+- [Breed Split Feasibility](Documentation/Breed-Split-Feasibility.md) — why no independent test set exists at 70 images and the grouped-CV alternative.
+- [Breed Baseline Evaluation](Documentation/Breed-Baseline-Evaluation.md) — shipped classifier on the frozen eligible set: 14.3% top-1, 0/9 asserted correct, no tuning.
+- [Breed Experiment Results](Documentation/Breed-Experiment-Results.md) — isolated frozen-encoder pilot, grouped-CV results and the data-collection recommendation.
 - `Documentation/Decisions.md` and `AGENTS.md` — decision log and repo-specific guidance for coding agents. These files are gitignored and local-only; they are not published to GitHub.
 
 ---

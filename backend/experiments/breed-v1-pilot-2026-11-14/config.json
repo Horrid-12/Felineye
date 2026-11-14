@@ -1,0 +1,51 @@
+{
+  "experiment_id": "breed-v1-pilot-2026-11-14",
+  "created_at": "2026-11-14T10:08:32Z",
+  "dataset_version": "breed-v1-freeze-2026-11-14",
+  "dataset_records": 70,
+  "dataset_groups": 67,
+  "class_counts": {
+    "manx": 9,
+    "norwegian-forest-cat": 16,
+    "siamese": 4,
+    "siberian": 24,
+    "tonkinese": 17
+  },
+  "encoder": {
+    "name": "BioCLIP ViT-B/16 vision (ONNX)",
+    "path": "D:/Software/Felineye/backend/models/bioclip_vit_b16_vision.onnx",
+    "embedding_dim": 512,
+    "frozen": true
+  },
+  "head": {
+    "type": "multinomial_logistic_regression",
+    "l2": 0.01,
+    "optimizer": "adam",
+    "learning_rate": 0.02,
+    "steps": 600,
+    "class_balanced": true
+  },
+  "augmentation": {
+    "train_views": [
+      "full",
+      "flip",
+      "center_085",
+      "center_070"
+    ],
+    "eval_views": [
+      "full",
+      "flip"
+    ],
+    "label_preserving": true,
+    "note": "horizontal flip and centre crops only; no rotation, colour or occlusion"
+  },
+  "seed": 20261114,
+  "cv": {
+    "primary": "5-fold grouped stratified",
+    "secondary": "leave-one-group-out",
+    "grouping": "exact SHA-256 + pHash <= 10 + same title/author",
+    "group_by_author": false
+  },
+  "smoke_test": false,
+  "production_impact": "none; separate checkpoint under backend/experiments/"
+}

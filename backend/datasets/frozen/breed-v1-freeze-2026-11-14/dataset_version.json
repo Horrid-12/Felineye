@@ -1,0 +1,29 @@
+{
+  "version": "breed-v1-freeze-2026-11-14",
+  "created_at": "2026-11-14T09:53:32Z",
+  "frozen_from": "D:/Software/Felineye/backend/datasets/breed-v1",
+  "eligible_rule": "training_eligibility(asset_type, review_status) is true",
+  "record_count": 70,
+  "by_breed": {
+    "manx": 9,
+    "norwegian-forest-cat": 16,
+    "siamese": 4,
+    "siberian": 24,
+    "tonkinese": 17
+  },
+  "source_file_sha256": {
+    "manifest.jsonl": "c4106f51485f69cef97e2bd2171a886aa2e8b871284948485eb1fc3237a19e92",
+    "reviews.jsonl": "5cc83719e3ad31d1e6d402f11d92efff6044c36b04203d03b33c3e25b735e224",
+    "asset_types.jsonl": "3bd2173039563310d38a42e32f83eab70bf72305c96e9afc64a164cc00d9d3d7",
+    "quality_audit.json": "d415ad5595ef306c205ae856988eaf826fefdac7ad2022e246f18887ce62bacc"
+  },
+  "image_checksums": "checksums.sha256",
+  "schema_files": {
+    "manifest": "manifest.jsonl",
+    "reviews": "reviews.jsonl",
+    "asset_types": "asset_types.jsonl",
+    "provenance": "provenance.json",
+    "identification_evidence": "identification_evidence.json"
+  },
+  "notes": "Immutable audit snapshot. The source dataset continues to evolve; this directory is never updated in place. Re-run the freeze script with a new version string to snapshot a later state."
+}
