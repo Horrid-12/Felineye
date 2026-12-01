@@ -1,11 +1,11 @@
 # Reviewer Roster
 
-**Date:** 2026-11-11 · **Status:** Handles registered; sessions disabled until secrets are configured.
+**Date:** 2026-11-11 (updated 2026-12-01) · **Status:** Handles registered; sessions require a configured secret. **One reviewer decides by default** (`REVIEW_APPROVALS_REQUIRED=1`); set `2` for dual verification.
 
 | Handle         | Role                                    | Rationale                                                                                    |
 | -------------- | --------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `reviewer-a` | **Primary reviewer (operator)**   | Owner/approver of the 125 pilot candidates; sign in via Dataset Review → handle             |
-| `reviewer-b` | **Second reviewer (independent)** | Must be a human other than approval author; required for verification (2 distinct approvals) |
+| `reviewer-a` | **Primary reviewer (operator)**   | Owner/approver of the pilot candidates; sign in via Dataset Review → handle                  |
+| `reviewer-b` | **Second reviewer (optional)**    | Required only when `REVIEW_APPROVALS_REQUIRED=2`; also the independent voice for contested rows |
 | `reviewer-c` | **Reserve**                       | Available for contested tie-input (never auto-resolves)                                      |
 
 ## Configuration (backend env, never committed)
@@ -14,6 +14,7 @@
 $env:REVIEWER_NAMES="reviewer-a,reviewer-b,reviewer-c"
 $env:REVIEWER_SESSION_SECRET="<generated 32-byte hex secret, rotated per season>"
 $env:DATASET_ROOT="D:\Software\Felineye\backend\datasets\breed-v1"
+$env:REVIEW_APPROVALS_REQUIRED="1"   # 1 = single reviewer decides; 2 = dual sign-off
 ```
 
 - Without a secret, `/api/dataset-review/login` returns **503** and the workspace cannot start — no anonymous reviews.
@@ -22,6 +23,6 @@ $env:DATASET_ROOT="D:\Software\Felineye\backend\datasets\breed-v1"
 
 ## Rules
 
-- The two approvals must come from **different handles** on different sessions.
+- With the default `REVIEW_APPROVALS_REQUIRED=1`, one reviewer's decision is final. Set `2` to require two **different handles** on different sessions.
 - No reviewer may edit another reviewer's row (append-only; reconciliation = new contested input, never silent overwrite).
 - Reject/ambiguous decisions always carry a reason; categories stay `candidates` until verified.

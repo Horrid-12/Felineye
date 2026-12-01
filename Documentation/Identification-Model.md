@@ -262,10 +262,10 @@ The frontend treats the server contract as authoritative and passes
 rewarded once; a different photo of an already-discovered species is logged as a
 `new_photo` with no XP; the same fingerprint is a `repeat_photo` no-op.
 
-## 6. Verification record (2026-10-25, updated 2026-11-04)
+## 6. Verification record (2026-10-25, updated 2026-12-01)
 
-Latest full run: **77 backend tests passed** (12 of them real-weight tests against
-the actual ONNX files), **36 frontend tests passed**, and `npm run build --prefix
+Latest full run: **146 backend tests passed** (12 of them real-weight tests against
+the actual ONNX files), **61 frontend tests passed**, and `npm run build --prefix
 frontend` succeeded. The mocked and real-model suites are reported separately
 below because they prove different things.
 
@@ -341,7 +341,7 @@ and breed never changing XP. Mocked tests prove pipeline behaviour; they do
 - Top-1 accuracy across all 40 wild species on an independent, held-out dataset.
 - Breed accuracy across all 22 catalogue breeds on a held-out benchmark. A
   reproducible real-photo coverage check is in `Documentation/Breed-Validation.md`
-  (86 audited images, ~52% top-1, ~72% top-3); it is a small public-photo sample,
+  (86 audited images, 53.5% top-1, 75.6% top-3); it is a small public-photo sample,
   not a held-out benchmark.
 - Calibration of cosine similarities or breed softmax scores into probabilities.
 - Pedigree or registry verification. A breed estimate is visual similarity only.

@@ -25,11 +25,11 @@ Pilot breeds (schedule-critical, ≤2 usable each): Norwegian Forest Cat, Siames
 ## Issues found
 
 1. Direct Commons categories are far thinner than the audit assumed (Norwegian Forest 0 files, Siamese 17 members incl. diagrams, Manx/Siberian/Tonkinese 2–3). Without subcat recursion + search fallback the pilot would have produced ~6 candidates, not 125.
-2. `Tonkinese` search pollutes with historical "Tonkin/Tonk" non-cat results — title filter only partially guards; the two-reviewer pass must reject non-cat false positives.
+2. `Tonkinese` search pollutes with historical "Tonkin/Tonk" non-cat results — title filter only partially guards; the review pass must reject non-cat false positives.
 3. The three collect runs hit shell timeouts (slow API + conservative throttles) but are idempotent (resume/top-up with same command).
 
 ## Next actions (gated)
 
-1. Two-reviewer visual checklist pass on all 125 (Manx tail-visibility admission rule; Siamese specimen/multi-subject filename tokens).
+1. Review pass on all 125 (single reviewer by default; set `REVIEW_APPROVALS_REQUIRED=2` for dual sign-off) with the Manx tail-visibility rule and Siamese specimen/multi-subject filename tokens.
 2. Promote verified rows only to `train`/`val`; keep `test` canonical (existing 86 + new verified to 40/breed).
 3. Expand to remaining 17 breeds only after review sign-off; no training until 230/breed net-verified + leakage audit passes.

@@ -120,7 +120,7 @@ cd backend
 > Paths above (`backend\.venv\Scripts\...`) are Windows PowerShell. On Linux/macOS use `backend/.venv/bin/python` in their place.
 
 > [!IMPORTANT]
-> **Configuration is read from OS environment variables at import time.** `.env` is **not** loaded automatically (no `python-dotenv`, no `--env-file`), and CORS origins are currently hardcoded. Export variables in your shell or pass uvicorn flags. See `backend/.env.example` for the available names.
+> **Configuration is read at import time.** `backend/.env` **is** loaded by a manual parser in `backend/app/config.py` (existing process environment wins); restart the backend after editing it. CORS origins are still hardcoded. Export variables in your shell or write them to `backend/.env`. See `backend/.env.example` for common names and `backend/app/config.py` for the full set.
 
 #### Install the identification weights
 
@@ -196,6 +196,7 @@ Vite is preconfigured to reverse-proxy `/api` requests directly to `http://127.0
 | `GET` | `/api/taxa/{slug}` | Unified species, breed, or hybrid detail |
 | `GET` | `/api/observations` | Public feline observations with obscured conservation coordinates |
 | `GET` | `/api/collection/species` | Roster checklist, discovery badges, and rank tiers |
+| `GET/POST` | `/api/dataset-review/*` | Authenticated reviewer sessions, stats, gaps, candidates, images, and decisions |
 
 ---
 
@@ -270,7 +271,7 @@ Run all tests from the **repository root** (tests import `backend.app.*`):
 ```bash
 backend\.venv\Scripts\python.exe -m pytest backend/tests -q
 ```
-This covers image validation, all identification outcomes, breed acceptance/abstention, taxonomy filters, and API contracts. Twelve additional tests load the **real BioCLIP + ImageNet + breed weights** from `backend/tests/fixtures/`; they skip automatically when the gitignored weights are absent, so run the model setup first to exercise them.
+This covers image validation, all identification outcomes, breed acceptance/abstention, taxonomy filters, and API contracts. Twelve additional tests load the **real BioCLIP + ImageNet + breed weights** and their photographic fixtures; they skip automatically when the gitignored weights are absent, so run the model setup first to exercise them.
 
 ### Frontend Tests & Build
 ```bash
@@ -278,7 +279,7 @@ npm test --prefix frontend
 npm run build --prefix frontend      # tsc -b && vite build
 ```
 
-**Verified on 2026-11-12:** 134 backend tests passed (including the 12 real-weight tests), 61 frontend tests passed, and the production build succeeded.
+**Verified on 2026-12-01:** 146 backend tests passed (including the 12 real-weight tests), 61 frontend tests passed, and the production build succeeded.
 
 ---
 
@@ -302,5 +303,5 @@ npm run build --prefix frontend      # tsc -b && vite build
 - **Identification Models**: [BioCLIP](https://huggingface.co/imageomics/bioclip) (Imageomics Institute, MIT), [MobileNetV2-12](https://github.com/onnx/models) (ONNX Model Zoo, Apache-2.0), and [cat breed ViT](https://huggingface.co/dima806/cat_breed_image_detection) (dima806, Apache-2.0)
 - **Taxonomic Classification**: Kitchener et al. (2017) IUCN SSC Cat Specialist Group
 - **Observational Data**: [iNaturalist Network](https://www.inaturalist.org) (CC BY-NC 4.0)
-- **Taxonomic Backbone**: [GBIF](https://www.gbif.org)
+- **External Taxon Links**: [GBIF](https://www.gbif.org) (linked from species profiles; taxonomy itself follows CatSG 2017)
 - **Conservation Classifications**: [IUCN Red List](https://www.iucnredlist.org)

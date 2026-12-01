@@ -38,7 +38,7 @@ ones). Use `--gaps` to see how many eligible photos are still missing.
 - Relevance gate: Commons search fallback rows must name the breed in the file title, and titles naming vehicles/races/sports/memorials or a different breed (Cymric, bobtails) are dropped (`rejected_irrelevant`). Direct category and subcategory members keep the category hint but still drop irrelevant titles.
 - Category recursion to **two** subcategory levels + paginated Commons `filetype:bitmap` search fallback so thin categories don't starve (Norwegian Forest cats = 0 files + 1 subcat; Manx files most photos under `Black tabby Manx cats → Black blotched tabby Manx cats`). Artwork/culture subcategories are never entered. Listing limits are capped at the Commons maximum of 500 per response.
 
-**What this is not:** a labelling tool. Rows stay `candidates/unverified` with empty `reviewers` until the two-reviewer visual checklist pass. Do not promote to train/val/test splits from this script.
+**What this is not:** a labelling tool. Rows stay `candidates/unverified` with empty `reviewers` until a review pass (single reviewer by default; set `REVIEW_APPROVALS_REQUIRED=2` for dual sign-off). Do not promote to train/val/test splits from this script.
 
 ## Quality gates (round 2, added after batch 1)
 

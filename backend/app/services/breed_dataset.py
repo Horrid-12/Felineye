@@ -4,7 +4,7 @@ Reproducible, licence-safe Wikimedia Commons ingestion. Images land in
 ``backend/datasets/breed-v1/images/candidates/{breed_id}/{sha256}.jpg`` with
 ``split="candidates"``, ``label_confidence="unverified"``, ``reviewers=[]`` —
 never in a training split, never pedigree-claimed. Category membership is a
-weak retrieval hint only; labels stay unverified until the two-reviewer pass.
+weak retrieval hint only; labels stay unverified until the review pass.
 
 Pure stdlib + Pillow; the API runtime never imports this module.
 """

@@ -15,7 +15,7 @@
 
 Label mappings: `backend/app/data/cat_breed_labels.json` (48 classes → 22 CFA breeds + 10 generic + 16 unmapped). `backend/scripts/setup_identification_models.py` (`BREED_LABEL_MAP`) is the generator; `validate_breed_coverage.py` samples up to 4 Commons photos/breed + catalogue image, throttles 2.5 s/API call, skips logos/maps/artwork, requires ≥400×400.
 
-Validation pipeline: 95 raw → 7 human-audited exclusions → 88 → 2 SHA-256 duplicates dropped → **86 scored** (Breed-Validation.md: 53.5% top-1, 75.6% top-3, 100% precision @ 20.9% coverage at 0.90/0.10).
+Validation pipeline: 95 raw → 7 human-audited exclusions → 88 → 2 SHA-256 duplicates dropped → **86 scored** (Breed-Validation.md: 53.5% top-1, 75.6% top-3, 100% precision @ 20.9% coverage at the 0.90/0.10 benchmark gate).
 
 ## 2. Per-breed inventory (measured)
 
@@ -73,7 +73,7 @@ Baseline (TTA, 86 images; report.json + benchmark_ferdifdi.json):
 | Birman (3) | 1/3 | **1 wrong assert** (of 2 asserted) | Mean top 88% (overconfident wrong); Ragdoll→Birman×2. | **Genuine overconfidence failure** in the Ragdoll/Birman/Siamese cluster. |
 | Persian (5) | 3/5 | 2 correct | Errors → `American Bobtail`/`American Curl` unmapped ×2. Ferdifdi regressed to 2/5. | **Genuine**; Persian↔Exotic/Himalayan boundary. |
 | Ragdoll (5) | 3/5 | 3 asserted, 1 wrong | Ragdoll→Birman×2; earlier ~78%→85% with TTA. | **Genuine cluster confusion**, TTA helps but doesn't fix. |
-| Maine Coon (5) | **4/5 top-1** | **0 asserted** | Mean top score **39%** — ranking works, confidence fails the 0.90 floor. Siberian→Maine Coon×2 (reverse). | **Confidence/calibration failure**, not ranking. Lowest-risk fix (threshold/calibration) once more data arrives. |
+| Maine Coon (5) | **4/5 top-1** | **0 asserted** | Mean top score **39%** — ranking works, confidence fails the 0.80 floor. Siberian→Maine Coon×2 (reverse). | **Confidence/calibration failure**, not ranking. Lowest-risk fix (threshold/calibration) once more data arrives. |
 
 Pattern: Siamese/Balinese/Birman/Ragdoll/Persian form one long-haired pointy cluster; American Shorthair is a generic-coat sink; Maine Coon is a confidence sink. Ambiguity (Manx tail, Siamese mislabels) was already audited out — residual n=2 breeds cannot support any rate estimate (±50% per image).
 
