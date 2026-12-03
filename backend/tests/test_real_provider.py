@@ -128,6 +128,71 @@ def test_real_tiger_is_identified_as_tiger(real_pipeline: IdentificationPipeline
     assert result.feline_gate["top_label"] == "tiger"
 
 
+def test_real_african_leopard_is_identified_as_leopard(real_pipeline: IdentificationPipeline):
+    result = _identify(real_pipeline, "african-leopard")
+
+    assert result.status == IdentificationStatus.IDENTIFIED_WILD_SPECIES
+    assert result.top_candidate is not None
+    assert result.top_candidate.species_id == "panthera-pardus"
+    assert result.feline_gate is not None
+    assert result.feline_gate["feline_detected"] is True
+
+
+def test_real_jaguar_is_identified_as_jaguar(real_pipeline: IdentificationPipeline):
+    result = _identify(real_pipeline, "jaguar")
+
+    assert result.status == IdentificationStatus.IDENTIFIED_WILD_SPECIES
+    assert result.top_candidate is not None
+    assert result.top_candidate.species_id == "panthera-onca"
+    assert result.feline_gate is not None
+    assert result.feline_gate["feline_detected"] is True
+
+
+def test_real_melanistic_jaguar_still_passes_feline_detection(
+    real_pipeline: IdentificationPipeline,
+):
+    """A near-black jaguar must not be rejected as non-feline.
+
+    This photo is detected by both BioCLIP and the ImageNet gate today. The
+    melanistic *leopard* case below is the known regression gap.
+    """
+    result = _identify(real_pipeline, "melanistic-jaguar")
+
+    assert result.status != IdentificationStatus.NON_FELINE_DETECTED
+    assert result.feline_gate is not None
+    assert result.feline_gate["feline_detected"] is True
+    assert result.top_candidate is not None
+    assert result.top_candidate.species_id == "panthera-onca"
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Known detection gap: a clearly visible melanistic leopard is rejected "
+        "because the ImageNet gate has no dark-Panthera class and BioCLIP's "
+        "feline margin stays below 0.04. Remove this marker once the detector "
+        "fix lands; the expected outcome is abstention, not a forced species."
+    ),
+)
+def test_real_melanistic_leopard_passes_feline_detection(
+    real_pipeline: IdentificationPipeline,
+):
+    result = _identify(real_pipeline, "melanistic-leopard")
+
+    assert result.status != IdentificationStatus.NON_FELINE_DETECTED
+    assert result.feline_gate is not None
+    assert result.feline_gate["feline_detected"] is True
+
+
+def test_real_black_bear_is_not_a_feline(real_pipeline: IdentificationPipeline):
+    """Dark fur alone must not make a non-felid pass the gate."""
+    result = _identify(real_pipeline, "american-black-bear")
+
+    assert result.status == IdentificationStatus.NON_FELINE_DETECTED
+    assert result.top_candidate is None
+    assert result.is_discovery_eligible is False
+
+
 def test_real_ragdoll_is_domestic_cat_not_a_wildcat(real_pipeline: IdentificationPipeline):
     result = _identify(real_pipeline, "ragdoll")
 

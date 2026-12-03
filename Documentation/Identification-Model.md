@@ -358,6 +358,16 @@ and breed never changing XP. Mocked tests prove pipeline behaviour; they do
   black-footed cat, and Geoffroy's cat overlap visually and with domestic cats.
 - **Rosetted big cats** — snow leopard and clouded leopard can be confused with
   each other or with other rosetted cats.
+- **Melanistic felids (black panther)** — a clearly visible black leopard or jaguar
+  can be rejected as `non_feline_detected`. There is no object detector; BioCLIP and
+  the ImageNet gate classify the whole image. The gate has no melanistic *Panthera*
+  class and maps black coats to black bear, dogs, mongoose, warthog, sea lion, or
+  chimpanzee; BioCLIP's cat-minus-non-feline margin often stays below `0.04`. In a
+  33-image audit, 0/6 black leopards and 2/5 black jaguars cleared both detection
+  stages, versus 10/10 normally coloured leopards and jaguars. Threshold changes
+  were measured as unsafe. See `Documentation/Felid-Detection-Audit.md`. Melanism
+  is a coat variant of *Panthera pardus* or *Panthera onca*, never a separate
+  species or catalog taxon.
 - **Lynx genus** — the pipeline refuses to choose among Eurasian, Canada,
   Iberian, and bobcat when the top two candidates are both lynx.
 - **Domestic breeds** — a breed is never asserted from the species ranker. The

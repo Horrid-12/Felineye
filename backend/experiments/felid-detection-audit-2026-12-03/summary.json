@@ -1,0 +1,583 @@
+{
+  "n": 33,
+  "no_bounding_boxes": true,
+  "cohorts": {
+    "melanistic_leopard": {
+      "n": 6,
+      "statuses": {
+        "non_feline_detected": 5,
+        "unable_to_identify": 1
+      },
+      "non_feline_rate": 0.8333,
+      "conflict_rate": 0.1667,
+      "bioclip_margin_pass_rate": 0.1667,
+      "gate_detected_rate": 0.0,
+      "both_pass_rate": 0.0,
+      "species_similarity_pass_rate": 0.0,
+      "evidence_min": -0.0738,
+      "evidence_max": 0.0746,
+      "evidence_mean": 0.0025,
+      "gate_mass_min": 0.0002,
+      "gate_mass_max": 0.17,
+      "gate_mass_mean": 0.0408,
+      "top_cat_similarity_min": 0.2539,
+      "top_cat_similarity_max": 0.2986
+    },
+    "melanistic_jaguar": {
+      "n": 5,
+      "statuses": {
+        "identified_wild_species": 1,
+        "non_feline_detected": 2,
+        "unable_to_identify": 2
+      },
+      "non_feline_rate": 0.4,
+      "conflict_rate": 0.2,
+      "bioclip_margin_pass_rate": 0.6,
+      "gate_detected_rate": 0.4,
+      "both_pass_rate": 0.4,
+      "species_similarity_pass_rate": 0.2,
+      "evidence_min": 0.0251,
+      "evidence_max": 0.1527,
+      "evidence_mean": 0.0705,
+      "gate_mass_min": 0.0007,
+      "gate_mass_max": 1.0,
+      "gate_mass_mean": 0.4048,
+      "top_cat_similarity_min": 0.2321,
+      "top_cat_similarity_max": 0.3517
+    },
+    "normal_leopard": {
+      "n": 5,
+      "statuses": {
+        "identified_wild_species": 5
+      },
+      "non_feline_rate": 0.0,
+      "conflict_rate": 0.0,
+      "bioclip_margin_pass_rate": 1.0,
+      "gate_detected_rate": 1.0,
+      "both_pass_rate": 1.0,
+      "species_similarity_pass_rate": 1.0,
+      "evidence_min": 0.1095,
+      "evidence_max": 0.1337,
+      "evidence_mean": 0.1214,
+      "gate_mass_min": 0.9441,
+      "gate_mass_max": 1.0,
+      "gate_mass_mean": 0.9882,
+      "top_cat_similarity_min": 0.3424,
+      "top_cat_similarity_max": 0.3483
+    },
+    "normal_jaguar": {
+      "n": 5,
+      "statuses": {
+        "identified_wild_species": 5
+      },
+      "non_feline_rate": 0.0,
+      "conflict_rate": 0.0,
+      "bioclip_margin_pass_rate": 1.0,
+      "gate_detected_rate": 1.0,
+      "both_pass_rate": 1.0,
+      "species_similarity_pass_rate": 1.0,
+      "evidence_min": 0.1231,
+      "evidence_max": 0.1732,
+      "evidence_mean": 0.1498,
+      "gate_mass_min": 0.9998,
+      "gate_mass_max": 1.0,
+      "gate_mass_mean": 0.9999,
+      "top_cat_similarity_min": 0.3408,
+      "top_cat_similarity_max": 0.3611
+    },
+    "other_large_felid": {
+      "n": 6,
+      "statuses": {
+        "identified_domestic_cat": 1,
+        "identified_wild_species": 5
+      },
+      "non_feline_rate": 0.0,
+      "conflict_rate": 0.0,
+      "bioclip_margin_pass_rate": 1.0,
+      "gate_detected_rate": 1.0,
+      "both_pass_rate": 1.0,
+      "species_similarity_pass_rate": 1.0,
+      "evidence_min": 0.0615,
+      "evidence_max": 0.1556,
+      "evidence_mean": 0.1293,
+      "gate_mass_min": 0.9714,
+      "gate_mass_max": 1.0,
+      "gate_mass_mean": 0.9936,
+      "top_cat_similarity_min": 0.3467,
+      "top_cat_similarity_max": 0.3671
+    },
+    "negative_control": {
+      "n": 6,
+      "statuses": {
+        "non_feline_detected": 5,
+        "unable_to_identify": 1
+      },
+      "non_feline_rate": 0.8333,
+      "conflict_rate": 0.1667,
+      "bioclip_margin_pass_rate": 0.1667,
+      "gate_detected_rate": 0.0,
+      "both_pass_rate": 0.0,
+      "species_similarity_pass_rate": 0.0,
+      "evidence_min": -0.1734,
+      "evidence_max": 0.0651,
+      "evidence_mean": -0.0625,
+      "gate_mass_min": 0.0,
+      "gate_mass_max": 0.0005,
+      "gate_mass_mean": 0.0001,
+      "top_cat_similarity_min": 0.1825,
+      "top_cat_similarity_max": 0.2589
+    }
+  },
+  "threshold_sweep": {
+    "bioclip_+0.04": {
+      "melanistic_leopard": 0.1667,
+      "melanistic_jaguar": 0.6,
+      "negative_control": 0.1667
+    },
+    "bioclip_+0.03": {
+      "melanistic_leopard": 0.1667,
+      "melanistic_jaguar": 0.6,
+      "negative_control": 0.1667
+    },
+    "bioclip_+0.02": {
+      "melanistic_leopard": 0.3333,
+      "melanistic_jaguar": 1.0,
+      "negative_control": 0.1667
+    },
+    "bioclip_+0.01": {
+      "melanistic_leopard": 0.5,
+      "melanistic_jaguar": 1.0,
+      "negative_control": 0.1667
+    },
+    "bioclip_+0.00": {
+      "melanistic_leopard": 0.5,
+      "melanistic_jaguar": 1.0,
+      "negative_control": 0.1667
+    },
+    "bioclip_-0.01": {
+      "melanistic_leopard": 0.6667,
+      "melanistic_jaguar": 1.0,
+      "negative_control": 0.1667
+    },
+    "gate_0.2": {
+      "melanistic_leopard": 0.0,
+      "melanistic_jaguar": 0.4,
+      "negative_control": 0.0
+    },
+    "gate_0.1": {
+      "melanistic_leopard": 0.1667,
+      "melanistic_jaguar": 0.4,
+      "negative_control": 0.0
+    },
+    "gate_0.05": {
+      "melanistic_leopard": 0.1667,
+      "melanistic_jaguar": 0.4,
+      "negative_control": 0.0
+    },
+    "gate_0.03": {
+      "melanistic_leopard": 0.5,
+      "melanistic_jaguar": 0.4,
+      "negative_control": 0.0
+    },
+    "gate_0.02": {
+      "melanistic_leopard": 0.5,
+      "melanistic_jaguar": 0.4,
+      "negative_control": 0.0
+    },
+    "gate_0.01": {
+      "melanistic_leopard": 0.5,
+      "melanistic_jaguar": 0.6,
+      "negative_control": 0.0
+    },
+    "gate_0.001": {
+      "melanistic_leopard": 0.8333,
+      "melanistic_jaguar": 0.8,
+      "negative_control": 0.0
+    },
+    "gate_0.0001": {
+      "melanistic_leopard": 1.0,
+      "melanistic_jaguar": 1.0,
+      "negative_control": 0.3333
+    }
+  },
+  "false_negatives": [
+    {
+      "file": "melanistic_leopard_01.jpg",
+      "label": "melanistic_leopard",
+      "status": "non_feline_detected",
+      "bioclip_evidence": 0.0218,
+      "bioclip_top_cat": "panthera-pardus",
+      "bioclip_top_cat_similarity": 0.270143,
+      "bioclip_top_non_feline": "Crocodile",
+      "gate_top_label": "mongoose",
+      "gate_top_probability": 0.175729,
+      "gate_feline_mass": 0.005256,
+      "gate_top8": [
+        {
+          "label": "mongoose",
+          "score": 0.175729,
+          "is_felid": false
+        },
+        {
+          "label": "Komodo dragon",
+          "score": 0.153479,
+          "is_felid": false
+        },
+        {
+          "label": "warthog",
+          "score": 0.108439,
+          "is_felid": false
+        },
+        {
+          "label": "water buffalo",
+          "score": 0.085014,
+          "is_felid": false
+        },
+        {
+          "label": "common iguana",
+          "score": 0.079256,
+          "is_felid": false
+        },
+        {
+          "label": "Staffordshire bullterrier",
+          "score": 0.074964,
+          "is_felid": false
+        },
+        {
+          "label": "Indian elephant",
+          "score": 0.049274,
+          "is_felid": false
+        },
+        {
+          "label": "wombat",
+          "score": 0.027956,
+          "is_felid": false
+        }
+      ]
+    },
+    {
+      "file": "melanistic_leopard_03.jpg",
+      "label": "melanistic_leopard",
+      "status": "non_feline_detected",
+      "bioclip_evidence": -0.0046,
+      "bioclip_top_cat": "panthera-pardus",
+      "bioclip_top_cat_similarity": 0.261067,
+      "bioclip_top_non_feline": "Dog",
+      "gate_top_label": "Gordon setter",
+      "gate_top_probability": 0.591506,
+      "gate_feline_mass": 0.000231,
+      "gate_top8": [
+        {
+          "label": "Gordon setter",
+          "score": 0.591506,
+          "is_felid": false
+        },
+        {
+          "label": "flat-coated retriever",
+          "score": 0.135852,
+          "is_felid": false
+        },
+        {
+          "label": "giant schnauzer",
+          "score": 0.067241,
+          "is_felid": false
+        },
+        {
+          "label": "Labrador retriever",
+          "score": 0.039193,
+          "is_felid": false
+        },
+        {
+          "label": "black-and-tan coonhound",
+          "score": 0.018346,
+          "is_felid": false
+        },
+        {
+          "label": "groenendael",
+          "score": 0.01504,
+          "is_felid": false
+        },
+        {
+          "label": "Rottweiler",
+          "score": 0.013396,
+          "is_felid": false
+        },
+        {
+          "label": "briard",
+          "score": 0.013177,
+          "is_felid": false
+        }
+      ]
+    },
+    {
+      "file": "melanistic_leopard_04.jpg",
+      "label": "melanistic_leopard",
+      "status": "non_feline_detected",
+      "bioclip_evidence": -0.0738,
+      "bioclip_top_cat": "puma-concolor",
+      "bioclip_top_cat_similarity": 0.253882,
+      "bioclip_top_non_feline": "Dog",
+      "gate_top_label": "sea lion",
+      "gate_top_probability": 0.210907,
+      "gate_feline_mass": 0.170003,
+      "gate_top8": [
+        {
+          "label": "sea lion",
+          "score": 0.210907,
+          "is_felid": false
+        },
+        {
+          "label": "mink",
+          "score": 0.1203,
+          "is_felid": false
+        },
+        {
+          "label": "leopard",
+          "score": 0.084167,
+          "is_felid": true
+        },
+        {
+          "label": "Staffordshire bullterrier",
+          "score": 0.053748,
+          "is_felid": false
+        },
+        {
+          "label": "otter",
+          "score": 0.046042,
+          "is_felid": false
+        },
+        {
+          "label": "American black bear",
+          "score": 0.038749,
+          "is_felid": false
+        },
+        {
+          "label": "weasel",
+          "score": 0.033635,
+          "is_felid": false
+        },
+        {
+          "label": "beaver",
+          "score": 0.030874,
+          "is_felid": false
+        }
+      ]
+    },
+    {
+      "file": "melanistic_leopard_05.jpg",
+      "label": "melanistic_leopard",
+      "status": "non_feline_detected",
+      "bioclip_evidence": 0.0106,
+      "bioclip_top_cat": "panthera-onca",
+      "bioclip_top_cat_similarity": 0.284833,
+      "bioclip_top_non_feline": "Dog",
+      "gate_top_label": "American black bear",
+      "gate_top_probability": 0.884899,
+      "gate_feline_mass": 0.001293,
+      "gate_top8": [
+        {
+          "label": "American black bear",
+          "score": 0.884899,
+          "is_felid": false
+        },
+        {
+          "label": "gorilla",
+          "score": 0.02764,
+          "is_felid": false
+        },
+        {
+          "label": "howler monkey",
+          "score": 0.024242,
+          "is_felid": false
+        },
+        {
+          "label": "tusker",
+          "score": 0.014716,
+          "is_felid": false
+        },
+        {
+          "label": "chimpanzee",
+          "score": 0.012103,
+          "is_felid": false
+        },
+        {
+          "label": "Staffordshire bullterrier",
+          "score": 0.007417,
+          "is_felid": false
+        },
+        {
+          "label": "Labrador retriever",
+          "score": 0.002907,
+          "is_felid": false
+        },
+        {
+          "label": "giant schnauzer",
+          "score": 0.002201,
+          "is_felid": false
+        }
+      ]
+    },
+    {
+      "file": "melanistic_leopard_06.jpg",
+      "label": "melanistic_leopard",
+      "status": "non_feline_detected",
+      "bioclip_evidence": -0.0133,
+      "bioclip_top_cat": "panthera-onca",
+      "bioclip_top_cat_similarity": 0.298623,
+      "bioclip_top_non_feline": "Dog",
+      "gate_top_label": "chimpanzee",
+      "gate_top_probability": 0.212744,
+      "gate_feline_mass": 0.033561,
+      "gate_top8": [
+        {
+          "label": "chimpanzee",
+          "score": 0.212744,
+          "is_felid": false
+        },
+        {
+          "label": "howler monkey",
+          "score": 0.171847,
+          "is_felid": false
+        },
+        {
+          "label": "gorilla",
+          "score": 0.131312,
+          "is_felid": false
+        },
+        {
+          "label": "guenon",
+          "score": 0.098094,
+          "is_felid": false
+        },
+        {
+          "label": "siamang",
+          "score": 0.05165,
+          "is_felid": false
+        },
+        {
+          "label": "Staffordshire bullterrier",
+          "score": 0.048365,
+          "is_felid": false
+        },
+        {
+          "label": "capuchin",
+          "score": 0.045714,
+          "is_felid": false
+        },
+        {
+          "label": "American black bear",
+          "score": 0.028812,
+          "is_felid": false
+        }
+      ]
+    },
+    {
+      "file": "melanistic_jaguar_02.jpg",
+      "label": "melanistic_jaguar",
+      "status": "non_feline_detected",
+      "bioclip_evidence": 0.0251,
+      "bioclip_top_cat": "panthera-onca",
+      "bioclip_top_cat_similarity": 0.264608,
+      "bioclip_top_non_feline": "Person",
+      "gate_top_label": "American black bear",
+      "gate_top_probability": 0.963822,
+      "gate_feline_mass": 0.004274,
+      "gate_top8": [
+        {
+          "label": "American black bear",
+          "score": 0.963822,
+          "is_felid": false
+        },
+        {
+          "label": "sloth bear",
+          "score": 0.005649,
+          "is_felid": false
+        },
+        {
+          "label": "siamang",
+          "score": 0.004922,
+          "is_felid": false
+        },
+        {
+          "label": "Staffordshire bullterrier",
+          "score": 0.004614,
+          "is_felid": false
+        },
+        {
+          "label": "jaguar",
+          "score": 0.002984,
+          "is_felid": true
+        },
+        {
+          "label": "brown bear",
+          "score": 0.002273,
+          "is_felid": false
+        },
+        {
+          "label": "howler monkey",
+          "score": 0.001248,
+          "is_felid": false
+        },
+        {
+          "label": "flat-coated retriever",
+          "score": 0.001222,
+          "is_felid": false
+        }
+      ]
+    },
+    {
+      "file": "melanistic_jaguar_05.jpg",
+      "label": "melanistic_jaguar",
+      "status": "non_feline_detected",
+      "bioclip_evidence": 0.0276,
+      "bioclip_top_cat": "panthera-onca",
+      "bioclip_top_cat_similarity": 0.232075,
+      "bioclip_top_non_feline": "Dog",
+      "gate_top_label": "American black bear",
+      "gate_top_probability": 0.980008,
+      "gate_feline_mass": 0.000715,
+      "gate_top8": [
+        {
+          "label": "American black bear",
+          "score": 0.980008,
+          "is_felid": false
+        },
+        {
+          "label": "schipperke",
+          "score": 0.005413,
+          "is_felid": false
+        },
+        {
+          "label": "brown bear",
+          "score": 0.004668,
+          "is_felid": false
+        },
+        {
+          "label": "sloth bear",
+          "score": 0.002774,
+          "is_felid": false
+        },
+        {
+          "label": "hog",
+          "score": 0.000883,
+          "is_felid": false
+        },
+        {
+          "label": "mink",
+          "score": 0.000838,
+          "is_felid": false
+        },
+        {
+          "label": "groenendael",
+          "score": 0.000804,
+          "is_felid": false
+        },
+        {
+          "label": "wild boar",
+          "score": 0.000695,
+          "is_felid": false
+        }
+      ]
+    }
+  ]
+}

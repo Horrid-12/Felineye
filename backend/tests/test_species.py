@@ -51,6 +51,15 @@ def test_get_species_by_slug_not_found():
     assert response.status_code == 404
     assert "not found" in response.json()["detail"].lower()
 
+
+def test_black_panther_is_not_a_biological_species():
+    """``black panther`` is a coat variant, never a catalog taxon."""
+    response = client.get("/api/species/black-panther")
+    assert response.status_code == 404
+
+    for slug in ("panthera-pardus", "panthera-onca"):
+        assert client.get(f"/api/species/{slug}").status_code == 200
+
 def test_featured_species():
     response = client.get("/api/species/featured/today")
     assert response.status_code == 200

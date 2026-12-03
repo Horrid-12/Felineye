@@ -292,6 +292,7 @@ npm run build --prefix frontend      # tsc -b && vite build
 - [Breed Split Feasibility](Documentation/Breed-Split-Feasibility.md) — why no independent test set exists at 70 images and the grouped-CV alternative.
 - [Breed Baseline Evaluation](Documentation/Breed-Baseline-Evaluation.md) — shipped classifier on the frozen eligible set: 14.3% top-1, 0/9 asserted correct, no tuning.
 - [Breed Experiment Results](Documentation/Breed-Experiment-Results.md) — isolated frozen-encoder pilot, grouped-CV results and the data-collection recommendation.
+- [Felid Detection Audit](Documentation/Felid-Detection-Audit.md) — why dark-coated leopards and jaguars can return `NO FELINE DETECTED`, with the test matrix, false negatives and validation-gated fixes.
 - `Documentation/Decisions.md` and `AGENTS.md` — decision log and repo-specific guidance for coding agents. These files are gitignored and local-only; they are not published to GitHub.
 
 ---
