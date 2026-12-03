@@ -467,6 +467,30 @@ interface WorkspaceProps {
 export const isQueueItem = (c: DatasetCandidate): boolean =>
   c.status === 'pending' && !c.my_decision;
 
+const getAllDatasetCandidates = async (
+  session: string,
+  breed: string,
+): Promise<DatasetCandidate[]> => {
+  const pageSize = 100;
+  const first = await api.getDatasetCandidates(session, {
+    breed,
+    page: 1,
+    page_size: pageSize,
+  });
+  const pages = Math.ceil(first.total / pageSize);
+  if (pages <= 1) return first.items;
+  const rest = await Promise.all(
+    Array.from({ length: pages - 1 }, (_, index) =>
+      api.getDatasetCandidates(session, {
+        breed,
+        page: index + 2,
+        page_size: pageSize,
+      }),
+    ),
+  );
+  return [first, ...rest].flatMap((page) => page.items);
+};
+
 export const DatasetReviewWorkspace: React.FC<WorkspaceProps> = ({
   session,
   reviewer,
@@ -486,11 +510,8 @@ export const DatasetReviewWorkspace: React.FC<WorkspaceProps> = ({
   const [submitting, setSubmitting] = useState(false);
 
   const load = useCallback(() => {
-    api
-      .getDatasetCandidates(session, { breed, page: 1, page_size: 100 })
-      .then((r) => {
-        setAllItems(r.items);
-      })
+    getAllDatasetCandidates(session, breed)
+      .then(setAllItems)
       .catch(() => undefined);
   }, [session, breed]);
 
@@ -570,13 +591,11 @@ export const DatasetReviewWorkspace: React.FC<WorkspaceProps> = ({
         setReason('');
         setMessage(`Recorded ${decision} → ${result.status}.`);
         onDecided?.();
-        const r = await api.getDatasetCandidates(session, {
-          breed,
-          page: 1,
-          page_size: 100,
-        });
-        setAllItems(r.items);
-        const nextItems = includeDecided ? r.items : r.items.filter(isQueueItem);
+        const refreshedItems = await getAllDatasetCandidates(session, breed);
+        setAllItems(refreshedItems);
+        const nextItems = includeDecided
+          ? refreshedItems
+          : refreshedItems.filter(isQueueItem);
         setIndex((i) => Math.max(0, Math.min(includeDecided ? i + 1 : i, nextItems.length - 1)));
       } catch (err: any) {
         setMessage(err?.message || 'Submission failed.');
