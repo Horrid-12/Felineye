@@ -36,9 +36,11 @@ or provenance records.
 7. Revoke consent from the contributor list when requested. Existing records
    remain for auditability but cannot qualify for training.
 
-Target breeds are Manx and Siamese, with a default target of 30 eligible images
-per breed. Current gaps are exposed by `/api/dataset-review/gaps`; the
-contributor dashboard is `/api/dataset-review/collection-dashboard`.
+Target intake breeds are Manx, Siamese and Tonkinese, with a default target of
+30 eligible images per breed. Current gaps are exposed by
+`/api/dataset-review/gaps`; the contributor dashboard is
+`/api/dataset-review/collection-dashboard`. Tonkinese is included because the
+shipped breed estimate has weak confidence on the existing small pool.
 
 ## Storage
 

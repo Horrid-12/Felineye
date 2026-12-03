@@ -105,3 +105,15 @@ def test_same_animal_id_is_reused_not_duplicated(tmp_path):
             animal_id="animal-sia-1",
             recorded_by="Howwid",
         )
+
+
+def test_tonkinese_is_supported_by_breeder_intake(tmp_path):
+    animal = register_animal(
+        tmp_path,
+        breed_id="tonkinese",
+        cattery_id="cattery-tonk",
+        identification_evidence="pedigree record supplied by contributor",
+        animal_id="animal-tonk-1",
+        recorded_by="Howwid",
+    )
+    assert animal["breed_id"] == "tonkinese"

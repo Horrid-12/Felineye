@@ -117,6 +117,19 @@ reviewed; the
 current comparison remains the 2026-11-14 result (fine-tuned head 62.9% vs
 shipped 14.3% top-1), not a new claim.
 
+## Tonkinese follow-up (2026-12-03)
+
+Collected 10 additional Wikimedia Commons Tonkinese candidates to address the
+breed estimator's weak confidence. One monochrome candidate was rejected by the
+collector; 10 rows were written. All 10 remain `pending`, `asset_type:
+unknown`, and `training_eligible: false` until the existing solo human review
+classifies and approves them. No training or classifier change was started.
+
+The manifest now contains 313 rows: 206 verified, 91 rejected, 6 ambiguous and
+10 pending; the training-eligible count remains 71. The new rows are ordinary
+Commons candidates with source title, author, licence, dimensions, hash and
+stored-file provenance. They are not breeder-consented records.
+
 **Metadata repair (2026-12-03):** the collector now writes decoded thumbnail
 width/height/bytes/format, and `--repair-metadata` rewrote all 220 pre-existing
 rows. Zero rows now disagree with their stored file. Two Tonkinese rows whose

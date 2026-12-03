@@ -23,7 +23,7 @@ from pydantic import BaseModel, Field
 
 from ..config import settings
 from ..services.breeder_collection import (
-    animals, collection_dashboard, consent_active, create_contributor,
+    BREEDER_INTAKE_BREEDS, animals, collection_dashboard, consent_active, create_contributor,
     record_contribution, register_animal, revoke_consent,
 )
 from ..services.breed_review import (
@@ -150,7 +150,7 @@ def gaps(
 
 @router.get("/collection-dashboard")
 def collection_dashboard_view(reviewer: str = Depends(verify_session)):
-    return collection_dashboard(_root(), {"manx": 30, "siamese": 30})
+    return collection_dashboard(_root(), {breed: 30 for breed in BREEDER_INTAKE_BREEDS})
 
 
 @router.get("/contributors")
@@ -197,8 +197,8 @@ def animal_list(reviewer: str = Depends(verify_session)):
 
 @router.post("/animals")
 def animal_create(body: AnimalBody, reviewer: str = Depends(verify_session)):
-    if body.breed_id not in ("manx", "siamese"):
-        raise HTTPException(400, "breeder intake is limited to Manx and Siamese")
+    if body.breed_id not in BREEDER_INTAKE_BREEDS:
+        raise HTTPException(400, "breeder intake is limited to Manx, Siamese and Tonkinese")
     try:
         return register_animal(
             _root(),

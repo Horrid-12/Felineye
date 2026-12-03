@@ -86,7 +86,7 @@ const BreederCollectionPanel: React.FC<{
     cattery_id: '',
   });
   const [animalForm, setAnimalForm] = useState({
-    breed_id: 'manx' as 'manx' | 'siamese',
+    breed_id: 'manx' as 'manx' | 'siamese' | 'tonkinese',
     cattery_id: '',
     identification_evidence: '',
     animal_id: '',
@@ -265,11 +265,15 @@ const BreederCollectionPanel: React.FC<{
           <select
             aria-label="Animal breed"
             value={animalForm.breed_id}
-            onChange={(event) => setAnimalForm({ ...animalForm, breed_id: event.target.value as 'manx' | 'siamese' })}
+            onChange={(event) => setAnimalForm({
+              ...animalForm,
+              breed_id: event.target.value as 'manx' | 'siamese' | 'tonkinese',
+            })}
             className="w-full border border-felid-border-strong bg-felid-surface px-2 py-1.5 text-xs"
           >
             <option value="manx">Manx</option>
             <option value="siamese">Siamese</option>
+            <option value="tonkinese">Tonkinese</option>
           </select>
           {([
             ['cattery_id', 'Cattery ID'],

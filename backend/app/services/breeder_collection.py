@@ -23,6 +23,7 @@ ANIMALS_LOG = "animals.jsonl"
 CONTRIBUTIONS_LOG = "contributions.jsonl"
 REQUIRED_CONSENT_SCOPE = "machine_learning"
 BREEDER_SOURCE = "breeder-consented"
+BREEDER_INTAKE_BREEDS = ("manx", "siamese", "tonkinese")
 
 
 def _now() -> str:
@@ -195,8 +196,8 @@ def record_contribution(
     animal = _find_animal(root, animal_id)
     if animal["cattery_id"] != cattery_id or not cattery_id.strip():
         raise ValueError("cattery_id must match the registered animal")
-    if animal["breed_id"] not in ("manx", "siamese"):
-        raise ValueError("breeder intake is limited to Manx and Siamese")
+    if animal["breed_id"] not in BREEDER_INTAKE_BREEDS:
+        raise ValueError("breeder intake is limited to Manx, Siamese and Tonkinese")
     if not original_filename.strip() or not photographer.strip() or not consent_reference.strip():
         raise ValueError("filename, photographer and consent reference are required")
     try:

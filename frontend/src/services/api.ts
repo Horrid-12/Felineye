@@ -228,7 +228,7 @@ export const api = {
   },
 
   async createDatasetAnimal(session: string, body: {
-    breed_id: 'manx' | 'siamese';
+    breed_id: 'manx' | 'siamese' | 'tonkinese';
     cattery_id: string;
     identification_evidence: string;
     animal_id?: string;

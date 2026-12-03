@@ -356,7 +356,7 @@ export interface DatasetContributor {
 
 export interface DatasetAnimal {
   animal_id: string;
-  breed_id: 'manx' | 'siamese';
+  breed_id: 'manx' | 'siamese' | 'tonkinese';
   cattery_id: string;
   identification_evidence: string;
 }
