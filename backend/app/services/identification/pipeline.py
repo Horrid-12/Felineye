@@ -30,6 +30,35 @@ from .quality import assess_image_quality
 
 logger = logging.getLogger(__name__)
 
+#: Species whose melanistic morph is called a "black panther". A dark coat is a
+#: variant, not a taxon; this set only decides whether to abstain instead of
+#: declaring "no feline" when both detectors are weak.
+MELANISTIC_PANTHERA_SPECIES = {"panthera-pardus", "panthera-onca"}
+
+
+def _possible_melanistic_felid(raw_result: RawInferenceResult) -> bool:
+    """True when a dark-coated *Panthera* is plausible but unconfirmed.
+
+    Requires the ImageNet gate to have run and rejected the image, plus a
+    *P. pardus* / *P. onca* top BioCLIP candidate above the stopgap floor. This
+    never asserts a species; the caller returns an abstention without XP.
+    """
+    diagnostics = raw_result.diagnostics or {}
+    gate = diagnostics.get("imagenet_gate") or {}
+    if not gate.get("top_label"):
+        return False
+    cat_candidates = diagnostics.get("cat_candidates") or []
+    if not cat_candidates:
+        return False
+    top = cat_candidates[0]
+    if top.get("species_id") not in MELANISTIC_PANTHERA_SPECIES:
+        return False
+    try:
+        similarity = float(top.get("score") or 0.0)
+    except (TypeError, ValueError):
+        return False
+    return similarity >= settings.bioclip_min_possible_melanistic_similarity
+
 
 class UnavailableClassifier(BaseClassifier):
     """Explicit unavailable state. Never fabricates predictions."""
@@ -572,6 +601,20 @@ class IdentificationPipeline:
 
         if not raw_result.feline_detected:
             elapsed_ms = round((time.perf_counter() - start_time) * 1000, 2)
+            if _possible_melanistic_felid(raw_result):
+                return IdentificationResult(
+                    status=IdentificationStatus.UNABLE_TO_IDENTIFY,
+                    candidates=candidates[:4],
+                    uncertainty_note=(
+                        "Possible melanistic felid (black panther): the image is "
+                        "consistent with a dark-coated Panthera, but neither detector "
+                        "confirmed feline content with enough evidence to assert a "
+                        "species. Melanism is a coat variant, not a separate species. "
+                        "No species or discovery XP is awarded."
+                    ),
+                    processing_time_ms=elapsed_ms,
+                    **common,
+                )
             return IdentificationResult(
                 status=IdentificationStatus.NON_FELINE_DETECTED,
                 candidates=[],

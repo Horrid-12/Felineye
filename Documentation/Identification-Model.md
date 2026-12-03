@@ -195,6 +195,7 @@ Configured in `backend/app/config.py` and overridable by environment variables:
 | `BIOCLIP_MIN_DOMESTIC_SIMILARITY` | `0.30` | Minimum similarity for the domestic cat |
 | `BIOCLIP_MIN_DOMESTIC_MARGIN` | `0.015` | Minimum lead for the domestic cat |
 | `FELINE_MARGIN_THRESHOLD` | `0.04` | BioCLIP cat-vs-non-cat prompt margin |
+| `BIOCLIP_MIN_POSSIBLE_MELANISTIC_SIMILARITY` | `0.24` | Stopgap: a *P. pardus*/*P. onca* top candidate at or above this score becomes “possible melanistic felid” abstention when both detectors reject. Never a species acceptance or XP threshold. |
 | `BREED_MIN_CONFIDENCE` | `0.80` | Minimum top breed-classifier softmax score (TTA-averaged) |
 | `BREED_MIN_MARGIN` | `0.10` | Minimum lead over the next breed class |
 | `BREED_TTA_ENABLED` | `true` | Average breed scores over full image + centre crops + flipped copy |
@@ -207,6 +208,15 @@ reference images plus dog, crocodile, car, landscape, person, building, food, an
 bird negatives. They are not calibrated probabilities and were not fitted on a
 held-out benchmark. The API therefore reports `is_calibrated: false`,
 `entropy: null`, and an explicit `score_semantics` string.
+
+`BIOCLIP_MIN_POSSIBLE_MELANISTIC_SIMILARITY` is a status-only stopgap, not a
+detection or species threshold. When both the BioCLIP margin and the ImageNet gate
+reject an image, but BioCLIP's top candidate is *Panthera pardus* or *Panthera onca*
+at or above `0.24`, the pipeline returns `unable_to_identify` with a “possible
+melanistic felid” note instead of `non_feline_detected`. It does not assert a
+species, does not expose a top candidate, and never awards XP or discovery. The
+gate still does not confirm these images; the real fix remains a melanistic-aware
+model or detector.
 
 The breed thresholds are separate and deliberately conservative. The source
 model's softmax scores are not calibrated, and its known confusions include
@@ -359,15 +369,19 @@ and breed never changing XP. Mocked tests prove pipeline behaviour; they do
 - **Rosetted big cats** — snow leopard and clouded leopard can be confused with
   each other or with other rosetted cats.
 - **Melanistic felids (black panther)** — a clearly visible black leopard or jaguar
-  can be rejected as `non_feline_detected`. There is no object detector; BioCLIP and
+  can be rejected by both detection stages. There is no object detector; BioCLIP and
   the ImageNet gate classify the whole image. The gate has no melanistic *Panthera*
   class and maps black coats to black bear, dogs, mongoose, warthog, sea lion, or
-  chimpanzee; BioCLIP's cat-minus-non-feline margin often stays below `0.04`. In a
-  33-image audit, 0/6 black leopards and 2/5 black jaguars cleared both detection
-  stages, versus 10/10 normally coloured leopards and jaguars. Threshold changes
-  were measured as unsafe. See `Documentation/Felid-Detection-Audit.md`. Melanism
-  is a coat variant of *Panthera pardus* or *Panthera onca*, never a separate
-  species or catalog taxon.
+  chimpanzee; BioCLIP's cat-minus-non-feline margin often stays below `0.04`. A
+  status-only stopgap now returns `unable_to_identify` (“possible melanistic felid”)
+  when both stages reject but the top BioCLIP candidate is *P. pardus*/*P. onca* at
+  or above `0.24`; it never asserts a species or awards XP. Images whose top
+  candidate is another felid, or below that floor, can still return
+  `non_feline_detected`. In a 33-image audit, 0/6 black leopards and 2/5 black
+  jaguars cleared both detection stages, versus 10/10 normally coloured leopards and
+  jaguars. Threshold changes were measured as unsafe. See
+  `Documentation/Felid-Detection-Audit.md`. Melanism is a coat variant of *Panthera
+  pardus* or *Panthera onca*, never a separate species or catalog taxon.
 - **Lynx genus** — the pipeline refuses to choose among Eurasian, Canada,
   Iberian, and bobcat when the top two candidates are both lynx.
 - **Domestic breeds** — a breed is never asserted from the species ranker. The

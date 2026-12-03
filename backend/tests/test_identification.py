@@ -165,6 +165,78 @@ def test_chihuahua_and_crocodile_are_not_classified_as_serval():
     )
 
 
+def _melanistic_diagnostics(species_id, score, *, gate_label="mongoose"):
+    return {
+        "imagenet_gate": {
+            "top_label": gate_label,
+            "feline_detected": False,
+            "feline_probability": 0.005,
+        },
+        "cat_candidates": [{"species_id": species_id, "score": score}],
+    }
+
+
+def test_possible_melanistic_leopard_abstains_instead_of_non_feline():
+    result = _run(
+        [_pred("panthera-pardus", 0.27, "Leopard")],
+        feline_detected=False,
+        diagnostics=_melanistic_diagnostics("panthera-pardus", 0.27),
+    )
+
+    assert result.status == IdentificationStatus.UNABLE_TO_IDENTIFY
+    assert result.top_candidate is None
+    assert result.candidates[0].species_id == "panthera-pardus"
+    assert "melanistic" in (result.uncertainty_note or "").lower()
+    assert result.is_discovery_eligible is False
+    assert result.xp_reward == 0
+
+
+def test_possible_melanistic_jaguar_abstains_instead_of_non_feline():
+    result = _run(
+        [_pred("panthera-onca", 0.26, "Jaguar")],
+        feline_detected=False,
+        diagnostics=_melanistic_diagnostics("panthera-onca", 0.26),
+    )
+
+    assert result.status == IdentificationStatus.UNABLE_TO_IDENTIFY
+    assert result.top_candidate is None
+    assert result.candidates[0].species_id == "panthera-onca"
+    assert result.xp_reward == 0
+
+
+def test_possible_melanistic_rule_does_not_apply_to_other_felids():
+    result = _run(
+        [_pred("puma-concolor", 0.27, "Cougar")],
+        feline_detected=False,
+        diagnostics=_melanistic_diagnostics("puma-concolor", 0.27),
+    )
+
+    assert result.status == IdentificationStatus.NON_FELINE_DETECTED
+
+
+def test_possible_melanistic_rule_needs_the_stopgap_similarity():
+    result = _run(
+        [_pred("panthera-onca", 0.20, "Jaguar")],
+        feline_detected=False,
+        diagnostics=_melanistic_diagnostics("panthera-onca", 0.20),
+    )
+
+    assert result.status == IdentificationStatus.NON_FELINE_DETECTED
+
+
+def test_possible_melanistic_rule_needs_a_gate_decision():
+    result = _run(
+        [_pred("panthera-pardus", 0.27, "Leopard")],
+        feline_detected=False,
+        diagnostics={
+            "imagenet_gate": {"available": False},
+            "cat_candidates": [{"species_id": "panthera-pardus", "score": 0.27}],
+        },
+    )
+
+    assert result.status == IdentificationStatus.NON_FELINE_DETECTED
+
+
 # 2. A Ragdoll must not become a margay.
 def test_ragdoll_is_domestic_cat_not_margay():
     result = _run(

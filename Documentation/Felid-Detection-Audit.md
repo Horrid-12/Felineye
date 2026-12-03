@@ -1,8 +1,12 @@
 # Dark-Coat Felid Detection Failure - Root Cause and Audit
 
-**Date:** 2026-12-03 · **Status:** audit only. No production weight, threshold, inference
-route, XP or discovery behaviour was changed. The `melanistic-leopard.jpg` regression
-is marked `xfail(strict=True)`, not fixed.
+**Date:** 2026-12-03 · **Status:** audit complete, with one status-only stopgap
+enabled. No production weight, detection threshold, species threshold, XP or
+discovery behaviour was changed. When both detectors reject, a *P. pardus*/*P. onca*
+top candidate at or above `0.24` now returns `unable_to_identify` (“possible
+melanistic felid”) instead of `non_feline_detected`. The gate still does not confirm
+these images, so the `melanistic-leopard.jpg` gate regression remains
+`xfail(strict=True)`.
 
 A melanistic leopard or jaguar can return `NO FELINE DETECTED` because the pipeline
 has no object detector. It uses two whole-image classifiers, and both can reject a
@@ -234,15 +238,19 @@ problem, not a cut-point problem.
 
 ## 8. Recommended improvements (validation-gated)
 
-Ordered by cost and risk. None is deployed here.
+Ordered by cost and risk. Only item 1 is deployed, as a status-only stopgap.
 
-1. **Add a dark-coat abstention path (smallest safe change).** When the gate is
-   uncertain but BioCLIP’s top cat is a *Panthera* species and the image is dark /
-   low-saturation, return `unable_to_identify` with an explanation (“dark coat can
-   hide rosettes; feline content is likely but species cannot be confirmed”) instead
-   of `non_feline_detected`. Never award XP. This directly satisfies the expected
-   behaviour without inventing a species, but needs a held-out dark-felid set and a
-   negative set to measure the new abstention rate.
+1. **Dark-coat abstention path — implemented as a stopgap.** When both detection
+   stages reject, BioCLIP’s top candidate is *Panthera pardus* or *Panthera onca*,
+   and its similarity is at or above `BIOCLIP_MIN_POSSIBLE_MELANISTIC_SIMILARITY`
+   (`0.24`), the pipeline returns `unable_to_identify` with a “possible melanistic
+   felid” note instead of `non_feline_detected`. No top candidate, species, XP or
+   discovery is produced. This converts 4/6 black leopards and 1/2 hard black
+   jaguars to abstention with no new negative abstentions on the six controls. It
+   does not rescue images whose top candidate is another felid (`puma`,
+   `felis-catus`) or whose score is below `0.24`; those still return
+   `non_feline_detected`. Thirty-three images is not a validation set, so the real
+   fix remains items 2–4.
 2. **Add melanistic-aware BioCLIP text prompts.** Rebuild the embedding table with
    coat-aware prompts (`a photo of a melanistic leopard`, `a photo of a black jaguar`,
    `a photo of a dark-coated big cat`) and explicit dark negatives (`a photo of a
@@ -279,12 +287,14 @@ Five small, licence-documented Wikimedia fixtures were added to
 | `jaguar.jpg` | normally coloured jaguar | `identified_wild_species`, *P. onca* |
 | `melanistic-jaguar.jpg` | dark jaguar | not non-feline, gate detects, *P. onca* |
 | `american-black-bear.jpg` | dark non-felid | `non_feline_detected`, no XP |
-| `melanistic-leopard.jpg` | dark leopard | `xfail(strict=True)` until detection is fixed |
+| `melanistic-leopard.jpg` | dark leopard | `unable_to_identify`, no species/XP; gate-confirmation test is `xfail(strict=True)` |
 
-The strict `xfail` is deliberate: the suite stays green while the bug is documented,
-and fixing it turns the test into an XPASS failure that forces the marker to be
-removed. `test_species.py` also asserts `black-panther` is not a catalog species while
-`panthera-pardus` and `panthera-onca` are.
+The stopgap test is a real-model assertion on the fixture; the strict `xfail` now
+covers only the remaining gate gap. Fixing the gate turns that test into an XPASS
+failure that forces the marker to be removed. `test_species.py` also asserts
+`black-panther` is not a catalog species while `panthera-pardus` and
+`panthera-onca` are. Unit tests cover the stopgap rule, including non-*Panthera*
+top candidates, the `0.24` floor, and a missing gate decision.
 
 Run:
 
@@ -292,7 +302,7 @@ Run:
 backend\.venv\Scripts\python.exe -m pytest backend/tests/test_real_provider.py backend/tests/test_species.py -q
 ```
 
-Observed: **23 passed, 1 xfailed**. The full backend suite is **151 passed, 1 xfailed**.
+Observed: **24 passed, 1 xfailed**. The full backend suite is **157 passed, 1 xfailed**.
 
 ## 10. Reproduction and pinned artifacts
 
@@ -329,5 +339,7 @@ Pinned models on this machine:
   jaguars are grouped by the source description, not genetic verification.
 - One BioCLIP/gate version was tested. The result is a reproducible failure, not an
   estimate of field prevalence.
-- The `xfail` fixture documents the current failure; it is not a fix. No production
-  model, threshold, inference route, XP or discovery behaviour was changed.
+- The gate `xfail` documents the remaining detection failure; the stopgap abstains but
+  does not fix it. No production model, detection threshold, species threshold, XP or
+  discovery rule was changed; only the both-reject outcome can now abstain as a
+  possible melanistic felid.

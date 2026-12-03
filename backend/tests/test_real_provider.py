@@ -165,16 +165,29 @@ def test_real_melanistic_jaguar_still_passes_feline_detection(
     assert result.top_candidate.species_id == "panthera-onca"
 
 
+def test_real_melanistic_leopard_abstains_instead_of_non_feline(
+    real_pipeline: IdentificationPipeline,
+):
+    """Stopgap: dark-coated Panthera becomes an abstention, not NO FELINE."""
+    result = _identify(real_pipeline, "melanistic-leopard")
+
+    assert result.status == IdentificationStatus.UNABLE_TO_IDENTIFY
+    assert "melanistic" in (result.uncertainty_note or "").lower()
+    assert result.top_candidate is None
+    assert result.is_discovery_eligible is False
+    assert result.xp_reward == 0
+
+
 @pytest.mark.xfail(
     strict=True,
     reason=(
-        "Known detection gap: a clearly visible melanistic leopard is rejected "
-        "because the ImageNet gate has no dark-Panthera class and BioCLIP's "
-        "feline margin stays below 0.04. Remove this marker once the detector "
-        "fix lands; the expected outcome is abstention, not a forced species."
+        "Known detection gap: the ImageNet gate still has no dark-Panthera class, "
+        "so it does not confirm the melanistic leopard. The stopgap abstains "
+        "instead of returning NO FELINE; remove this marker once the gate (or a "
+        "replacement detector) actually confirms the image."
     ),
 )
-def test_real_melanistic_leopard_passes_feline_detection(
+def test_real_melanistic_leopard_gate_confirms_feline(
     real_pipeline: IdentificationPipeline,
 ):
     result = _identify(real_pipeline, "melanistic-leopard")

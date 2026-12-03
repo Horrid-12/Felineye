@@ -93,6 +93,14 @@ class Settings(BaseModel):
         os.getenv("BIOCLIP_MIN_DOMESTIC_MARGIN", "0.015")
     )
     feline_margin_threshold: float = float(os.getenv("FELINE_MARGIN_THRESHOLD", "0.04"))
+    #: Stopgap abstention floor for dark-coated *Panthera*. When both detection
+    #: stages reject, a *P. pardus* / *P. onca* top candidate at or above this
+    #: similarity becomes "possible melanistic felid — species withheld" instead
+    #: of "no feline detected". This is NOT a species-acceptance threshold and
+    #: must stay below ``BIOCLIP_MIN_WILD_SIMILARITY``; it never awards XP.
+    bioclip_min_possible_melanistic_similarity: float = float(
+        os.getenv("BIOCLIP_MIN_POSSIBLE_MELANISTIC_SIMILARITY", "0.24")
+    )
 
     # Breed estimate thresholds. These apply only after the species pipeline has
     # already accepted a domestic cat. A breed is reported only when the dedicated
