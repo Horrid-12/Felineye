@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
 from .breed_dataset import CATEGORY_BY_BREED, load_manifest
+from .breeder_collection import consent_active
 from .breed_review import (
     ASSET_TYPE_LOG, ASSET_TYPES, TRAINING_ELIGIBLE_ASSET_TYPES,
     image_status, load_asset_type_overrides, load_reviews, training_eligibility,
@@ -64,7 +65,7 @@ def _asset_type_for(row: Dict[str, Any], overrides: Dict[str, str],
 
 def _breed_gap(breed: str, rows: List[Dict[str, Any]], reviews: List[Dict[str, Any]],
                overrides: Dict[str, str], reviewed_asset: Dict[str, str],
-               target: int) -> Dict[str, Any]:
+               target: int, dataset_root: Path) -> Dict[str, Any]:
     status_counts = {status: 0 for status in STATUSES}
     asset_counts: Dict[str, int] = {}
     reviewed_ids = {rev["image_id"] for rev in reviews}
@@ -78,7 +79,11 @@ def _breed_gap(breed: str, rows: List[Dict[str, Any]], reviews: List[Dict[str, A
         status_counts[status] = status_counts.get(status, 0) + 1
         asset = _asset_type_for(row, overrides, reviewed_asset)
         asset_counts[asset] = asset_counts.get(asset, 0) + 1
-        ok, _ = training_eligibility(asset, status)
+        ok, _ = training_eligibility(
+            asset,
+            status,
+            consent_active(dataset_root, row.get("contributor_id")),
+        )
         if ok:
             eligible += 1
         elif status == "verified":
@@ -152,7 +157,9 @@ def collection_gap(dataset_root: Path, target: int | None = None,
             by_breed[row["breed_id"]].append(row)
 
     per_breed = {
-        breed: _breed_gap(breed, by_breed[breed], reviews, overrides, reviewed_asset, target)
+        breed: _breed_gap(
+            breed, by_breed[breed], reviews, overrides, reviewed_asset, target, dataset_root
+        )
         for breed in selected
     }
     estimates = [v["estimated_candidates_needed"] for v in per_breed.values()]

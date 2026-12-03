@@ -12,15 +12,20 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import mimetypes
 import threading
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from ..config import settings
+from ..services.breeder_collection import (
+    animals, collection_dashboard, consent_active, create_contributor,
+    record_contribution, register_animal, revoke_consent,
+)
 from ..services.breed_review import (
     SPECIAL_CHECKS, append_review, image_status, load_reviews, review_progress,
     review_report,
@@ -86,6 +91,25 @@ class ReviewBody(BaseModel):
     expected_reviews: int = 0
 
 
+class ContributorBody(BaseModel):
+    display_name: str
+    contact_reference: str
+    consent_reference: str
+    consent_scope: List[str]
+    cattery_id: Optional[str] = None
+
+
+class AnimalBody(BaseModel):
+    breed_id: str
+    cattery_id: str
+    identification_evidence: str
+    animal_id: Optional[str] = None
+
+
+class RevokeConsentBody(BaseModel):
+    reason: str
+
+
 @router.post("/login")
 def login(body: LoginBody):
     if not _secret():
@@ -120,6 +144,101 @@ def gaps(
     selected = [b.strip() for b in breeds.split(",") if b.strip()] if breeds else None
     try:
         return collection_gap(_root(), target=target, breeds=selected)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@router.get("/collection-dashboard")
+def collection_dashboard_view(reviewer: str = Depends(verify_session)):
+    return collection_dashboard(_root(), {"manx": 30, "siamese": 30})
+
+
+@router.get("/contributors")
+def contributor_list(reviewer: str = Depends(verify_session)):
+    from ..services.breeder_collection import contributors
+    return {"items": contributors(_root())}
+
+
+@router.post("/contributors")
+def contributor_create(body: ContributorBody, reviewer: str = Depends(verify_session)):
+    try:
+        return create_contributor(
+            _root(),
+            display_name=body.display_name,
+            contact_reference=body.contact_reference,
+            consent_reference=body.consent_reference,
+            consent_scope=body.consent_scope,
+            cattery_id=body.cattery_id,
+            recorded_by=reviewer,
+        )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@router.post("/contributors/{contributor_id}/revoke")
+def contributor_revoke(
+    contributor_id: str,
+    body: RevokeConsentBody,
+    reviewer: str = Depends(verify_session),
+):
+    try:
+        result = revoke_consent(_root(), contributor_id, body.reason, reviewer)
+        from ..services.breed_review import sync_manifest
+        sync_manifest(_root())
+        return result
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@router.get("/animals")
+def animal_list(reviewer: str = Depends(verify_session)):
+    return {"items": animals(_root())}
+
+
+@router.post("/animals")
+def animal_create(body: AnimalBody, reviewer: str = Depends(verify_session)):
+    if body.breed_id not in ("manx", "siamese"):
+        raise HTTPException(400, "breeder intake is limited to Manx and Siamese")
+    try:
+        return register_animal(
+            _root(),
+            breed_id=body.breed_id,
+            cattery_id=body.cattery_id,
+            identification_evidence=body.identification_evidence,
+            animal_id=body.animal_id,
+            recorded_by=reviewer,
+        )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@router.post("/contributions")
+async def contribution_create(
+    file: UploadFile = File(...),
+    contributor_id: str = Form(...),
+    animal_id: str = Form(...),
+    cattery_id: str = Form(...),
+    photographer: str = Form(...),
+    collection_date: str = Form(...),
+    consent_reference: str = Form(...),
+    reviewer: str = Depends(verify_session),
+):
+    data = await file.read()
+    if len(data) > settings.max_image_size_mb * 1024 * 1024:
+        raise HTTPException(413, "image exceeds configured size limit")
+    try:
+        return record_contribution(
+            _root(),
+            data=data,
+            original_filename=file.filename or "",
+            photographer=photographer,
+            contributor_id=contributor_id,
+            animal_id=animal_id,
+            cattery_id=cattery_id,
+            collection_date=collection_date,
+            consent_reference=consent_reference,
+            recorded_by=reviewer,
+        )
     except ValueError as exc:
         raise HTTPException(400, str(exc))
 
@@ -160,7 +279,12 @@ def candidates(
         if search and search.lower() not in (r.get("title", "") + " " + r.get("author", "")).lower():
             continue
         from ..services.breed_review import training_eligibility
-        eligible, exclusion = training_eligibility(r.get("asset_type", "unknown"), st)
+        active_consent = consent_active(_root(), r.get("contributor_id"))
+        eligible, exclusion = training_eligibility(
+            r.get("asset_type", "unknown"),
+            st,
+            active_consent,
+        )
         items.append({
             "id": r["id"], "breed_id": r["breed_id"], "status": st,
             "title": r.get("title"), "author": r.get("author"),
@@ -170,6 +294,11 @@ def candidates(
             "asset_type": r.get("asset_type", "unknown"),
             "training_eligible": eligible, "exclusion_reason": exclusion,
             "quality_flags": r.get("quality_flags", []),
+            "individual_id": r.get("individual_id"),
+            "cattery_id": r.get("cattery_id"),
+            "contributor_id": r.get("contributor_id"),
+            "photographer": r.get("photographer", r.get("author")),
+            "consent_active": active_consent,
             "review_count": prog["review_count"], "reviewers": prog["reviewers"],
             "my_decision": prog["my_decision"],
             "special_check": SPECIAL_CHECKS.get(r["breed_id"], ""),
@@ -208,7 +337,8 @@ def candidate_image(image_ref: str, reviewer: str = Depends(verify_session)):
         raise HTTPException(404, "Candidate image missing.")
     if not path.exists():
         raise HTTPException(404, "Candidate image missing or corrupted.")
-    return FileResponse(path, media_type="image/jpeg",
+    media_type = mimetypes.guess_type(str(path))[0] or "application/octet-stream"
+    return FileResponse(path, media_type=media_type,
                         headers={"Cache-Control": "private, no-store"})
 
 

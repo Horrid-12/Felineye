@@ -1,10 +1,12 @@
 """Dataset Review API tests (tmp dataset root, mocked session secret)."""
 import hashlib
 import hmac
+import io
 import json
 import os
 
 import pytest
+from PIL import Image
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
@@ -61,6 +63,12 @@ def dataset_root(tmp_path, monkeypatch):
 
 def _h():
     return {"Authorization": f"Bearer {_token()}"}
+
+
+def _jpeg_bytes():
+    buffer = io.BytesIO()
+    Image.new("RGB", (640, 480), (160, 120, 90)).save(buffer, format="JPEG")
+    return buffer.getvalue()
 
 
 def test_login_and_auth_guards():
@@ -227,3 +235,79 @@ def test_image_served_only_via_auth_and_hides_path(dataset_root):
     assert "file" not in detail["candidate"]
     hist = client.get("/api/dataset-review/candidates/nonexistent", headers=_h())
     assert hist.status_code == 404
+
+
+def test_breeder_intake_records_consent_animal_and_pending_candidate(dataset_root):
+    contributor = client.post(
+        "/api/dataset-review/contributors",
+        headers=_h(),
+        json={
+            "display_name": "Example Breeder",
+            "contact_reference": "breeder@example.test",
+            "consent_reference": "consent-001",
+            "consent_scope": ["collection", "machine_learning"],
+            "cattery_id": "cattery-a",
+        },
+    )
+    assert contributor.status_code == 200
+    contributor_id = contributor.json()["contributor_id"]
+
+    animal = client.post(
+        "/api/dataset-review/animals",
+        headers=_h(),
+        json={
+            "breed_id": "manx",
+            "cattery_id": "cattery-a",
+            "identification_evidence": "pedigree record supplied",
+            "animal_id": "animal-misty",
+        },
+    )
+    assert animal.status_code == 200
+
+    upload = client.post(
+        "/api/dataset-review/contributions",
+        headers=_h(),
+        data={
+            "contributor_id": contributor_id,
+            "animal_id": "animal-misty",
+            "cattery_id": "cattery-a",
+            "photographer": "Example Breeder",
+            "collection_date": "2026-12-03",
+            "consent_reference": "consent-001",
+        },
+        files={"file": ("misty.jpg", _jpeg_bytes(), "image/jpeg")},
+    )
+    assert upload.status_code == 200
+    contribution = upload.json()
+    assert contribution["source"] == "breeder-consented"
+
+    candidates = client.get("/api/dataset-review/candidates?breed=manx", headers=_h()).json()
+    item = next(row for row in candidates["items"] if row["id"] == contribution["sha256"])
+    assert item["status"] == "pending"
+    assert item["individual_id"] == "animal-misty"
+    assert item["consent_active"] is True
+
+    dashboard = client.get("/api/dataset-review/collection-dashboard", headers=_h())
+    assert dashboard.status_code == 200
+    assert dashboard.json()["per_breed"]["manx"]["unique_individuals"] == 1
+    assert dashboard.json()["contributors"]["consent_complete"] == 1
+
+    revoked = client.post(
+        f"/api/dataset-review/contributors/{contributor_id}/revoke",
+        headers=_h(),
+        json={"reason": "withdrawn"},
+    )
+    assert revoked.status_code == 200
+    assert client.post(
+        "/api/dataset-review/contributions",
+        headers=_h(),
+        data={
+            "contributor_id": contributor_id,
+            "animal_id": "animal-misty",
+            "cattery_id": "cattery-a",
+            "photographer": "Example Breeder",
+            "collection_date": "2026-12-03",
+            "consent_reference": "consent-001",
+        },
+        files={"file": ("misty-2.jpg", _jpeg_bytes(), "image/jpeg")},
+    ).status_code == 400

@@ -27,6 +27,13 @@ beforeEach(() => {
   vi.spyOn(api, 'datasetLogin').mockResolvedValue({ reviewer: 'reviewer-a', session: 'sess' } as any);
   vi.spyOn(api, 'getDatasetStats').mockResolvedValue(stats as any);
   vi.spyOn(api, 'getDatasetGaps').mockResolvedValue(gaps as any);
+  vi.spyOn(api, 'getCollectionDashboard').mockResolvedValue({
+    generated: '2026-12-03',
+    contributors: { total: 0, consent_complete: 0, active: 0, revoked: 0 },
+    per_breed: {},
+  } as any);
+  vi.spyOn(api, 'getDatasetContributors').mockResolvedValue({ items: [] });
+  vi.spyOn(api, 'getDatasetAnimals').mockResolvedValue({ items: [] });
   vi.spyOn(api, 'getDatasetCandidates').mockResolvedValue({ total: 2, page: 1, page_size: 100, items: candidates } as any);
   vi.spyOn(api, 'submitDatasetReview').mockResolvedValue({ review: {} as any, status: 'pending' } as any);
 });
@@ -74,6 +81,38 @@ it('review workspace navigates and submits with keyboard + button', async () => 
   await act(async () => { fireEvent.change(screen.getByTestId('decision-reason'), { target: { value: 'not a cat' } }); });
   await act(async () => { fireEvent.keyDown(window, { key: 'r' }); });
   expect(api.submitDatasetReview).toHaveBeenCalledTimes(2);
+});
+
+it('review workspace loads open rows beyond the first page', async () => {
+  const fetchSpy = vi.spyOn(window, 'fetch').mockResolvedValue(
+    new Response(new Blob(['x']), { status: 200 }) as any,
+  );
+  const firstPage = Array.from({ length: 100 }, (_, index) => ({
+    ...candidates[0],
+    id: `${String(index).padStart(2, '0')}${'a'.repeat(62)}`,
+    title: `File:decided ${index}`,
+    status: 'verified',
+    my_decision: 'approved',
+  }));
+  const last = {
+    ...candidates[0],
+    id: 'z'.repeat(64),
+    title: 'File:pending after page one',
+  };
+  vi.spyOn(api, 'getDatasetCandidates').mockImplementation(async (_session, params) => ({
+    total: 101,
+    page: params?.page || 1,
+    page_size: 100,
+    items: params?.page === 2 ? [last] : firstPage,
+  }) as any);
+
+  render(<DatasetReviewPage />);
+  await act(async () => { fireEvent.change(screen.getByTestId('reviewer-input'), { target: { value: 'reviewer-a' } }); });
+  await act(async () => { fireEvent.click(screen.getByText('Sign in')); });
+  await act(async () => { fireEvent.click(screen.getByText('Review workspace')); });
+
+  expect(await screen.findByAltText('File:pending after page one')).toBeTruthy();
+  fetchSpy.mockRestore();
 });
 
 it('dashboard counts single reviews instead of only showing 125 pending', async () => {

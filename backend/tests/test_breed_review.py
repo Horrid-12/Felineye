@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 from backend.app.services.breed_review import (
-    append_review, gallery_html, image_status, load_reviews, review_report,
-    sync_manifest,
+    append_review, gallery_html, image_status, load_reviews, review_progress,
+    review_report, sync_manifest,
 )
 
 
@@ -44,6 +44,7 @@ def test_quality_gate_is_not_a_second_human_reviewer(tmp_path):
     append_review(reviews, "a" * 64, "manx", "quality-gate", "rejected",
                   "foreign_breed")
     assert image_status(load_reviews(reviews), "a" * 64) == "rejected"
+    assert review_progress(load_reviews(reviews), "a" * 64)["review_count"] == 0
 
     append_review(reviews, "a" * 64, "manx", "Howwid", "approved")
     assert image_status(load_reviews(reviews), "a" * 64) == "verified"

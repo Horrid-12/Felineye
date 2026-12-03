@@ -12,7 +12,10 @@ import {
   DatasetCandidate,
   DatasetReview,
   DatasetStats,
-  DatasetGaps
+  DatasetGaps,
+  CollectionDashboard,
+  DatasetContributor,
+  DatasetAnimal,
 } from '../types';
 
 const API_BASE = '/api';
@@ -179,6 +182,87 @@ export const api = {
     if (target) query.set('target', String(target));
     const res = await fetch(`${API_BASE}/dataset-review/gaps?${query}`, {
       headers: { Authorization: `Bearer ${session}` },
+    });
+    return handleResponse(res);
+  },
+
+  async getCollectionDashboard(session: string): Promise<CollectionDashboard> {
+    const res = await fetch(`${API_BASE}/dataset-review/collection-dashboard`, {
+      headers: { Authorization: `Bearer ${session}` },
+    });
+    return handleResponse(res);
+  },
+
+  async getDatasetContributors(session: string): Promise<{ items: DatasetContributor[] }> {
+    const res = await fetch(`${API_BASE}/dataset-review/contributors`, {
+      headers: { Authorization: `Bearer ${session}` },
+    });
+    return handleResponse(res);
+  },
+
+  async createDatasetContributor(session: string, body: {
+    display_name: string;
+    contact_reference: string;
+    consent_reference: string;
+    consent_scope: string[];
+    cattery_id?: string;
+  }): Promise<DatasetContributor> {
+    const res = await fetch(`${API_BASE}/dataset-review/contributors`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session}` },
+      body: JSON.stringify(body),
+    });
+    return handleResponse(res);
+  },
+
+  async revokeDatasetConsent(session: string, contributorId: string, reason: string): Promise<DatasetContributor> {
+    const res = await fetch(
+      `${API_BASE}/dataset-review/contributors/${encodeURIComponent(contributorId)}/revoke`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session}` },
+        body: JSON.stringify({ reason }),
+      },
+    );
+    return handleResponse(res);
+  },
+
+  async createDatasetAnimal(session: string, body: {
+    breed_id: 'manx' | 'siamese';
+    cattery_id: string;
+    identification_evidence: string;
+    animal_id?: string;
+  }): Promise<DatasetAnimal> {
+    const res = await fetch(`${API_BASE}/dataset-review/animals`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session}` },
+      body: JSON.stringify(body),
+    });
+    return handleResponse(res);
+  },
+
+  async getDatasetAnimals(session: string): Promise<{ items: DatasetAnimal[] }> {
+    const res = await fetch(`${API_BASE}/dataset-review/animals`, {
+      headers: { Authorization: `Bearer ${session}` },
+    });
+    return handleResponse(res);
+  },
+
+  async uploadDatasetContribution(session: string, body: {
+    file: File;
+    contributor_id: string;
+    animal_id: string;
+    cattery_id: string;
+    photographer: string;
+    collection_date: string;
+    consent_reference: string;
+  }): Promise<Record<string, any>> {
+    const form = new FormData();
+    Object.entries(body).forEach(([key, value]) => form.append(key, value));
+    const res = await fetch(`${API_BASE}/dataset-review/contributions`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${session}` },
+      body: form,
     });
     return handleResponse(res);
   },

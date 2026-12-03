@@ -123,7 +123,11 @@ def review_progress(reviews: List[Dict[str, Any]], image_id: str,
     A row can have one review recorded and still be ``pending``; the dashboard
     needs that distinction or a single reviewer sees no movement at all.
     """
-    mine = [r for r in reviews if r["image_id"] == image_id]
+    mine = [
+        r for r in reviews
+        if r["image_id"] == image_id
+        and r["reviewer"].strip().lower() != DEFAULT_QUALITY_REVIEWER
+    ]
     decisions = {"approved": 0, "rejected": 0, "ambiguous": 0}
     for r in mine:
         if r["decision"] in decisions:
@@ -136,9 +140,15 @@ def review_progress(reviews: List[Dict[str, Any]], image_id: str,
             "decisions": decisions, "my_decision": my}
 
 
-def training_eligibility(asset_type: str, review_status: str) -> tuple[bool, str | None]:
+def training_eligibility(
+    asset_type: str,
+    review_status: str,
+    consent_active: bool = True,
+) -> tuple[bool, str | None]:
     """Training only needs verified photographic assets. Unknown stays
     unverified; non-photographic types keep metadata with an exclusion reason."""
+    if not consent_active:
+        return False, "consent_revoked"
     asset_type = (asset_type or "unknown").strip().lower()
     if asset_type not in ASSET_TYPES:
         asset_type = "unknown"
@@ -156,7 +166,11 @@ def training_export_rows(rows: List[Dict[str, Any]], reviews: List[Dict[str, Any
     out = []
     for r in rows:
         st = image_status(reviews, r["id"])
-        eligible, _ = training_eligibility(r.get("asset_type", "unknown"), st)
+        eligible, _ = training_eligibility(
+            r.get("asset_type", "unknown"),
+            st,
+            r.get("consent_active", True),
+        )
         if eligible:
             out.append(r)
     return out
@@ -282,6 +296,7 @@ def sync_manifest(dataset_root: Path) -> int:
             reviewed_asset[rev["image_id"]] = rev["asset_type"]
     overrides = load_asset_type_overrides(dataset_root / ASSET_TYPE_LOG)
     verified = 0
+    from .breeder_collection import consent_active
     for r in rows:
         st = image_status(reviews, r["id"])
         r["review_status"] = st
@@ -292,7 +307,9 @@ def sync_manifest(dataset_root: Path) -> int:
         if asset_type not in ASSET_TYPES:
             asset_type = "unknown"
         r["asset_type"] = asset_type
-        eligible, reason = training_eligibility(asset_type, st)
+        active_consent = consent_active(dataset_root, r.get("contributor_id"))
+        r["consent_active"] = active_consent
+        eligible, reason = training_eligibility(asset_type, st, active_consent)
         r["training_eligible"] = eligible
         r["exclusion_reason"] = reason
         if st == "verified":

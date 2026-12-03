@@ -335,6 +335,50 @@ export interface DatasetCandidate {
   my_decision?: 'approved' | 'rejected' | 'ambiguous' | null;
   special_check?: string;
   image_url?: string;
+  individual_id?: string | null;
+  cattery_id?: string | null;
+  contributor_id?: string | null;
+  photographer?: string | null;
+  consent_active?: boolean;
+}
+
+export interface DatasetContributor {
+  contributor_id: string;
+  display_name: string;
+  contact_reference: string;
+  cattery_id?: string | null;
+  consent_status: 'active' | 'revoked' | 'missing';
+  consent_date?: string | null;
+  consent_reference?: string | null;
+  consent_scope: string[];
+  consent_active: boolean;
+}
+
+export interface DatasetAnimal {
+  animal_id: string;
+  breed_id: 'manx' | 'siamese';
+  cattery_id: string;
+  identification_evidence: string;
+}
+
+export interface CollectionDashboardBreed {
+  breed_id: string;
+  target: number;
+  eligible_images: number;
+  remaining: number;
+  unique_individuals: number;
+  unique_catteries: number;
+}
+
+export interface CollectionDashboard {
+  generated: string;
+  contributors: {
+    total: number;
+    consent_complete: number;
+    active: number;
+    revoked: number;
+  };
+  per_breed: Record<string, CollectionDashboardBreed>;
 }
 
 export interface DatasetReview {

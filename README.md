@@ -293,6 +293,7 @@ npm run build --prefix frontend      # tsc -b && vite build
 - [Breed Baseline Evaluation](Documentation/Breed-Baseline-Evaluation.md) — shipped classifier on the frozen eligible set: 14.3% top-1, 0/9 asserted correct, no tuning.
 - [Breed Experiment Results](Documentation/Breed-Experiment-Results.md) — isolated frozen-encoder pilot, grouped-CV results and the data-collection recommendation.
 - [Felid Detection Audit](Documentation/Felid-Detection-Audit.md) — why dark-coated leopards and jaguars can return `NO FELINE DETECTED`, with the test matrix, false negatives and validation-gated fixes.
+- [Breeder Collection Workflow](Documentation/Breeder-Collection-Workflow.md) — consent-gated Manx/Siamese intake, animal IDs, provenance, Dataset Studio review and collection progress.
 - `Documentation/Decisions.md` and `AGENTS.md` — decision log and repo-specific guidance for coding agents. These files are gitignored and local-only; they are not published to GitHub.
 
 ---

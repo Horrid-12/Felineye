@@ -13,7 +13,14 @@ import {
   ClipboardCheck,
 } from 'lucide-react';
 import { api } from '../services/api';
-import { DatasetCandidate, DatasetStats, DatasetGaps } from '../types';
+import {
+  CollectionDashboard,
+  DatasetAnimal,
+  DatasetCandidate,
+  DatasetContributor,
+  DatasetGaps,
+  DatasetStats,
+} from '../types';
 import { AlertBanner, PageHeader } from '../components/ui/JournalPrimitives';
 
 const SELECT_CLS =
@@ -64,6 +71,284 @@ interface StatsProps {
   onStats: (s: DatasetStats) => void;
 }
 
+const BreederCollectionPanel: React.FC<{
+  session: string;
+  dashboard: CollectionDashboard | null;
+  onRefresh: () => void;
+}> = ({ session, dashboard, onRefresh }) => {
+  const [contributors, setContributors] = useState<DatasetContributor[]>([]);
+  const [animals, setAnimals] = useState<DatasetAnimal[]>([]);
+  const [message, setMessage] = useState('');
+  const [contributorForm, setContributorForm] = useState({
+    display_name: '',
+    contact_reference: '',
+    consent_reference: '',
+    cattery_id: '',
+  });
+  const [animalForm, setAnimalForm] = useState({
+    breed_id: 'manx' as 'manx' | 'siamese',
+    cattery_id: '',
+    identification_evidence: '',
+    animal_id: '',
+  });
+  const [uploadForm, setUploadForm] = useState({
+    contributor_id: '',
+    animal_id: '',
+    cattery_id: '',
+    photographer: '',
+    collection_date: new Date().toISOString().slice(0, 10),
+    consent_reference: '',
+    file: null as File | null,
+  });
+
+  const refresh = useCallback(() => {
+    Promise.all([
+      api.getDatasetContributors(session),
+      api.getDatasetAnimals(session),
+    ])
+      .then(([contributorsResponse, animalsResponse]) => {
+        setContributors(contributorsResponse.items);
+        setAnimals(animalsResponse.items);
+      })
+      .catch(() => undefined);
+    onRefresh();
+  }, [session, onRefresh]);
+
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
+  const submitContributor = async (event: React.FormEvent) => {
+    event.preventDefault();
+    try {
+      const contributor = await api.createDatasetContributor(session, {
+        ...contributorForm,
+        consent_scope: ['collection', 'machine_learning'],
+      });
+      setMessage(`Contributor created: ${contributor.contributor_id}`);
+      setContributorForm({ display_name: '', contact_reference: '', consent_reference: '', cattery_id: '' });
+      refresh();
+    } catch (error: any) {
+      setMessage(error?.message || 'Contributor creation failed.');
+    }
+  };
+
+  const submitAnimal = async (event: React.FormEvent) => {
+    event.preventDefault();
+    try {
+      const animal = await api.createDatasetAnimal(session, animalForm);
+      setMessage(`Animal registered: ${animal.animal_id}`);
+      setAnimalForm({ ...animalForm, identification_evidence: '', animal_id: '' });
+      refresh();
+    } catch (error: any) {
+      setMessage(error?.message || 'Animal registration failed.');
+    }
+  };
+
+  const submitUpload = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!uploadForm.file) {
+      setMessage('Choose an image first.');
+      return;
+    }
+    try {
+      const result = await api.uploadDatasetContribution(session, uploadForm as {
+        file: File;
+        contributor_id: string;
+        animal_id: string;
+        cattery_id: string;
+        photographer: string;
+        collection_date: string;
+        consent_reference: string;
+      });
+      setMessage(`Image added to Dataset Studio as pending: ${result.contribution_id}`);
+      setUploadForm({ ...uploadForm, file: null });
+      refresh();
+    } catch (error: any) {
+      setMessage(error?.message || 'Image upload failed.');
+    }
+  };
+
+  const revoke = async (contributor: DatasetContributor) => {
+    const reason = window.prompt(`Revoke consent for ${contributor.display_name}. Reason:`);
+    if (!reason?.trim()) return;
+    try {
+      await api.revokeDatasetConsent(session, contributor.contributor_id, reason);
+      setMessage(`Consent revoked for ${contributor.contributor_id}.`);
+      refresh();
+    } catch (error: any) {
+      setMessage(error?.message || 'Consent revocation failed.');
+    }
+  };
+
+  return (
+    <div className="journal-plate p-4 space-y-4" data-testid="breeder-collection">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 className={`${LABEL} text-felid-muted-ink`}>BREEDER-CONSENTED COLLECTION</h3>
+          <p className="text-xs font-sans text-felid-muted-ink mt-1">
+            Public availability is never permission. Every image enters Dataset Studio as pending.
+          </p>
+        </div>
+        {dashboard && (
+          <span className="text-xs font-mono text-felid-cobalt-ink">
+            consent complete {dashboard.contributors.consent_complete}/{dashboard.contributors.total}
+          </span>
+        )}
+      </div>
+
+      {dashboard && (
+        <div className="grid sm:grid-cols-2 gap-2">
+          {Object.values(dashboard.per_breed).map((breed) => (
+            <div key={breed.breed_id} className="bg-felid-elevated/60 border border-felid-border rounded-sm p-3 text-xs font-mono">
+              <div className="flex justify-between gap-2">
+                <b className="uppercase">{breed.breed_id.replace(/-/g, ' ')}</b>
+                <span>{breed.remaining} remaining</span>
+              </div>
+              <div className="text-felid-muted-ink mt-1">
+                {breed.eligible_images}/{breed.target} eligible · {breed.unique_individuals} individuals ·{' '}
+                {breed.unique_catteries} catteries
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      {contributors.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {contributors.map((contributor) => (
+            <div
+              key={contributor.contributor_id}
+              className="inline-flex items-center gap-2 border border-felid-border bg-felid-elevated/60 rounded-sm px-2.5 py-1.5 text-[11px] font-mono"
+            >
+              <span>{contributor.display_name} · {contributor.consent_status}</span>
+              {contributor.consent_active && (
+                <button
+                  type="button"
+                  onClick={() => revoke(contributor)}
+                  className="text-felid-pomegranate-ink underline"
+                >
+                  revoke
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <p className="text-xs font-mono text-felid-muted-ink" role="status">{message}</p>
+      <div className="grid lg:grid-cols-3 gap-4">
+        <form onSubmit={submitContributor} className="space-y-2">
+          <h4 className={LABEL}>REGISTER CONTRIBUTOR + CONSENT</h4>
+          {([
+            ['display_name', 'Contributor name'],
+            ['contact_reference', 'Contact reference'],
+            ['consent_reference', 'Consent reference'],
+            ['cattery_id', 'Cattery ID (optional)'],
+          ] as const).map(([key, label]) => (
+            <input
+              key={key}
+              required={key !== 'cattery_id'}
+              aria-label={label}
+              placeholder={label}
+              value={contributorForm[key]}
+              onChange={(event) => setContributorForm({ ...contributorForm, [key]: event.target.value })}
+              className="w-full border border-felid-border-strong bg-felid-surface px-2 py-1.5 text-xs"
+            />
+          ))}
+          <button type="submit" className="px-3 py-1.5 bg-felid-cobalt text-felid-on-cobalt text-xs">
+            Record ML consent
+          </button>
+        </form>
+
+        <form onSubmit={submitAnimal} className="space-y-2">
+          <h4 className={LABEL}>REGISTER INDIVIDUAL ANIMAL</h4>
+          <select
+            aria-label="Animal breed"
+            value={animalForm.breed_id}
+            onChange={(event) => setAnimalForm({ ...animalForm, breed_id: event.target.value as 'manx' | 'siamese' })}
+            className="w-full border border-felid-border-strong bg-felid-surface px-2 py-1.5 text-xs"
+          >
+            <option value="manx">Manx</option>
+            <option value="siamese">Siamese</option>
+          </select>
+          {([
+            ['cattery_id', 'Cattery ID'],
+            ['animal_id', 'Animal ID (optional)'],
+            ['identification_evidence', 'Identification evidence'],
+          ] as const).map(([key, label]) => (
+            <input
+              key={key}
+              required={key !== 'animal_id'}
+              aria-label={label}
+              placeholder={label}
+              value={animalForm[key]}
+              onChange={(event) => setAnimalForm({ ...animalForm, [key]: event.target.value })}
+              className="w-full border border-felid-border-strong bg-felid-surface px-2 py-1.5 text-xs"
+            />
+          ))}
+          <button type="submit" className="px-3 py-1.5 bg-felid-cobalt text-felid-on-cobalt text-xs">
+            Register animal
+          </button>
+        </form>
+
+        <form onSubmit={submitUpload} className="space-y-2">
+          <h4 className={LABEL}>ADD PHOTOGRAPH</h4>
+          <select
+            required
+            aria-label="Contributor"
+            value={uploadForm.contributor_id}
+            onChange={(event) => setUploadForm({ ...uploadForm, contributor_id: event.target.value })}
+            className="w-full border border-felid-border-strong bg-felid-surface px-2 py-1.5 text-xs"
+          >
+            <option value="">Contributor</option>
+            {contributors.filter((item) => item.consent_active).map((item) => (
+              <option key={item.contributor_id} value={item.contributor_id}>{item.display_name}</option>
+            ))}
+          </select>
+          <select
+            required
+            aria-label="Animal"
+            value={uploadForm.animal_id}
+            onChange={(event) => setUploadForm({ ...uploadForm, animal_id: event.target.value })}
+            className="w-full border border-felid-border-strong bg-felid-surface px-2 py-1.5 text-xs"
+          >
+            <option value="">Individual animal</option>
+            {animals.map((item) => (
+              <option key={item.animal_id} value={item.animal_id}>{item.animal_id} · {item.breed_id}</option>
+            ))}
+          </select>
+          {([
+            ['cattery_id', 'Cattery ID'],
+            ['photographer', 'Photographer'],
+            ['consent_reference', 'Consent reference'],
+          ] as const).map(([key, label]) => (
+            <input
+              key={key}
+              required
+              aria-label={label}
+              placeholder={label}
+              value={uploadForm[key]}
+              onChange={(event) => setUploadForm({ ...uploadForm, [key]: event.target.value })}
+              className="w-full border border-felid-border-strong bg-felid-surface px-2 py-1.5 text-xs"
+            />
+          ))}
+          <input
+            required
+            aria-label="Photograph"
+            type="file"
+            accept="image/jpeg,image/png"
+            onChange={(event) => setUploadForm({ ...uploadForm, file: event.target.files?.[0] || null })}
+            className="w-full text-xs"
+          />
+          <button type="submit" className="px-3 py-1.5 bg-felid-cobalt text-felid-on-cobalt text-xs">
+            Add pending photograph
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};
+
 export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats }) => {
   const [breeds, setBreeds] = useState<string[]>([]);
   const [filterBreed, setFilterBreed] = useState('');
@@ -74,6 +359,7 @@ export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
   const [gaps, setGaps] = useState<DatasetGaps | null>(null);
+  const [collectionDashboard, setCollectionDashboard] = useState<CollectionDashboard | null>(null);
 
   const refreshStats = useCallback(() => {
     api
@@ -87,7 +373,18 @@ export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats
       .getDatasetGaps(session)
       .then((g) => setGaps(g))
       .catch(() => undefined);
+    api
+      .getCollectionDashboard(session)
+      .then((dashboard) => setCollectionDashboard(dashboard))
+      .catch(() => undefined);
   }, [session, onStats]);
+
+  const refreshCollectionDashboard = useCallback(() => {
+    api
+      .getCollectionDashboard(session)
+      .then((dashboard) => setCollectionDashboard(dashboard))
+      .catch(() => undefined);
+  }, [session]);
 
   useEffect(() => {
     refreshStats();
@@ -388,6 +685,12 @@ export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats
           </p>
         </div>
       )}
+
+      <BreederCollectionPanel
+        session={session}
+        dashboard={collectionDashboard}
+        onRefresh={refreshCollectionDashboard}
+      />
 
       <div className="journal-plate overflow-hidden" data-testid="candidate-table">
         <div className="flex items-center justify-between px-4 py-2.5 border-b border-felid-border bg-felid-elevated/60">
