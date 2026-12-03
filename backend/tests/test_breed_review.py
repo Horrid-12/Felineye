@@ -39,6 +39,16 @@ def test_single_reviewer_resolves_by_default(tmp_path):
     assert image_status(load_reviews(reviews), "a" * 64) == "contested"
 
 
+def test_quality_gate_is_not_a_second_human_reviewer(tmp_path):
+    reviews = tmp_path / "reviews.jsonl"
+    append_review(reviews, "a" * 64, "manx", "quality-gate", "rejected",
+                  "foreign_breed")
+    assert image_status(load_reviews(reviews), "a" * 64) == "rejected"
+
+    append_review(reviews, "a" * 64, "manx", "Howwid", "approved")
+    assert image_status(load_reviews(reviews), "a" * 64) == "verified"
+
+
 def test_gallery_status_filter_isolates_contested_rows(tmp_path):
     _manifest(tmp_path, [_row(1), _row(2)])
     reviews = tmp_path / "reviews.jsonl"

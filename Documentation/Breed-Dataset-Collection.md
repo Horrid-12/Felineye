@@ -76,9 +76,10 @@ Nothing was promoted: all 45 new rows are `pending` / `candidates` / `unverified
 ## Round-3 top-up (2026-12-03)
 
 The target was 80 additional eligible photos (Siamese +26, Manx +21, NFO +14,
-Tonkinese +13) to reach 25–30/breed. Review is now partially complete:
-**185/303 rows are verified, 20 Siamese rows remain pending, and 3 Manx rows are
-contested**. The eligible total is **71**.
+Tonkinese +13) to reach 25–30/breed. Review is now complete:
+**303/303 rows have a final status, with 206 verified and 71 training-eligible**.
+Automated `quality-gate` flags are retained in the append-only log but do not
+count as a second human reviewer; your human decision supersedes them.
 
 | Breed | Listings scanned | New candidates | Skipped / rejected | Eligible after | Remaining to 30 |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -92,8 +93,8 @@ contested**. The eligible total is **71**.
 All 83 new rows decode, match their stored metadata, and passed the collector
 colour and relevance gates. Review galleries:
 `review_gallery--{breed}-pending.html` plus `review_gallery-contested.html`.
-The 20 remaining pending rows are Siamese; the three contested Manx rows need an
-independent second decision.
+All rows now have a final status. The three Manx quality-gate conflicts resolve
+to your human decisions; they are not treated as unresolved human disputes.
 
 **Source feasibility (measured, not estimated):**
 
@@ -110,9 +111,9 @@ independent second decision.
   still depends on human review, not on more scraping.
 
 **Conclusion:** the 80-eligible target is not reachable from Commons in one
-round. Resolve the 20 pending Siamese rows and three contested Manx rows, then
-source Manx and Siamese externally with recorded consent. Freeze and rerun the
-author-held-out comparison only after the new rows are second-reviewed; the
+round. Source Manx and Siamese externally with recorded consent. Freeze and rerun
+the author-held-out comparison only after the new rows are collected and
+reviewed; the
 current comparison remains the 2026-11-14 result (fine-tuned head 62.9% vs
 shipped 14.3% top-1), not a new claim.
 

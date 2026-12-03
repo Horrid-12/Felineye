@@ -87,12 +87,22 @@ def image_status(reviews: List[Dict[str, Any]], image_id: str,
                  required: int | None = None) -> str:
     """verified | rejected | ambiguous | contested | pending.
 
-    A verdict needs ``required`` distinct reviewers agreeing (default from
-    ``REVIEW_APPROVALS_REQUIRED``, 1 = single reviewer decides). Conflicting
-    decisions stay ``contested`` and are never auto-resolved.
+    ``quality-gate`` is an automated pre-review rejection, not a second human
+    reviewer. A human decision therefore supersedes that flag; conflicts among
+    human reviewers remain ``contested``.
     """
     need = required if required is not None else required_reviewers()
     mine = [r for r in reviews if r["image_id"] == image_id]
+    automated = [
+        r for r in mine
+        if r["reviewer"].strip().lower() == DEFAULT_QUALITY_REVIEWER
+    ]
+    mine = [
+        r for r in mine
+        if r["reviewer"].strip().lower() != DEFAULT_QUALITY_REVIEWER
+    ]
+    if not mine:
+        return "rejected" if automated else "pending"
     decisions = {r["decision"] for r in mine}
     reviewers = {r["reviewer"].strip().lower() for r in mine}
     if len(decisions) > 1:
