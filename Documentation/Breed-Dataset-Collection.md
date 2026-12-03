@@ -76,9 +76,9 @@ Nothing was promoted: all 45 new rows are `pending` / `candidates` / `unverified
 ## Round-3 top-up (2026-12-03)
 
 The target was 80 additional eligible photos (Siamese +26, Manx +21, NFO +14,
-Tonkinese +13) to reach 25–30/breed. Only candidates were collected; review was
-not performed, so **eligible stayed at 70** and total candidates rose from 220 to
-**303**.
+Tonkinese +13) to reach 25–30/breed. Review is now partially complete:
+**185/303 rows are verified, 20 Siamese rows remain pending, and 3 Manx rows are
+contested**. The eligible total is **71**.
 
 | Breed | Listings scanned | New candidates | Skipped / rejected | Eligible after | Remaining to 30 |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -87,11 +87,13 @@ not performed, so **eligible stayed at 70** and total candidates rose from 220 t
 | Norwegian Forest Cat | 49 | **30** | 1 near-dupe, 1 monochrome | 16 | 14 |
 | Tonkinese | 65 (+ first pass) | **13** | 15 already, 2 legacy, 1 monochrome | 17 | 13 |
 | Siberian | 100 | **10** | 3 already, 1 legacy | 24 | 6 |
-| **Total** | | **83** | | **70** | **80** |
+| **Total** | | **83** | | **71** | **79** |
 
-All 83 new rows decode, match their stored metadata, pass the collector colour and
-relevance gates, and are `pending` with no quality flags. Review galleries:
+All 83 new rows decode, match their stored metadata, and passed the collector
+colour and relevance gates. Review galleries:
 `review_gallery--{breed}-pending.html` plus `review_gallery-contested.html`.
+The 20 remaining pending rows are Siamese; the three contested Manx rows need an
+independent second decision.
 
 **Source feasibility (measured, not estimated):**
 
@@ -108,10 +110,11 @@ relevance gates, and are `pending` with no quality flags. Review galleries:
   still depends on human review, not on more scraping.
 
 **Conclusion:** the 80-eligible target is not reachable from Commons in one
-round. Review the 83 pending rows, then source Manx and Siamese externally with
-recorded consent. Until then the freeze stays at 70 and the author-held-out
-comparison remains the 2026-11-14 result (fine-tuned head 62.9% vs shipped 14.3%
-top-1), not a new claim.
+round. Resolve the 20 pending Siamese rows and three contested Manx rows, then
+source Manx and Siamese externally with recorded consent. Freeze and rerun the
+author-held-out comparison only after the new rows are second-reviewed; the
+current comparison remains the 2026-11-14 result (fine-tuned head 62.9% vs
+shipped 14.3% top-1), not a new claim.
 
 **Metadata repair (2026-12-03):** the collector now writes decoded thumbnail
 width/height/bytes/format, and `--repair-metadata` rewrote all 220 pre-existing
