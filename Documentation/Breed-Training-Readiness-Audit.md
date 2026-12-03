@@ -160,3 +160,10 @@ something class weights can fix.
    sensitivity check, not an optional one.
 
 No record was removed, relabelled or edited by this audit.
+
+## Addendum — 2026-12-03
+
+- **Stored-file dimensions repaired.** The collector now records `width`, `height`, `bytes` and `format` from the decoded thumbnail. `collect_breed_dataset.py --repair-metadata` rewrote all **220** existing manifest rows; every row now matches its file. The audit's 960 px finding still describes the effective source bytes, but the metadata no longer claims multi-megapixel originals.
+- **Explicit grouping fields added.** `individual_id`, `cattery_id` and `group_notes` can be recorded with `review_breed_candidates.py annotate`; training groups union equal non-null IDs, with relation tags `same_individual` / `same_cattery`. No IDs were invented: existing rows default to `null` until a source states one.
+- **Second-review queue.** `gallery --status contested` produces a focused gallery for the second reviewer; the review log remains append-only and the default quorum is unchanged, so existing single-review rows are not retroactively invalidated.
+- These are tooling/metadata changes only. No label, split, eligibility, model or production inference changed.

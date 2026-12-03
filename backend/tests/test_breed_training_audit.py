@@ -72,6 +72,24 @@ def test_groups_exact_near_duplicate_and_author():
     assert sorted(group["size"] for group in author_groups) == [2, 2]
 
 
+def test_groups_explicit_individual_and_cattery_ids():
+    rows = [
+        _record("a", "manx", phash="0000000000000000", author="Alice"),
+        _record("b", "manx", phash="ffffffffffffffff", author="Bob"),
+        _record("c", "siamese", phash="aaaaaaaaaaaaaaaa", author="Carol"),
+        _record("d", "siamese", phash="5555555555555555", author="Dave"),
+    ]
+    rows[0]["individual_id"] = "cattery-x/misty"
+    rows[1]["individual_id"] = "cattery-x/misty"
+    rows[2]["cattery_id"] = "cattery-y"
+    rows[3]["cattery_id"] = "cattery-y"
+
+    groups = build_image_groups(rows)
+    assert sorted(group["size"] for group in groups) == [2, 2]
+    assert any("same_individual" in group["relations"] for group in groups)
+    assert any("same_cattery" in group["relations"] for group in groups)
+
+
 def test_split_feasibility_rejects_tiny_classes():
     import hashlib
 

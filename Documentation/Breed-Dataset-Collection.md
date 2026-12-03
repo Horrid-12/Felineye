@@ -1,6 +1,6 @@
 # Breed Dataset — Collection Pipeline
 
-**Date:** 2026-11-10 (updated 2026-11-12) · **Status:** Infrastructure ready; pilot collected and reviewed. No training, no production change.
+**Date:** 2026-11-10 (updated 2026-12-03) · **Status:** Infrastructure ready; pilot collected and reviewed. Stored-file metadata repaired; individual/cattery annotation and a contested-row second-review gallery added. No training, no production change.
 
 ## How to run
 
@@ -11,9 +11,17 @@ backend\.venv\Scripts\python.exe backend\scripts\collect_breed_dataset.py --gaps
 # Round-2 top-up: 20 *new* candidates each for the two priority breeds
 backend\.venv\Scripts\python.exe backend\scripts\collect_breed_dataset.py --breeds siamese,manx --per-breed 20
 
+# Rewrite width/height/bytes/format from the decoded files (no network; --dry-run first)
+backend\.venv\Scripts\python.exe backend\scripts\collect_breed_dataset.py --repair-metadata --dry-run
+backend\.venv\Scripts\python.exe backend\scripts\collect_breed_dataset.py --repair-metadata
+
 # Quality audit of already-collected rows (no network; --dry-run to preview)
 backend\.venv\Scripts\python.exe backend\scripts\collect_breed_dataset.py --audit-quality
 backend\.venv\Scripts\python.exe backend\scripts\collect_breed_dataset.py --reject-flagged --reviewer quality-gate
+
+# Record source-stated grouping IDs, then rebuild the review galleries
+backend\.venv\Scripts\python.exe backend\scripts\review_breed_candidates.py annotate --image <sha256> --individual-id <id> --cattery-id <id> --note "<source>"
+backend\.venv\Scripts\python.exe backend\scripts\review_breed_candidates.py gallery --status contested
 
 # Progress only (no network)
 backend\.venv\Scripts\python.exe backend\scripts\collect_breed_dataset.py --offline-report
@@ -24,7 +32,9 @@ A thin breed is topped up even if it already has 25 rows (including rejected
 ones). Use `--gaps` to see how many eligible photos are still missing.
 
 **Outputs** (`backend/datasets/breed-v1/`, images gitignored; manifest tracked):
-- `manifest.jsonl` — one JSON row/image: `id` (=SHA-256), `breed_id`, `split`, `file`, `sha256`, `phash` (dHash-64), `source`, `title`, `description_url`, `author`, `license`, `license_url`, `attribution_required`, `width`, `height`, `bytes`, `label_confidence`, `review_status`, `reviewers`, `asset_type`, `training_eligible`, `exclusion_reason`, `audit_reason`, `collected_at`, `category_hint`, `retrieval` (category/subcategory/search), `quality` (colour profile) and `quality_flags`.
+- `manifest.jsonl` — one JSON row/image: `id` (=SHA-256), `breed_id`, `split`, `file`, `sha256`, `phash` (dHash-64), `source`, `title`, `description_url`, `author`, `license`, `license_url`, `attribution_required`, `width`, `height`, `bytes`, `format`, `label_confidence`, `review_status`, `reviewers`, `asset_type`, `training_eligible`, `exclusion_reason`, `audit_reason`, `collected_at`, `category_hint`, `retrieval` (category/subcategory/search), `individual_id`, `cattery_id`, `group_notes`, `quality` (colour profile) and `quality_flags`.
+  - `width`/`height`/`bytes`/`format` always describe the **stored thumbnail**, not the Commons original. `--repair-metadata` backfills rows written before this was fixed.
+  - `individual_id`/`cattery_id` are source-stated identifiers, not guesses. Record them with `review_breed_candidates.py annotate`; they union training groups so one cat or one cattery cannot straddle a split. `null` means the source did not state it.
 - `progress.json` — per-breed candidates vs 230 target + shortage.
 - `collection_gap.json` — round-2 gap: eligible photos, target (default 30), remaining and estimated new candidates per priority breed.
 - `images/candidates/{breed_id}/{sha256}.jpg` — always `unverified`, never `train`.
@@ -62,6 +72,52 @@ Batch 1 (2026-11-10, 50 candidates) was unusable: 23 of the 25 Siamese rows were
 The Siamese top-up is healthy: every new row is a colour photo and `--audit-quality` leaves it flag-free. **Manx is the limiting case** — Wikimedia Commons exposes only ~33 usable listings across the whole category tree and search, so a repeat run always skips the same titles. Manx cannot reach 30 eligible photographs from Commons alone; it needs a second source or an accepted lower target.
 
 Nothing was promoted: all 45 new rows are `pending` / `candidates` / `unverified` / `training_eligible=false`.
+
+## Round-3 top-up (2026-12-03)
+
+The target was 80 additional eligible photos (Siamese +26, Manx +21, NFO +14,
+Tonkinese +13) to reach 25–30/breed. Only candidates were collected; review was
+not performed, so **eligible stayed at 70** and total candidates rose from 220 to
+**303**.
+
+| Breed | Listings scanned | New candidates | Skipped / rejected | Eligible after | Remaining to 30 |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Siamese | 300 | **30** | 76 already, 6 monochrome, 4 legacy, 2 licence, 1 near-dupe | 4 | 26 |
+| Manx | 33 | **0** | 31 already, 1 licence, 1 legacy | 9 | 21 |
+| Norwegian Forest Cat | 49 | **30** | 1 near-dupe, 1 monochrome | 16 | 14 |
+| Tonkinese | 65 (+ first pass) | **13** | 15 already, 2 legacy, 1 monochrome | 17 | 13 |
+| Siberian | 100 | **10** | 3 already, 1 legacy | 24 | 6 |
+| **Total** | | **83** | | **70** | **80** |
+
+All 83 new rows decode, match their stored metadata, pass the collector colour and
+relevance gates, and are `pending` with no quality flags. Review galleries:
+`review_gallery--{breed}-pending.html` plus `review_gallery-contested.html`.
+
+**Source feasibility (measured, not estimated):**
+
+- **Manx cannot reach 30 from Wikimedia Commons.** The whole category tree
+  exposed only 33 listings; 31 were already collected and the other two were
+  rejected. A repeat run returns the same titles. The +21 target needs a
+  breeder-consented second source or an accepted lower target.
+- **Siamese cannot reach +26 from Commons alone.** 300 listings were scanned;
+  76 were already collected. At the pilot's 4.4% eligible yield, +26 needs about
+  586 new candidates, which Commons does not expose. The 30 new rows are a
+  top-up, not a solution.
+- **NFO, Tonkinese and Siberian candidates can plausibly close their gaps** if
+  review approves them at the observed prior yields (0.64 / 0.68 / 0.96). That
+  still depends on human review, not on more scraping.
+
+**Conclusion:** the 80-eligible target is not reachable from Commons in one
+round. Review the 83 pending rows, then source Manx and Siamese externally with
+recorded consent. Until then the freeze stays at 70 and the author-held-out
+comparison remains the 2026-11-14 result (fine-tuned head 62.9% vs shipped 14.3%
+top-1), not a new claim.
+
+**Metadata repair (2026-12-03):** the collector now writes decoded thumbnail
+width/height/bytes/format, and `--repair-metadata` rewrote all 220 pre-existing
+rows. Zero rows now disagree with their stored file. Two Tonkinese rows whose
+Commons titles name “chatterie de l’Esprit d’Edenvane” carry an explicit
+`cattery_id=edenvane`; no individual IDs were invented.
 
 ## Pilot report
 

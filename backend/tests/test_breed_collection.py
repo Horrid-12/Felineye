@@ -74,6 +74,50 @@ def test_manifest_append_and_unverified_split(tmp_path):
     assert rows[0]["reviewers"] == []
 
 
+def test_repair_manifest_metadata_describes_stored_file(tmp_path):
+    from backend.app.services.breed_dataset import (
+        append_manifest, repair_manifest_metadata,
+    )
+    image = tmp_path / "images/candidates/siamese/a.jpg"
+    image.parent.mkdir(parents=True)
+    image.write_bytes(_jpeg(size=(640, 480)))
+    manifest = tmp_path / "manifest.jsonl"
+    append_manifest(manifest, {
+        "id": "a", "breed_id": "siamese", "file": "images/candidates/siamese/a.jpg",
+        "width": 4096, "height": 3072, "bytes": 1, "label_confidence": "unverified",
+    })
+
+    dry = repair_manifest_metadata(tmp_path, apply=False)
+    assert dry["updated"] == 1 and dry["applied"] is False
+    assert load_manifest(manifest)[0]["width"] == 4096
+
+    report = repair_manifest_metadata(tmp_path)
+    row = load_manifest(manifest)[0]
+    assert report["updated"] == 1
+    assert (row["width"], row["height"]) == (640, 480)
+    assert row["bytes"] == image.stat().st_size
+    assert row["format"] == "jpeg"
+    assert row["individual_id"] is None and row["cattery_id"] is None
+
+
+def test_group_id_annotation_requires_a_unique_prefix(tmp_path):
+    from backend.app.services.breed_dataset import (
+        append_manifest, set_group_ids,
+    )
+    manifest = tmp_path / "manifest.jsonl"
+    append_manifest(manifest, {"id": "abc123", "breed_id": "manx"})
+    append_manifest(manifest, {"id": "abc456", "breed_id": "manx"})
+
+    with pytest.raises(ValueError):
+        set_group_ids(tmp_path, "abc")
+
+    row = set_group_ids(tmp_path, "abc123", individual_id="cattery-x/misty",
+                        cattery_id="cattery-x", note="source page")
+    assert row["individual_id"] == "cattery-x/misty"
+    assert row["cattery_id"] == "cattery-x"
+    assert set_group_ids(tmp_path, "abc123", cattery_id="cattery-x")["group_notes"] == ["source page"]
+
+
 def test_progress_report_counts_shortages(tmp_path):
     from backend.app.services.breed_dataset import append_manifest
     p = tmp_path / "manifest.jsonl"

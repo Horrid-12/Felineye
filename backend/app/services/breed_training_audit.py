@@ -135,6 +135,12 @@ def normalize_author(author: str) -> str:
     return tokens[0] if tokens else ""
 
 
+def _same_group_id(left: Dict[str, Any], right: Dict[str, Any], field: str) -> bool:
+    left_id = str(left.get(field) or "").strip().lower()
+    right_id = str(right.get(field) or "").strip().lower()
+    return bool(left_id and left_id == right_id)
+
+
 def build_image_groups(
     records: Sequence[Dict[str, Any]],
     *,
@@ -144,9 +150,10 @@ def build_image_groups(
 ) -> List[Dict[str, Any]]:
     """Group rows that must not be split across train/val/test.
 
-    Three relations are unioned: identical SHA-256, perceptual-hash distance at
-    or below ``phash_threshold``, and (optionally) the same normalised title
-    plus the same author (crop/revision siblings). Exact duplicates and phash
+    Relations unioned: identical SHA-256, perceptual-hash distance at or below
+    ``phash_threshold``, explicit source-stated ``individual_id`` or
+    ``cattery_id``, and (optionally) the same normalised title plus the same
+    author (crop/revision siblings). Exact duplicates and phash
     near-duplicates are *measured* relations; the title/author rule only adds a
     cautious bucket for uploads that are obviously the same photo session.
     """
@@ -159,6 +166,9 @@ def build_image_groups(
             union(i, j)
             continue
         if phash_distance(left.get("phash", ""), right.get("phash", "")) <= phash_threshold:
+            union(i, j)
+            continue
+        if _same_group_id(left, right, "individual_id") or _same_group_id(left, right, "cattery_id"):
             union(i, j)
             continue
         if group_same_title_author:
@@ -206,6 +216,10 @@ def build_image_groups(
                 and normalize_author(left.get("author", "")) == normalize_author(right.get("author", ""))
             ):
                 relations.add("same_author")
+            if _same_group_id(left, right, "individual_id"):
+                relations.add("same_individual")
+            if _same_group_id(left, right, "cattery_id"):
+                relations.add("same_cattery")
         groups.append(
             {
                 "group_id": group_id,

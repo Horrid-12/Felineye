@@ -30,7 +30,7 @@ if str(REPO) not in sys.path:
 
 from backend.app.services.breed_dataset import (  # noqa: E402
     CATEGORY_BY_BREED, CommonsClient, collect_breed, flag_manifest_quality,
-    legacy_test_hashes, load_manifest, progress_report,
+    legacy_test_hashes, load_manifest, progress_report, repair_manifest_metadata,
 )
 from backend.app.services.breed_review import (  # noqa: E402
     DEFAULT_QUALITY_REVIEWER, reject_flagged_candidates,
@@ -62,6 +62,8 @@ def main() -> int:
                     help="write collection_gap.json and exit (no network)")
     ap.add_argument("--audit-quality", action="store_true",
                     help="flag already-collected rows (colour/relevance) and exit (no network)")
+    ap.add_argument("--repair-metadata", action="store_true",
+                    help="rewrite width/height/bytes/format from the stored files and exit (no network)")
     ap.add_argument("--reject-flagged", action="store_true",
                     help="reject pending rows carrying quality flags and exit (no network)")
     ap.add_argument("--reviewer", default=DEFAULT_QUALITY_REVIEWER,
@@ -85,6 +87,16 @@ def main() -> int:
         report = write_gap_report(args.gap_target, breeds)
         print(json.dumps(report, indent=2))
         print(f"report: {DATASET_ROOT / 'collection_gap.json'}")
+        return 0
+
+    if args.repair_metadata:
+        report = repair_manifest_metadata(DATASET_ROOT, apply=not args.dry_run)
+        (DATASET_ROOT / "metadata_repair.json").write_text(
+            json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(f"scanned={report['scanned']} updated={report['updated']} "
+              f"unchanged={report['unchanged']} missing={len(report['missing'])} "
+              f"applied={report['applied']}")
+        print(f"report: {DATASET_ROOT / 'metadata_repair.json'}")
         return 0
 
     if args.audit_quality:

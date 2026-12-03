@@ -26,3 +26,17 @@ $env:REVIEW_APPROVALS_REQUIRED="1"   # 1 = single reviewer decides; 2 = dual sig
 - With the default `REVIEW_APPROVALS_REQUIRED=1`, one reviewer's decision is final. Set `2` to require two **different handles** on different sessions.
 - No reviewer may edit another reviewer's row (append-only; reconciliation = new contested input, never silent overwrite).
 - Reject/ambiguous decisions always carry a reason; categories stay `candidates` until verified.
+
+## Second-review queue
+
+Contested rows and optional dual sign-off do not require changing the global quorum. Generate a focused gallery and hand it to the second handle:
+
+```powershell
+# Only rows with conflicting decisions (reviewer-b decides independently)
+backend\.venv\Scripts\python.exe backend\scripts\review_breed_candidates.py gallery --status contested
+
+# Rows that already have one review but no verdict (requires REVIEW_APPROVALS_REQUIRED=2)
+backend\.venv\Scripts\python.exe backend\scripts\review_breed_candidates.py report
+```
+
+Record the second decision with `decide --reviewer reviewer-b`. A conflicting decision leaves the row `contested`; it never silently overwrites the first review. Keep the default quorum of 1 unless a batch is explicitly enrolled in dual verification, because raising it retroactively turns every one-review row back into `pending`.

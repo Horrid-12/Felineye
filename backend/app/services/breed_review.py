@@ -333,21 +333,27 @@ def review_report(dataset_root: Path, reviewer: str | None = None) -> Dict[str, 
             "per_breed": per, "special_checks": SPECIAL_CHECKS}
 
 
-def gallery_html(dataset_root: Path, breed: str | None = None) -> str:
+def gallery_html(dataset_root: Path, breed: str | None = None,
+                 review_status: str | None = None) -> str:
     """Self-contained review gallery. Embeds images as file:// links relative."""
     manifest_path = dataset_root / "manifest.jsonl"
     reviews = load_reviews(dataset_root / "reviews.jsonl")
     rows = [json.loads(l) for l in manifest_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     if breed:
         rows = [r for r in rows if r["breed_id"] == breed]
+    if review_status:
+        rows = [r for r in rows if image_status(reviews, r["id"]) == review_status]
     cards = []
     for r in rows:
         st = image_status(reviews, r["id"])
         check = SPECIAL_CHECKS.get(r["breed_id"], "Generic breed checklist.")
+        group = (f"Individual: {r.get('individual_id') or '—'} · "
+                 f"Cattery: {r.get('cattery_id') or '—'}")
         cards.append(f"""<div class=card data-status="{st}">
 <img src="{r['file']}" alt="{r['id'][:12]}" loading=lazy>
 <div class=meta><b>{r['breed_id']}</b> · {st} · {r['width']}×{r['height']} · {r['bytes']//1024} KB<br>
 Author: {r['author']} · Licence: {r['license']}<br>
+{group}<br>
 Source: <a href="{r['description_url']}">{r['title'][:70]}</a> · {r['source']}<br>
 <b>Check:</b> {check}<br>
 <details class=rev><summary>reviews ({len([x for x in reviews if x['image_id']==r['id']])})</summary>

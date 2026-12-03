@@ -553,6 +553,87 @@ def flag_manifest_quality(dataset_root: Path, apply: bool = True) -> Dict[str, A
             "applied": bool(apply and rows), "items": flagged}
 
 
+def repair_manifest_metadata(dataset_root: Path, apply: bool = True) -> Dict[str, Any]:
+    """Recompute stored-file metadata instead of trusting the Commons original.
+
+    The collector downloads a 960 px thumbnail but older rows recorded the
+    original file's width/height. This decodes every referenced file and
+    rewrites ``width``, ``height``, ``bytes`` and ``format`` to describe the
+    bytes on disk. Missing files are reported, never fabricated. No review,
+    label, split or eligibility field is touched.
+    """
+    manifest_path = dataset_root / "manifest.jsonl"
+    rows = load_manifest(manifest_path)
+    changes: List[Dict[str, Any]] = []
+    missing: List[str] = []
+    for row in rows:
+        row.setdefault("individual_id", None)
+        row.setdefault("cattery_id", None)
+        path = dataset_root / row["file"] if row.get("file") else None
+        if path is None or not path.exists():
+            missing.append(row.get("id", ""))
+            continue
+        data = path.read_bytes()
+        try:
+            _image, width, height, fmt = validate_image_bytes(data)
+        except ValueError:
+            missing.append(row.get("id", ""))
+            continue
+        fields = {"width": width, "height": height, "bytes": len(data), "format": fmt}
+        diff = {k: {"before": row.get(k), "after": v} for k, v in fields.items()
+                if row.get(k) != v}
+        if not diff:
+            continue
+        row.update(fields)
+        changes.append({"id": row.get("id"), "breed_id": row.get("breed_id"),
+                        "file": row.get("file"), "changes": diff})
+    if apply and changes:
+        tmp = dataset_root / "manifest.jsonl.tmp"
+        tmp.write_text("".join(json.dumps(r, ensure_ascii=True) + "\n" for r in rows),
+                       encoding="utf-8")
+        tmp.replace(manifest_path)
+    return {"generated": time.strftime("%Y-%m-%d"), "scanned": len(rows),
+            "updated": len(changes), "unchanged": len(rows) - len(changes) - len(missing),
+            "missing": missing, "applied": bool(apply and changes),
+            "items": changes}
+
+
+def set_group_ids(dataset_root: Path, image_id: str, *,
+                  individual_id: str | None = None,
+                  cattery_id: str | None = None,
+                  note: str = "") -> Dict[str, Any]:
+    """Record source-stated individual/cattery identifiers on one row.
+
+    Explicit IDs are stronger than the author proxy: same-individual photos and
+    one cattery's litters must never straddle a split. Values are only set when
+    supplied; blank means "not stated by the source", not "unknown cat".
+    """
+    manifest_path = dataset_root / "manifest.jsonl"
+    rows = load_manifest(manifest_path)
+    matches = [r for r in rows if str(r.get("id", "")).startswith(image_id)]
+    if len(matches) != 1:
+        raise ValueError(f"image prefix {image_id!r} matched {len(matches)} rows")
+    row = matches[0]
+    if individual_id is not None:
+        row["individual_id"] = individual_id.strip() or None
+    if cattery_id is not None:
+        row["cattery_id"] = cattery_id.strip() or None
+    row.setdefault("individual_id", None)
+    row.setdefault("cattery_id", None)
+    if note.strip():
+        row.setdefault("group_notes", [])
+        if note.strip() not in row["group_notes"]:
+            row["group_notes"].append(note.strip())
+    tmp = dataset_root / "manifest.jsonl.tmp"
+    tmp.write_text("".join(json.dumps(r, ensure_ascii=True) + "\n" for r in rows),
+                   encoding="utf-8")
+    tmp.replace(manifest_path)
+    return {"id": row["id"], "breed_id": row.get("breed_id"),
+            "individual_id": row.get("individual_id"),
+            "cattery_id": row.get("cattery_id"),
+            "group_notes": row.get("group_notes", [])}
+
+
 def collect_breed(
     breed_id: str, category: str, per_breed: int, client: CommonsClient,
     dataset_root: Path, legacy_hashes: Set[str], known_sha: Set[str],
@@ -654,7 +735,8 @@ def collect_breed(
             "title": f["title"], "description_url": f["description_url"],
             "author": f["author"], "license": f["license"],
             "license_url": f["license_url"],
-            "attribution_required": True, "width": f["width"], "height": f["height"],
+            "attribution_required": True, "width": w, "height": h,
+            "format": fmt,
             "bytes": len(data), "label_confidence": "unverified", "reviewers": [],
             "review_status": "pending",
             "audit_reason": None, "collected_at": time.strftime("%Y-%m-%d"),
@@ -664,6 +746,7 @@ def collect_breed(
             "asset_type": guess_asset_type(f["title"]),
             "training_eligible": False,
             "exclusion_reason": None,
+            "individual_id": None, "cattery_id": None,
         })
     return counts
 

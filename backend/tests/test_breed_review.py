@@ -39,6 +39,18 @@ def test_single_reviewer_resolves_by_default(tmp_path):
     assert image_status(load_reviews(reviews), "a" * 64) == "contested"
 
 
+def test_gallery_status_filter_isolates_contested_rows(tmp_path):
+    _manifest(tmp_path, [_row(1), _row(2)])
+    reviews = tmp_path / "reviews.jsonl"
+    append_review(reviews, f"{1:064x}", "siamese", "alice", "approved")
+    append_review(reviews, f"{1:064x}", "siamese", "bob", "rejected", "not a siamese")
+    append_review(reviews, f"{2:064x}", "siamese", "alice", "approved")
+
+    page = gallery_html(tmp_path, review_status="contested")
+    assert f"{1:064x}" in page
+    assert f"{2:064x}" not in page
+
+
 def test_two_reviewer_mode_via_env(tmp_path, monkeypatch):
     monkeypatch.setenv("REVIEW_APPROVALS_REQUIRED", "2")
     reviews = tmp_path / "reviews.jsonl"

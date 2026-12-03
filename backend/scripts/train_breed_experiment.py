@@ -389,9 +389,11 @@ def run_experiment(
             "primary": f"{FOLDS}-fold grouped stratified",
             "secondary": "leave-one-group-out",
             "grouping": (
-                "exact SHA-256 + pHash <= 10 + same title/author + same author"
+                "exact SHA-256 + pHash <= 10 + explicit individual/cattery ID "
+                "+ same title/author + same author"
                 if group_by_author
-                else "exact SHA-256 + pHash <= 10 + same title/author"
+                else "exact SHA-256 + pHash <= 10 + explicit individual/cattery ID "
+                "+ same title/author"
             ),
             "group_by_author": group_by_author,
         },
@@ -463,7 +465,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--group-by-author",
         action="store_true",
-        help="stricter sensitivity grouping: same photographer/cattery in one group",
+        help=("stricter sensitivity grouping: same photographer/cattery in one group. "
+              "Explicit manifest individual_id/cattery_id values always group regardless."),
     )
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
