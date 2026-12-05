@@ -70,6 +70,9 @@ def _breed_gap(breed: str, rows: List[Dict[str, Any]], reviews: List[Dict[str, A
     asset_counts: Dict[str, int] = {}
     reviewed_ids = {rev["image_id"] for rev in reviews}
     eligible = 0
+    eligible_individuals: set = set()
+    eligible_catteries: set = set()
+    identified_eligible = 0
     ineligible_verified = 0
     excluded_unknown = 0
     excluded_non_photographic = 0
@@ -86,6 +89,11 @@ def _breed_gap(breed: str, rows: List[Dict[str, Any]], reviews: List[Dict[str, A
         )
         if ok:
             eligible += 1
+            if row.get("individual_id"):
+                eligible_individuals.add(row["individual_id"])
+                identified_eligible += 1
+            if row.get("cattery_id"):
+                eligible_catteries.add(row["cattery_id"])
         elif status == "verified":
             ineligible_verified += 1
         if asset == "unknown":
@@ -115,6 +123,13 @@ def _breed_gap(breed: str, rows: List[Dict[str, Any]], reviews: List[Dict[str, A
         "decided": decided,
         **status_counts,
         "eligible": eligible,
+        # Specimen coverage: eligible *images* split by whether the individual
+        # cat is identified. Unknown identity is reported, never counted as a
+        # specimen.
+        "eligible_specimens": len(eligible_individuals),
+        "identified_images": identified_eligible,
+        "unknown_identity_images": eligible - identified_eligible,
+        "unique_catteries": len(eligible_catteries),
         "remaining": remaining,
         "target": target,
         "completion_pct": round(min(1.0, eligible / target) * 100, 1),

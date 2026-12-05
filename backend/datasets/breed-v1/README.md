@@ -12,4 +12,10 @@ source-stated `individual_id`/`cattery_id` (null when the source does not state
 one); training groups union those IDs. Repair stale metadata with
 `collect_breed_dataset.py --repair-metadata`.
 
+Evidence-backed specimen assignments (named series / same-photo pairs /
+same-session series only; everything else stays explicitly unknown) are
+append-only in `specimen_assignments.jsonl`, applied by
+`backend/scripts/assign_specimen_ids.py`. See
+`Documentation/Specimen-Identity.md` for rules and coverage.
+
 **Re-run:** `backend\.venv\Scripts\python.exe backend\scripts\collect_breed_dataset.py --offline-report`

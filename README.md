@@ -294,6 +294,7 @@ npm run build --prefix frontend      # tsc -b && vite build
 - [Breed Experiment Results](Documentation/Breed-Experiment-Results.md) — isolated frozen-encoder pilot, grouped-CV results and the data-collection recommendation.
 - [Felid Detection Audit](Documentation/Felid-Detection-Audit.md) — why dark-coated leopards and jaguars can return `NO FELINE DETECTED`, with the test matrix, false negatives and validation-gated fixes.
 - [Breeder Collection Workflow](Documentation/Breeder-Collection-Workflow.md) — consent-gated Manx/Siamese intake, animal IDs, provenance, Dataset Studio review and collection progress.
+- [Specimen Identity](Documentation/Specimen-Identity.md) — evidence-backed individual IDs for breed-v1, coverage (57/222 eligible identified), deliberate unknowns, and group-safe split guarantees.
 - `Documentation/Decisions.md` and `AGENTS.md` — decision log and repo-specific guidance for coding agents. These files are gitignored and local-only; they are not published to GitHub.
 
 ---

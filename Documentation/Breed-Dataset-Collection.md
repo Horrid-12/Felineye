@@ -142,6 +142,13 @@ specimens: several rows are crops of a single photo or same-author/same-cat
 series and `individual_id` is still unrecorded, so grouped splitting by
 author remains necessary.
 
+**Specimen identity (2026-12-06):** evidence-backed `individual_id`s were
+assigned to same-cat series (named multi-photo cats, same-photo crop pairs,
+same-session series) — 18 individuals covering 57/222 eligible images, with
+the remaining 165 explicitly unknown. Rules, coverage table, deliberate
+unknowns and split-safety guarantees: `Documentation/Specimen-Identity.md`.
+Image counts above are not specimen counts.
+
 **Asset classification, remaining breeds (2026-12-05):** all 128 remaining
 verified+`unknown` rows (Siamese 72, Norwegian Forest Cat 27, Manx 19,
 Siberian 10) were viewed on labeled contact sheets and classified per image

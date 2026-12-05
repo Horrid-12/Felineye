@@ -209,6 +209,10 @@ const BreederCollectionPanel: React.FC<{
                 {breed.eligible_images}/{breed.target} eligible · {breed.unique_individuals} individuals ·{' '}
                 {breed.unique_catteries} catteries
               </div>
+              <div className="text-felid-muted-ink mt-0.5">
+                {breed.identified_images ?? 0} identified · {breed.unknown_identity_images ?? 0} unknown ID ·{' '}
+                max {breed.images_per_specimen_max ?? 0}/specimen
+              </div>
             </div>
           ))}
         </div>
@@ -671,6 +675,8 @@ export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats
                     <span>{g.ambiguous} ambiguous</span>
                     <span>{g.pending} pending</span>
                     <span>{g.excluded_non_photographic} non-photo excluded</span>
+                    <span>{g.eligible_specimens ?? '—'} specimens</span>
+                    <span>{g.unknown_identity_images ?? '—'} unknown ID</span>
                     <span className="text-felid-cobalt-ink">
                       {g.estimated_candidates_needed == null
                         ? 'yield unknown — collect a sample'

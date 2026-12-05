@@ -312,6 +312,11 @@ def collection_dashboard(root: Path, target_by_breed: Dict[str, int]) -> Dict[st
         ]
         animals_set = {row.get("individual_id") for row in tracked_rows if row.get("individual_id")}
         catteries_set = {row.get("cattery_id") for row in tracked_rows if row.get("cattery_id")}
+        from collections import Counter
+        per_specimen = Counter(
+            row["individual_id"] for row in eligible_rows if row.get("individual_id")
+        )
+        identified_images = sum(per_specimen.values())
         by_breed[breed] = {
             "breed_id": breed,
             "target": target,
@@ -319,6 +324,12 @@ def collection_dashboard(root: Path, target_by_breed: Dict[str, int]) -> Dict[st
             "remaining": max(0, target - len(eligible_rows)),
             "unique_individuals": len(animals_set),
             "unique_catteries": len(catteries_set),
+            # Specimen coverage over eligible images: identified vs explicitly
+            # unknown identity, plus the largest same-specimen series.
+            "identified_images": identified_images,
+            "unknown_identity_images": len(eligible_rows) - identified_images,
+            "eligible_specimens": len(per_specimen),
+            "images_per_specimen_max": max(per_specimen.values(), default=0),
         }
     consent_complete = sum(1 for row in contributors_list if row["consent_active"])
     return {

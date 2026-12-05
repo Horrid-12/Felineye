@@ -368,6 +368,10 @@ export interface CollectionDashboardBreed {
   remaining: number;
   unique_individuals: number;
   unique_catteries: number;
+  identified_images?: number;
+  unknown_identity_images?: number;
+  eligible_specimens?: number;
+  images_per_specimen_max?: number;
 }
 
 export interface CollectionDashboard {
@@ -428,6 +432,12 @@ export interface DatasetGapBreed {
   pending: number;
   /** Verified + photographic assets only. Never includes excluded rows. */
   eligible: number;
+  /** Distinct identified individuals among eligible images. */
+  eligible_specimens?: number;
+  identified_images?: number;
+  /** Eligible images with no individual identity (reported, not a specimen). */
+  unknown_identity_images?: number;
+  unique_catteries?: number;
   remaining: number;
   target: number;
   completion_pct: number;

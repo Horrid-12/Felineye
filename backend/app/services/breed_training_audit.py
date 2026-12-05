@@ -471,7 +471,7 @@ def build_audit(
             "Five breeds only; all other CFA breeds are absent.",
             "One human reviewer per row; no inter-reviewer agreement estimate.",
             "The label is Commons category membership plus a visual review, not pedigree.",
-            "There is no individual_id field; same-cat grouping is inferred from hashes, pHash, title and author.",
+            "individual_id coverage is partial (evidence-backed series only); remaining same-cat grouping is inferred from hashes, pHash, title and author.",
             "Scores from the production breed classifier are uncalibrated softmax values.",
         ],
     }
@@ -874,8 +874,10 @@ Read-only snapshot of **{len(rows)} training-eligible images**, created
 - Five breeds only; no other CFA breed is represented.
 - Each row has one human approval. There is no inter-reviewer agreement and no
   pedigree evidence; Commons category membership is a weak label.
-- No `individual_id` field exists. Same-cat groups are inferred from SHA-256,
-  pHash distance and title/author, and may miss different photos of one cat.
+- `individual_id` coverage is partial: only evidence-backed same-cat series
+  carry IDs (see `specimen_assignments.jsonl`). Other same-cat groups are
+  inferred from SHA-256, pHash distance and title/author, and may miss
+  different photos of one cat.
 - The snapshot is small (imbalance {class_imbalance(rows)['imbalance_ratio']}x) and
   cannot support an independent per-breed test set.
 - The production breed classifier's scores are uncalibrated softmax values.

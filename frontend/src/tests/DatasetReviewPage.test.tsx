@@ -269,3 +269,24 @@ it('workspace queues quality-gate-only rejections (no human review) but not huma
   expect(screen.getByText(/Image 1 of 1/)).toBeTruthy();
   expect(screen.getByText(/automated rejection — no human review yet/i)).toBeTruthy();
 });
+
+it('breeder panel shows specimen coverage per breed', async () => {
+  vi.spyOn(api, 'getCollectionDashboard').mockResolvedValue({
+    generated: '2026-12-06',
+    contributors: { total: 0, consent_complete: 0, active: 0, revoked: 0 },
+    per_breed: {
+      manx: {
+        breed_id: 'manx', target: 30, eligible_images: 28, remaining: 2,
+        unique_individuals: 2, unique_catteries: 0,
+        identified_images: 6, unknown_identity_images: 22,
+        eligible_specimens: 2, images_per_specimen_max: 4,
+      },
+    },
+  } as any);
+
+  render(<DatasetReviewPage />);
+  await act(async () => { fireEvent.change(screen.getByTestId('reviewer-input'), { target: { value: 'reviewer-a' } }); });
+  await act(async () => { fireEvent.click(screen.getByText('Sign in')); });
+
+  expect(await screen.findByText(/6 identified · 22 unknown ID · max 4\/specimen/)).toBeTruthy();
+});
