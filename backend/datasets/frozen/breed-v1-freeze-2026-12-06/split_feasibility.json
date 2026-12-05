@@ -1,0 +1,3782 @@
+{
+  "feasible": true,
+  "rules": {
+    "atomic_unit": "image group (exact + pHash <= 10 + same title/author)",
+    "min_test_groups_per_breed": 5,
+    "min_val_groups_per_breed": 3,
+    "min_train_groups_per_breed": 1,
+    "note": "A test set smaller than five images per breed cannot estimate a per-breed rate with useful precision, so it is not created."
+  },
+  "per_breed": {
+    "manx": {
+      "images": 28,
+      "groups": 24,
+      "groups_available_after_mixed": 24,
+      "mixed_breed_groups": 0,
+      "test_groups_possible": 5,
+      "val_groups_possible": 3,
+      "required_groups": 9,
+      "feasible": true,
+      "max_test_fraction_of_groups": 1.0
+    },
+    "norwegian-forest-cat": {
+      "images": 44,
+      "groups": 42,
+      "groups_available_after_mixed": 42,
+      "mixed_breed_groups": 0,
+      "test_groups_possible": 5,
+      "val_groups_possible": 3,
+      "required_groups": 9,
+      "feasible": true,
+      "max_test_fraction_of_groups": 1.0
+    },
+    "siamese": {
+      "images": 78,
+      "groups": 60,
+      "groups_available_after_mixed": 60,
+      "mixed_breed_groups": 0,
+      "test_groups_possible": 5,
+      "val_groups_possible": 3,
+      "required_groups": 9,
+      "feasible": true,
+      "max_test_fraction_of_groups": 1.0
+    },
+    "siberian": {
+      "images": 34,
+      "groups": 29,
+      "groups_available_after_mixed": 29,
+      "mixed_breed_groups": 0,
+      "test_groups_possible": 5,
+      "val_groups_possible": 3,
+      "required_groups": 9,
+      "feasible": true,
+      "max_test_fraction_of_groups": 1.0
+    },
+    "tonkinese": {
+      "images": 38,
+      "groups": 20,
+      "groups_available_after_mixed": 20,
+      "mixed_breed_groups": 0,
+      "test_groups_possible": 5,
+      "val_groups_possible": 3,
+      "required_groups": 9,
+      "feasible": true,
+      "max_test_fraction_of_groups": 1.0
+    }
+  },
+  "bottleneck_breeds": [],
+  "total_images": 222,
+  "total_groups": 175,
+  "singleton_groups": 155,
+  "alternative": {
+    "recommended": "repeated grouped stratified cross-validation",
+    "detail": "Train and evaluate with 5-fold grouped cross-validation over the 68 atomic groups, reporting mean and spread across folds. Keep no independent test set until at least 5 groups per breed exist outside training and validation.",
+    "minimum_external_holdout_per_breed": 5,
+    "additional_images_needed": {
+      "manx": 0,
+      "norwegian-forest-cat": 0,
+      "siamese": 0,
+      "siberian": 0,
+      "tonkinese": 0
+    }
+  },
+  "id_to_group": {
+    "0f624c47ab52eeee06c119e76aae2156d91e790d1fd0cf35108d018e3b60a280": "grp-1f57d819cc0a",
+    "256c2bdbe13b5d57ad5d6159d659d2b5e1e5d8c088ed49ecd52b0706ad677989": "grp-1f57d819cc0a",
+    "35b59a3b591eb09fa7dd7ee296acd4b968c4e7752667a27c9a12cd33baab12ce": "grp-1f57d819cc0a",
+    "5f8b6b6e8f0ce1fdae55336b097adf4d64d54ce2013a57f4f7409825bbc8f166": "grp-1f57d819cc0a",
+    "894a8f6c1603700dcc10e6c4c386456b2ed1ae50f6b86c4ab079b0cbd3419162": "grp-1f57d819cc0a",
+    "c4f1460b1b75c402197e6c5b16907f05f58adca7f60cbdf63fa238564236752b": "grp-1f57d819cc0a",
+    "de3123b87aef0d7b54da2703b6e46aef37b99f7f28f79788c24791a73d641bc0": "grp-1f57d819cc0a",
+    "f40821a79a59ef944bd312e3d0d3cd7f770fab82e521120106257993877d4e3f": "grp-1f57d819cc0a",
+    "059e12a5963772f8f05c8a7ef9a1e0277f3fe5bacfb73e5cf9305221752e8ab5": "grp-9716ffd7d56b",
+    "32d90b25a92be088419ae5f6c55ad19047afa266af29315561332f3ce22dc697": "grp-9716ffd7d56b",
+    "436bf271a9db762439fd89bf4ea8f7eab47e3c6908dc353d56d9246c6e90402f": "grp-9716ffd7d56b",
+    "78705254e06a3c9e5cea55b607072b5175ad44d62d15d23ca942b15e3b6c43ab": "grp-9716ffd7d56b",
+    "79ec959ec3f6e1e1b765f34f88b54b3b13de003915c52c27e50f0acfa456e7ff": "grp-9716ffd7d56b",
+    "91556e0b9a63dccbea94435ece19681e9622d06590e145d4d512b695ab35b3f9": "grp-9716ffd7d56b",
+    "c0b7f6267b1c7fe5718cd4c392d38fe3ca332653c29fa884cfbad9b92ad5b0fe": "grp-9716ffd7d56b",
+    "ca8635e03a7e9ec00b6f61bd7f65afd348431c113b2a225322e2e9468c6005eb": "grp-9716ffd7d56b",
+    "22aeda7a6329e4822a3503d82b2345580966b54b5d2e6de36dd00f6c4074a881": "grp-365f7080d03e",
+    "331caa17042c1b188f1d8478132a494b6cfe18c9722a09016d1a32924f1491c2": "grp-365f7080d03e",
+    "6b8178b84b933924e5b11208d27c8c7f4e1d6ede9cc932ce6ca94775279e45b4": "grp-365f7080d03e",
+    "708d37c818e19c538117bc48bf0d82e1e8f895247fbf67f83b02d1b759a1d55f": "grp-365f7080d03e",
+    "795f462999e0e23b5fd9db525716a0a6735dee4dcada2c93678ee199ae8e04d9": "grp-365f7080d03e",
+    "8587956cfeef1c35dac30885fffd146c9865df0510dc5e015d9d0d46cea67511": "grp-365f7080d03e",
+    "fe4d0c6db2584e334bc3166f1f93adb77e600e7a4e37738d5aa20ec9a1097041": "grp-365f7080d03e",
+    "17f05c735f94c8a61b2795c209aaf932a0c8ddd4724c693da951cc0447d30d72": "grp-6db280e4bc24",
+    "30aecdcc3533ffd79f44e85830891fec3cf8f945b382c290370d3a350f6fe0ef": "grp-6db280e4bc24",
+    "42738294533e1dc0a2e399d92c9c960265498c8d6f849dc312e5f2bc8dd2e6ca": "grp-6db280e4bc24",
+    "ae5507568aeffa02e9e237ab6231c47c68610046ae97015a45142d118e26ffba": "grp-6db280e4bc24",
+    "b04a5fc4798e192b7667c403dbea8625767d662362caffb2c2b12e8b47f1d31d": "grp-6db280e4bc24",
+    "385422e32a33591f8dc64b6eb5b29a5217b2a4d41d711ef722a1b4d7deb112fb": "grp-000c38954456",
+    "5effee0c709b4abc1e19d7d16b944ed705d35d1114c6cb7a5ba63c263adee47a": "grp-000c38954456",
+    "b5ee743512d4ee84f680726b6d44c56d1361e49dfe8a99336e073d6a9f9ea411": "grp-000c38954456",
+    "d7636b64261009a3df796606b672a9fa922a6db93edf7930a09fcbd96fc1f526": "grp-000c38954456",
+    "251f468a3bdf2a18c3d1d7eff20b25329244593f3662e47f372f6c223f67dbe6": "grp-59c7dacfde89",
+    "4f7fff599fae6512f8e4b2e202c898c6acea0315ba1f50fbaa84bf85448b7f1c": "grp-59c7dacfde89",
+    "7e83930f43cada86de0ce751fcd2bc0bcdf1371dee9824f8db1d15f2551e4d23": "grp-59c7dacfde89",
+    "fea375fa29571f770d5251430237e1396460bb604585e214b79976eb5595baff": "grp-59c7dacfde89",
+    "185467edb54c4cb56915011e51aadb9af4c090135ff83f7fe2ccac960f74b939": "grp-99372ee0c730",
+    "2e996bca15c3727d2accc365fb6efde2128a33f7d4cff5cf16b8ae0c75a63b8a": "grp-99372ee0c730",
+    "4522c6519ca1c81a44fead4f976dedc0e2a94d0acf0ad0de6142cc25f484a578": "grp-99372ee0c730",
+    "bf8b15af2c892b3ff88b5a2947c8f73fd038c6ebded6cf1e89ba5201be27641a": "grp-99372ee0c730",
+    "3fa371c3b7951c049b127837c80eac8fed9e8706eea1f842c5c06e429423d5ba": "grp-d5c160ce0dee",
+    "ccfc3818dc21c8b89046f29d03480cd4c81d6b6fadd0f6bb5aaf5e73ba4867d1": "grp-d5c160ce0dee",
+    "ffc0b97a62fbe6edccce4fc551bd20fb7ad91b3ed90d4c7b953c7004ac8d1319": "grp-d5c160ce0dee",
+    "8ab1255df584504b74ab5b4cdeaacc358e6e99139701fee8940982ea81cfa91c": "grp-10d39fbd2fa5",
+    "b5a3b5eee10b3b24a855d9f4d7ad6c510fa0dda0bc5198259ed00b215631b7a0": "grp-10d39fbd2fa5",
+    "12f6c44b5b189bbeca7da7abb24b1067637c012d7398fd78e89a72d6bc62d8db": "grp-121ed5f4b83f",
+    "8a65927ba96c54f1cb0df351e234465d313f6e6e1532994f3878580fc9d44b79": "grp-121ed5f4b83f",
+    "f376c71c996f1b2a4f3f1571846a44f18b61f5c2386517790f30722f54c57f57": "grp-18e83fa07b92",
+    "fcd1de9be4c9df5055dfed970bef59a1427c5caabbef08321209d511f8273c54": "grp-18e83fa07b92",
+    "6d11296926bb22998b95a423a05d1205b66917e0b0e7e41335ca22421ddc6077": "grp-392103a07277",
+    "b0a5b912f2b5d339d30a32c5b23c67d7cef0c73324067ed16964cfc858383643": "grp-392103a07277",
+    "21ba5b0cf17d185c2730bdfbd30fa2faa495fbf90ae13fb13174e2b4df0ec89b": "grp-5534cc2f4577",
+    "695636d40a05bcbcc345f81ddd280cecddb860db7ff470dca52518a7486f9a9d": "grp-5534cc2f4577",
+    "3b0d7f406ff36db1d1486807a47c689ac86a9c6faffac1480a5b8b19a58e37b8": "grp-6204853b3288",
+    "77d980f24dd1dc91d19f832e6224c495bf94c10eae05a699ad312ca3430c7814": "grp-6204853b3288",
+    "4940c6362ceccd3ee41283fad889428aafad28d24f256b6114db6a7ad6bc380a": "grp-8bb4bbb6c597",
+    "8fed57d6e0f2cde4d4ab8230214322730a2f5790a3df93e32026a758528ce8f8": "grp-8bb4bbb6c597",
+    "7509552c8b074523b0da358b1266e1bda8a738da3f21cf98b19e6eda90503ecf": "grp-b835d7aafd95",
+    "b1b893da09cf64182d0bfe631e39f6bad8e7b64a4a3837be743b2408804556df": "grp-b835d7aafd95",
+    "05b0e79f30e50ef5c33490315d2dc0e640b83caf68b5c297084276bf8afa841e": "grp-b9ebbbd0366d",
+    "58217d2aa852502bcdf9d881c76ed2ed63e6a5a497aec00a5c0c3b94542ef890": "grp-b9ebbbd0366d",
+    "0796a172188bbeec61fa350a7d760a42e17a3a7396a3428e567f771d25597c51": "grp-bbc34ca3ab97",
+    "25ef12457e8980a8b1011aa57b8c0448b66be80f47de14477279c0aadfff0a4e": "grp-bbc34ca3ab97",
+    "414d0fffdaa0d580b0acee7ea4bdc47a1c439907594fbc35c04f303fbd2ea12e": "grp-edaf7dc3ab77",
+    "933b48a4db2252a42c4714e5b440f8043fbde3dd8f9c1c3b424c8357b7bfe37a": "grp-edaf7dc3ab77",
+    "565e85ac1a81a121f6d40d0ef512609c076feeb7400ed04cd015eadd1f9ef1ae": "grp-f32c45d70e92",
+    "5cf67d5f205fcad5396f69b350347aa43633b967a1dd7083f06dab4c3eafac83": "grp-f32c45d70e92",
+    "e88387743436a637834529115c1aff6e23801c7a3ec2d326284e7172b29df14c": "grp-000f75d8ed9d",
+    "abc07ad99cf15cb20ec1c0f76e416947917794ab3da5595f01579071e6ee6f01": "grp-002c740e3e67",
+    "1a94dfa471785dcd7b99ed176edd0c511f7e451368fd093d83982ffb2a6b4f30": "grp-05458b193d0c",
+    "bddee2f8c021fb8b824cfa660098e1dfd0bcb2699a5ace673034e8b811654c30": "grp-0647e01c83bd",
+    "a6905cedef53fbe3f9d648c61e15f8ceba9a6da39148ce0d35ce53f1f3aaccbc": "grp-09a7f103b88e",
+    "e1bf867f83634b27fd4439eae1b3812349d78da1927d7a026077e937a5474bab": "grp-0b299af5ba27",
+    "688393a78ff0f065460f06803000d78289637b1a6abeee376beb905ce8db6e05": "grp-0b3d7f7bfdfe",
+    "9c77c859b4ea64e4ddb00af1cc7b2fcabe8993be822d1b6481aa4742f6c86432": "grp-0bbc73525fc3",
+    "670e0ecfa036e28d5a3424125b2f219d20ddda886002c486c5fb2a23936d8c0d": "grp-0c8884aacdb6",
+    "15b94a328b66b8c9f9f50cbdea4f70878337ab27576bbab954b6458e9896c075": "grp-0e5675684ebb",
+    "66f1641cf26ccf6e8f92472881915f73310901680d9c134cc17ccf9e56d46388": "grp-0ea925aa0172",
+    "11d30d2225858cb7a2526ce685fc77534fc03d25bf8ee754539d51d7ce8f4dea": "grp-12113df7bf79",
+    "4ffc1fbcd8c61a3bca507362eaeaac416a4516544c77acbd70579af790419a20": "grp-126ac31bc183",
+    "8eaacf8fa1378b698be713127f63f5d3045820005f6875ed1edf06081fbf2648": "grp-1395d8d4ee16",
+    "d0115fe4e40c3fba5767cb7810870f9af41e09b117b8ef8ef67164d4777286ed": "grp-15c779ea0d8a",
+    "625f7a5bc43ca622e3e8c873e5c35120186f2796ed5ae1c8fdead0f380a6e64b": "grp-15e64955a076",
+    "49a553b024095f14b42c80155813c98a1c45edc1c1e886a7d074ef7b278776a2": "grp-1734f0b7bd4f",
+    "0636a69df956001a76a6bf94f4df62bcffccfc58f3da477baadb13cd3ac391cc": "grp-174cb965dfe6",
+    "9f9d773c19b2033bb253cb607e210c025bf7e33dee880b3e4f2b4ee65dbf6c0a": "grp-1ac07a5611c2",
+    "00ad45e13bb6e99f4b9d76762343e050a833868a9b422729e70904d261bffce0": "grp-245e2694e825",
+    "fcd0fd3a78f5deb2153cf3a0707a906e10a93e40754dc419981f64c48eea3919": "grp-25d0f0c90421",
+    "eed8d3d1e3cced833e72c20cd933176b5424b1206f022ba20c7cb66373098316": "grp-264895be743b",
+    "11c359a2db44a0d25534985042dac6eb8cf12441a2bf19be674ee71c38e6bff5": "grp-270c8bf90f3a",
+    "29c43e9c7df118d07fcf5c36daca1b3fd5f551277398849434c8af1ffffdf68d": "grp-2770759ad3b8",
+    "70d8a4480f5709e3b2ebb3ab2bda1072ef1c4566e84fe1c6e946bd6d0b3d0226": "grp-2b507c1a635c",
+    "b32d979702945f63e516a120ddf28dc5b6e9c95bfebacdba57e245c89cc43943": "grp-2f700d04dd6e",
+    "d37164e59e23b4348681c9be694752ed1f4040c1b299711d2cf908e9947295e7": "grp-306463ba37a7",
+    "098d2c95875e557e205a1ec74f43271d786c02a192ece75078d9fbca2877b15e": "grp-30ed619c067d",
+    "790cba6c54230ac4e3f0defa488b50a5fbf7ec56b4cc6f6e7fd6b10190a67736": "grp-319c6306a101",
+    "03255765822a856978163ef1c0f463d0d4bb716da5a21429add69823e9983b7f": "grp-32b07a45e328",
+    "4812fd998cdba7da90b21304554a3386ce0ea33f93f412f6a587c354e3ed684c": "grp-370b38e1fd02",
+    "10f9788d4bc1f5c66798955d3c23b152734646d7dc37722303a8ec2b4daf75c8": "grp-3a05f97ac3d6",
+    "36208921efa416474413f87728f0d61ccfa6838e0e724979646e0a3b285e7f0d": "grp-3ce45c4078b0",
+    "06e7c7a6f331953d8605dcecc8a6103bd4afdb328236f19c9152cb25df6abc1f": "grp-419b4ede8907",
+    "9b8a72ae9188161b456382f73314c9b40d8d5ea38fb11a599d45cf5ee54c8cfc": "grp-450a57a77143",
+    "371f04b0159b15a1feeac4da4e60a8488f3c359b05eaf2ed02e33584c27c9dc3": "grp-4576084a59d4",
+    "83ebdb654fe237c7314aaaed72a4766f6e90f1d24ea3ce667e603b886e4e551d": "grp-479d86ff9580",
+    "47d346971fe274c2886ed5a6408fff206b51c25074ca091723e55519499ca06c": "grp-47f610c11802",
+    "b8ada6a86b7f79cf5802737857a6aea223a04fb15b0a9ec3a584f2c2a3f10865": "grp-496ba98d68d3",
+    "8ac3b5f21edd0079cf718cae6a34e2847f1db0ba4cfffd678eda599c30ee1552": "grp-4aee808f5b06",
+    "3f73972420a4fb75731658810b06206b213d27474649920ea0db5aaab22c9f24": "grp-4d7575f874f6",
+    "a87ab4eac9cbc29ef8939297ae468075a91d98aadc0673dccb71d27648c68de9": "grp-4f656a536a71",
+    "1bdf8cce938a80cd06768c5e11e6fd287c7124390d7938c3f45f620312104486": "grp-4f7cad60225c",
+    "cf93a1f799119d1356ca7c1c6495f178eb6af6fc956b0f27eaba529435028252": "grp-51757d1d3c33",
+    "c4a8b7066a88655107a710ca966f0ff414ac0aa31962b2cf35ce60becdc02dd6": "grp-51ad0dbf3712",
+    "fadc2a9215ba60618ac6dbcc7acc3dfa32d6e0b6bd14051b2046720b60a02acf": "grp-52cdd2886e4e",
+    "ce9dde561619a484554033a3f2d5e903f02f3ecdd1f507c45e2079b5b4f549b9": "grp-5310cdfda754",
+    "c180a33f3b040dbee5a7a7f35bd3d4f81f2620959e6f82c9e8ca88d4cdaabcc2": "grp-53158bbefcad",
+    "af1dacf6ff8c61b7c39afb587511f1a4154f5a8471623a213560d2bd1ccfe119": "grp-551eb4c822ad",
+    "f172a92f3bfeace4554630212ec74e535ad2daed9edf11c1175b54561681f07c": "grp-589c2d80ab25",
+    "ccd7469d913731dff0aaac7a6f5cd0d95e68bbfa0d62d0bd509ed826c60d5cac": "grp-589c498efa2d",
+    "a0d8db9facdf264842b0b1092730b7cb64756ca926079ad861cc07ffb03c515e": "grp-591af42f4c78",
+    "3ece11e8a0cb746d9b71aa1b5005097dc852b82d10be84453d7a25f2e47fdbc6": "grp-5bb1c8c48f61",
+    "946805e4174fc50abdfa40354ff34fe7a7f38b5b61a38ed7677327e2047d7ab0": "grp-600c11bdee4b",
+    "c7a5ade36c8777767c8d36b82b37d76d0d0dbd387877479a5b07c21251dcc789": "grp-658a28597c44",
+    "41ad3bdbc423459a7ba9f2bbc7dc261aff2881e0793107289e70729f256bdb97": "grp-6922c2f02b30",
+    "23ed6312d9f3c6a9c3edd956450cf55ff74afb4c9caf998dd715d0c52d52622f": "grp-6d92e12da4b2",
+    "3f2d757111fc27c44a7dcf809560d0e04f354c0435d76cc7518dfeedff67c127": "grp-6da9637ab992",
+    "a2947cb953a3c90a7118aac5cfa233c2fe0483478840957bdf57c6b78d2febea": "grp-6f374bb68c1a",
+    "ba1d77cd1b77b50f646e629e15afde21179e85c8ceaba68d3700ad4816cc064f": "grp-70536394a215",
+    "b59885abe01257cd63f8fd503974852c18a85640c09ac7dff176c07d4634fb38": "grp-7339a99965cd",
+    "875a715aeae1facf44e6b8f0a3a42f1735e1266ff8404b758b17c0f7e3174738": "grp-73b8d100dcf9",
+    "92540683f5a429deab4522846201c4e8438d19c9196d48f317ff9566bc68dac3": "grp-761b5d1ee75c",
+    "5b0311ada11b1b32b26b42bebca0978de57ed1bb0ed73d071c411d6d87cbe2f0": "grp-7b1cc5cfce4c",
+    "d4174998dce4e531a33264d492965fa236895b184e13371343bb62313cc95eeb": "grp-7caef38d8b14",
+    "f95dcb05a10412b8e459e3d3927480062abd0213ce43642f3f3dae706a2b365e": "grp-7cbdd26c0554",
+    "07a065d7b80c8df45a571fdab1a90640b3c4529eddafefd3cb8a75bd4c2483ba": "grp-7dad33318c61",
+    "15b5021c484984d7968c8c7ca1c6dac90b897dd4f7f69b0325613276dfa4414c": "grp-7f5429f6b657",
+    "83467346927ec0c80dbeb271c90a46d9022f7ef47415f569cd230a70106d1008": "grp-7f732c53483d",
+    "ee8052df4a49398c80973f359f513d16d9843005be7e48d7279cff203cca522c": "grp-81f6e1d186d2",
+    "93e2ff89b2e23a1ef1afb559ead5c3d678f3c496ea3f9114313de70e054202d0": "grp-843186cc5f03",
+    "86bfbc7e429b25a7200b9d9ab2654e342a5af1597427435420e423d0593b8333": "grp-84c1e8c75c7b",
+    "95142884e35a06c5ad46b5bb26285ac14bc219f9b226d4e2bf7464c8169c23b8": "grp-852b8f62bf12",
+    "5ec7b62962fd90a2fd608b534aa93666469ac1cb614a8104876d73f671ecdd73": "grp-8538cc0519e0",
+    "25d7b7609c5cc71cc32297464dba08820017977b9df6b08faaeb52b8e7acf3c3": "grp-8654c34c4e45",
+    "0f1e434c0de09b4d143d1f2cdc4bb1012b089d89bcae22381802b033e5932d80": "grp-87b692985c65",
+    "5bdbb01de8800a0bf84ccaac528e1c7afcf5077c57394ef41047b85b499b5b79": "grp-8dd35b58973e",
+    "6f593d3f274dbcb57991cc502a30db5ffce188279cd940b82ef05f09e1b60439": "grp-8e30d4981b8d",
+    "8258b686fcf47d835d94026ce409b35589726e5fa611bf6e8968b41b3e272750": "grp-8fd5b9fc7f17",
+    "160ddb7192b4df804f0d4895dfeb606a534a4920df4d0c13378d9c9df3a45c39": "grp-90bb3a3bf50c",
+    "92364dce2029eff2fc31d58083b1f278d30592556a9826c3ca47ce972260d27a": "grp-95bc9e916eeb",
+    "90b484d1e8688758eee4e84070e47df97566b3b8ee5e2b73836e110a41baad53": "grp-96c7389c7b43",
+    "3f7f3863a6b3df03a63a3033c8e2d6a06c0ca91319b7dd3d10aa356c5f75ef2b": "grp-97a707770bd7",
+    "8dbac2c6ddd697f9c142ca4fa067a6f9bd2a454c1aee4d488338a6d005ddcb63": "grp-9906cddc08b6",
+    "522c28a6a81889c3ad80ac0ea72004e6a0a4e171bbf43f158e638109ec9dcda2": "grp-9bbfa55a64e7",
+    "0c3cbb6a9411f33eee314a467e39ff7d9a41b191c30c76edf9a08147c5874317": "grp-9ec990608ad8",
+    "c9e7351ca6f11362fdd89eb59c75e23e97d070f08f1c1f7730c9c369244cd9de": "grp-a1904eebf19e",
+    "049e58e1b0c39e37f72fed246f18dd3c1bdbe14687943b47a5cab1f8aedcac94": "grp-a1fc2e4f6d88",
+    "df7fbce2444089023240247d2c5586897ff3628b200a20c325898c6ef2d5f9c9": "grp-a54a8ca1fcd8",
+    "07502eb60d263174558811b00b8b6802d2f28c8e9b6d542ca33726aebe0e35e7": "grp-a57921f1d534",
+    "aa576a3ad88789d1c6c1d83d7a9129ae517da7a5d988590308a05726d3e577ec": "grp-a6c63b3b1a9c",
+    "e7af831e3297d04d13a31e94695c646462377ba01cf63c19b59ed978544843fd": "grp-a8daedbfd971",
+    "8bc12eee5a2cd93e38e124d64cc4d1bb780e2076b0c356719c4411bd3de423a9": "grp-ab8ccd996b13",
+    "155b95be385be435ad7cc547730e6c01714e8961c4a5cb7ee8bc990e5f30fdfd": "grp-ac2f6b95e1a7",
+    "efc4e534dae4ab5e32bc770d9fa601c4ec0a07d0b5cf47f5e4f80bac6842cd1c": "grp-ac2f94458298",
+    "81207e3df57ef0b59f4b157fe0b9fd32dc8e6beb8580a9a04f97396a099fa56a": "grp-ad15aed4b74c",
+    "85b5b5d752abffd0ebc6dc9b7aeb1aeed2bd68725817c9cec88a1823494e2fc4": "grp-adb3d64ca574",
+    "78efec70995e415946e94a778bf4530588df4541ace6a5e2155f99e97ad78d58": "grp-ae533fbb8824",
+    "fff36a3e767283b705fd044749432be1a1ad6caef3160315abfa67b93a90f7af": "grp-ae9131317118",
+    "0efbd0d43c23c31cdbb1bee914c6075ee55a30f8f2b89d715e22c40248db65e2": "grp-afee38207a94",
+    "d21abfeab1edcf0a319c93032b05bd9fd9ef05a20a8e2cf4a1809c1c788fdb25": "grp-b0dfcc3f9a33",
+    "134769471c9d8d4e8f21d14f4f77296bb3207036dc25794d5cde7a15dee2363d": "grp-b2782c21bef8",
+    "2a5182f5c08be6b32b11ca3f0ac121d5ba3e37b3150f001167749b7144c1dd25": "grp-b284a7d20efc",
+    "28ec2212b9bfd70f66669b1c858bce4a02cb52057817a1a088b60c0a81e1aea8": "grp-b3d13a644189",
+    "4ed8c54c0c6a35cdd86c11cf90b4bf7811345b18989a9cb2794098acc1f8ad57": "grp-b41bff29d980",
+    "412c6897547775428cfa7301a93ca41534496b532f5520d5df03eb7a3d92a24b": "grp-b51fd411e59d",
+    "11cced5ed30574d9bc6990054742611a5e6f42c24edc4414375a3cd85a2f72e0": "grp-b984a070b832",
+    "8c59eabb0f9fa3c904c3ff37017061f1039a465c93349b72f298a448f2a421eb": "grp-ba514499413d",
+    "3ca7679363b77b1c44f02dd37387c0112c3f14c09103fc5873de1f839acf8239": "grp-bb316cb292f7",
+    "127577fadb8c4ee109d20f8ee471e06093f374a8b53fa8a1aab2143b6c8b0242": "grp-bd4dfa920760",
+    "c059a7044fb2a59d6af034e9a45c3e353cc8c056edf5522306dd22b23fd84f4f": "grp-bd66d842e94d",
+    "53c616f6e5a2c21787f539672f914199464d1f7fdcef3ee423f82ac29c75aee6": "grp-be0fb43e7987",
+    "0db076252452eb8c8781e379bb36739bb5fa3cb8fdf384be08903947092f0a0a": "grp-be3364bed1e5",
+    "34fd47a7a47532d08e72de3696131925fc7a41489e31faa88645aa154f9b2cac": "grp-be76574916b0",
+    "87553f51d25ca67572ae070ba5641cbee9a7a788151e23dc959e52d4449b423c": "grp-c0fc2555c97f",
+    "268e82ca43d3b81529f2d8e1ad694ad71a3cd429d1ed34cd0a3b03cbe4f6acc2": "grp-c28c41e7381f",
+    "2786d977e70d09756cf753e22499d9a5959ea86599debae713bc0077b95c5001": "grp-c5197c92cc89",
+    "ebe34ca8d1a710dbc7a4f757f78ab1cd67a4033fe028b86b5be2c28ca4554f37": "grp-c7159c8dcb5f",
+    "9c6460b6d7df393fddc59853e46b4d14d5276925efca2c520319038a71d149f9": "grp-c7a8a6f3ffe4",
+    "c87d51f00c8d6e80d8e9fbe6b913ce672b4861f2ec73b67f6db5e39457f6140c": "grp-ce2a4ec39f71",
+    "5638faa13a70fcb6a4be930ca11d0e587a0fd6444aaf522ccc825c44d727f0eb": "grp-cfde3bb199d7",
+    "15d05fcccecd97c18d48661d7ca22f9074610a1ebe49ab72a4da0c489d15704c": "grp-d0ab7c75312e",
+    "d9a0713bf146efb851cb5089fcd6a55038719c4b50a8953deccf6ea5cc28ceb3": "grp-d3280d87de87",
+    "2b01a7935bf881d10dd55ba055622201f4b38f8a49af8f5367055e2f9f7ab35f": "grp-d4fa2f5ecf8e",
+    "a13ecd821e56edb98eeb4cca0339e1d52f15add202c7f4f2c3bcc95a53955d8c": "grp-d573c5e02d10",
+    "6f58dd6fb8567690ad0a5913a1d865167fc4ca46a3b2163e96a8a8a6eb6af36e": "grp-d702664e820a",
+    "e06180da916f598f6b0668646068237db8c0ede8a93e1ee6c726dfa0451d50dd": "grp-d84b7c1a4a10",
+    "23d2e089f4eedf1fae92e860301bd5891df197fd5c7d26fcf6a607f1b00b1a1c": "grp-d9419ed8c912",
+    "9142a50ed0afcd5a169e6c7313ce92526802644efa658a8ffca34ff94eff6d71": "grp-da7767acaea0",
+    "98c1897e56bc6d01cc328af958285b12a56ca3f1f237a60d857c6a3bee9836d2": "grp-de2c6f0e4124",
+    "bd3a1fdea166229f755f18bea959f31e3e6139e033bb0dafbba74ca67e941362": "grp-de8ca1f8e0af",
+    "1c2d5d8f0bc8f9aadbd2f399887343a001e941e2f5ec229d18a9491218b77db3": "grp-e06e8eb3b637",
+    "3b3d632bc6c508a5ee976d6d746085d3bfb911456d68442637b5a00f76ebded7": "grp-e5dd192696fe",
+    "a408137737a1d4f85b12d2cab0af2600187c0a1ac5751a5beb590db4776e773d": "grp-ea8f6d1e90e5",
+    "a8d741470fb07aebd166b162cff94c22a6842ba1d6ace1de0d53dcf8b65ea184": "grp-ebc144cb6730",
+    "8ff4004029e6413b6bd49a3427f133f25a826eae200a36ba463e8bbe4c68cb0f": "grp-ec02669dc182",
+    "43a7677ec3518c138e79ee024f70a41c00b0e31ffb6ce924050889a1805e9136": "grp-ed253aa23b30",
+    "bb412276cdf202f4597aacca04ee0e1bcace435581acd55e066917e404f21c36": "grp-ee700f4ba9bb",
+    "8fe9940ece14326cf83ea27219149f54a85a37686cb00c48232d9cb55c342f98": "grp-eeb00e16d6c9",
+    "68b7a90cfda78a2e430af8eb62844899d70902a939984c3a6168021ab52b5e1d": "grp-f0914c5c6612",
+    "6cc60408ec0cdd86038dcfd0f77ef310d0a02a34148e174eb2b64f1392678f16": "grp-f09605774b8e",
+    "e470e905afa64a84f0c7bdbc3bf68153ec87bbdbc46cb95368037833f9318d8a": "grp-f0adfe565d95",
+    "53a24e0ff1ff27871ddaffae5ae7b0b84633094d4991cc73b7fb0510216712e1": "grp-f44dd9a37c24",
+    "f4dcdd2912f3a260ee8a20b361f13c92b0a2e1f9f518068c0d6a02c73282c49c": "grp-f4b09b35eab9",
+    "3caa36e7cb4488defdca0aacc28afed42127118d41e4dce7a622edd71b9b8266": "grp-f4e2b5aa8b63",
+    "009dbdd0a07e02ee0609ee118a36ce56eab4ccb9c8d16fb17d3871ce8f2dc393": "grp-f514b4684963",
+    "30d96a9b0ae29fbd0eda271d36ac35997b3a8d4f68a50be01f123b54ebebfd79": "grp-f58758fb82d3",
+    "5d5e65a89a6e42c9aa37568cb69217fe7e9b8da8bb4a8f2f0498170e596d37e7": "grp-f5f09babfb1b",
+    "3a0d359b8c95656921bceee69e5efc4c59888bf87be65748f6b16e991bc2e8f8": "grp-f6250170d1a4",
+    "63d8599b7414c2eef6a587743a3aff485730f1760677e33b27f85387358d7f36": "grp-f74706eb285b",
+    "5a717aa885ca621feb771e1ce2788e0ffa21d73e11f83ebbe5ab0cde23e1dddd": "grp-fc0c77630fd9",
+    "c9b1d6dd8329dece08ee184455ff4c821e97c3da605f16e3aa3cf60d3bb95251": "grp-fca9868c8d7f",
+    "23a9630a50c40a786071e6829237a8eb5395d592a983ace6c91b2c75f87453b3": "grp-fd431a47947f",
+    "b39e34a8ee673725043085e0f6f95f15ca1952b30cdb3a9b5641329952af104b": "grp-fdf13d0af617",
+    "b5e4eecf10e80c71c835ddcaa31a7067bbffff70290aa79131cbf72ee09cf723": "grp-fe5246d56171"
+  },
+  "groups": [
+    {
+      "group_id": "grp-1f57d819cc0a",
+      "size": 8,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "0f624c47ab52eeee06c119e76aae2156d91e790d1fd0cf35108d018e3b60a280",
+        "256c2bdbe13b5d57ad5d6159d659d2b5e1e5d8c088ed49ecd52b0706ad677989",
+        "35b59a3b591eb09fa7dd7ee296acd4b968c4e7752667a27c9a12cd33baab12ce",
+        "5f8b6b6e8f0ce1fdae55336b097adf4d64d54ce2013a57f4f7409825bbc8f166",
+        "894a8f6c1603700dcc10e6c4c386456b2ed1ae50f6b86c4ab079b0cbd3419162",
+        "c4f1460b1b75c402197e6c5b16907f05f58adca7f60cbdf63fa238564236752b",
+        "de3123b87aef0d7b54da2703b6e46aef37b99f7f28f79788c24791a73d641bc0",
+        "f40821a79a59ef944bd312e3d0d3cd7f770fab82e521120106257993877d4e3f"
+      ],
+      "titles": [
+        "File:Chaton tonkinois blue mink (chatterie de l'Esprit d'Edenvane).JPG",
+        "File:Chatons tonkinois blue mink (chatterie de l'Esprit d'Edenvane).JPG",
+        "File:Chatons tonkinois chocolat mink et seal point (chatterie de l'Esprit d'Edenvane).jpg",
+        "File:Eole 10 mois.JPG",
+        "File:Eoleet Arcadia (2010; cropped 2026).jpg",
+        "File:Eoleet Arcadia Tibetan cat breed (2010; cropped 2024).jpg",
+        "File:Eoleet Arcadia Tibetan cat breed (cropped).jpg",
+        "File:Eoleet Arcadia.jpg"
+      ],
+      "authors": [
+        "Edenvane",
+        "Edenvane Chatterie de l'ESprit d'Edenvane"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_cattery",
+        "same_individual",
+        "same_title_author"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-9716ffd7d56b",
+      "size": 8,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "059e12a5963772f8f05c8a7ef9a1e0277f3fe5bacfb73e5cf9305221752e8ab5",
+        "32d90b25a92be088419ae5f6c55ad19047afa266af29315561332f3ce22dc697",
+        "436bf271a9db762439fd89bf4ea8f7eab47e3c6908dc353d56d9246c6e90402f",
+        "78705254e06a3c9e5cea55b607072b5175ad44d62d15d23ca942b15e3b6c43ab",
+        "79ec959ec3f6e1e1b765f34f88b54b3b13de003915c52c27e50f0acfa456e7ff",
+        "91556e0b9a63dccbea94435ece19681e9622d06590e145d4d512b695ab35b3f9",
+        "c0b7f6267b1c7fe5718cd4c392d38fe3ca332653c29fa884cfbad9b92ad5b0fe",
+        "ca8635e03a7e9ec00b6f61bd7f65afd348431c113b2a225322e2e9468c6005eb"
+      ],
+      "titles": [
+        "File:SIA Alexy an Angel Sighs of Americano (11335308386).jpg",
+        "File:SIA Alexy an Angel Sighs of Americano (11335332854).jpg",
+        "File:SIA Alexy an Angel Sighs of Americano (11337142966).jpg",
+        "File:SIA Alexy an Angel Sighs of Americano (11337162284).jpg",
+        "File:SIA Alexy an Angel Sighs of Americano (11337206413).jpg",
+        "File:SIA Alexy an Angel Sighs of Americano (11349574746).jpg",
+        "File:SIA Alexy an Angel Sighs of Americano (11349578246).jpg",
+        "File:SIA Alexy an Angel Sighs of Americano (11349607894).jpg"
+      ],
+      "authors": [
+        "Nickolas Titkov from Moscow, Russian Federation"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "near_duplicate",
+        "same_individual"
+      ],
+      "phash_distance_min": 10
+    },
+    {
+      "group_id": "grp-365f7080d03e",
+      "size": 7,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "22aeda7a6329e4822a3503d82b2345580966b54b5d2e6de36dd00f6c4074a881",
+        "331caa17042c1b188f1d8478132a494b6cfe18c9722a09016d1a32924f1491c2",
+        "6b8178b84b933924e5b11208d27c8c7f4e1d6ede9cc932ce6ca94775279e45b4",
+        "708d37c818e19c538117bc48bf0d82e1e8f895247fbf67f83b02d1b759a1d55f",
+        "795f462999e0e23b5fd9db525716a0a6735dee4dcada2c93678ee199ae8e04d9",
+        "8587956cfeef1c35dac30885fffd146c9865df0510dc5e015d9d0d46cea67511",
+        "fe4d0c6db2584e334bc3166f1f93adb77e600e7a4e37738d5aa20ec9a1097041"
+      ],
+      "titles": [
+        "File:TON Edelweiss Ashana Magical (11465052524).jpg",
+        "File:TON Edelweiss Ashana Magical (11465270945).jpg",
+        "File:TON Edelweiss Ashana Magical (11474770265).jpg",
+        "File:TON Edelweiss Ashana Magical (11474832426).jpg",
+        "File:TON Edelweiss Ashana Magical (11474852686).jpg",
+        "File:TON Edelweiss Ashana Magical (11474886493).jpg",
+        "File:TON Edelweiss Ashana Magical (11474893023).jpg"
+      ],
+      "authors": [
+        "Nickolas Titkov from Moscow, Russian Federation"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-6db280e4bc24",
+      "size": 5,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "17f05c735f94c8a61b2795c209aaf932a0c8ddd4724c693da951cc0447d30d72",
+        "30aecdcc3533ffd79f44e85830891fec3cf8f945b382c290370d3a350f6fe0ef",
+        "42738294533e1dc0a2e399d92c9c960265498c8d6f849dc312e5f2bc8dd2e6ca",
+        "ae5507568aeffa02e9e237ab6231c47c68610046ae97015a45142d118e26ffba",
+        "b04a5fc4798e192b7667c403dbea8625767d662362caffb2c2b12e8b47f1d31d"
+      ],
+      "titles": [
+        "File:-siamese @sid kitty (7680568738).jpg",
+        "File:Sid (13945094716).jpg",
+        "File:Sid (14749695563).jpg",
+        "File:Sid (16355471115).jpg",
+        "File:Sid (8579154393).jpg"
+      ],
+      "authors": [
+        "5chw4r7z"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-000c38954456",
+      "size": 4,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "385422e32a33591f8dc64b6eb5b29a5217b2a4d41d711ef722a1b4d7deb112fb",
+        "5effee0c709b4abc1e19d7d16b944ed705d35d1114c6cb7a5ba63c263adee47a",
+        "b5ee743512d4ee84f680726b6d44c56d1361e49dfe8a99336e073d6a9f9ea411",
+        "d7636b64261009a3df796606b672a9fa922a6db93edf7930a09fcbd96fc1f526"
+      ],
+      "titles": [
+        "File:Friendly cat, 2016 09 13 -a,jpg - panoramio.jpg",
+        "File:Friendly cat, 2016 09 13 -b,jpg - panoramio.jpg",
+        "File:Friendly cat, 2016 09 13 -d,jpg - panoramio.jpg",
+        "File:Friendly cat, 2016 09 13 -e,jpg - panoramio.jpg"
+      ],
+      "authors": [
+        "OldYorkGuy"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-59c7dacfde89",
+      "size": 4,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "251f468a3bdf2a18c3d1d7eff20b25329244593f3662e47f372f6c223f67dbe6",
+        "4f7fff599fae6512f8e4b2e202c898c6acea0315ba1f50fbaa84bf85448b7f1c",
+        "7e83930f43cada86de0ce751fcd2bc0bcdf1371dee9824f8db1d15f2551e4d23",
+        "fea375fa29571f770d5251430237e1396460bb604585e214b79976eb5595baff"
+      ],
+      "titles": [
+        "File:Talli - Tonkanees poes cattery van Zuylenhove in Natural Mink (bruin).jpg",
+        "File:Tonkanees kater Hesse Tonkanees in Natural Mink Ticked Tabby.jpg",
+        "File:Tonkanees poes Talli in Natural Mink.jpg",
+        "File:Tonkanees poes in Cinnamon mink , ook wel Honey Mink genaamd Flora.jpg"
+      ],
+      "authors": [
+        "Van Zuylenhove"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_cattery",
+        "same_individual"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-99372ee0c730",
+      "size": 4,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "185467edb54c4cb56915011e51aadb9af4c090135ff83f7fe2ccac960f74b939",
+        "2e996bca15c3727d2accc365fb6efde2128a33f7d4cff5cf16b8ae0c75a63b8a",
+        "4522c6519ca1c81a44fead4f976dedc0e2a94d0acf0ad0de6142cc25f484a578",
+        "bf8b15af2c892b3ff88b5a2947c8f73fd038c6ebded6cf1e89ba5201be27641a"
+      ],
+      "titles": [
+        "File:Linus the Manx 1.jpg",
+        "File:Linus the Manx 2.jpg",
+        "File:Linus the Manx 3.jpg",
+        "File:Linus the Manx 4.jpg"
+      ],
+      "authors": [
+        "De Insomniis"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-d5c160ce0dee",
+      "size": 3,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "3fa371c3b7951c049b127837c80eac8fed9e8706eea1f842c5c06e429423d5ba",
+        "ccfc3818dc21c8b89046f29d03480cd4c81d6b6fadd0f6bb5aaf5e73ba4867d1",
+        "ffc0b97a62fbe6edccce4fc551bd20fb7ad91b3ed90d4c7b953c7004ac8d1319"
+      ],
+      "titles": [
+        "File:NEV Centavr Danvel (5651762717).jpg",
+        "File:NEV Centavr Danvel (5652337058).jpg",
+        "File:NEV Centavr Danvel (5652346040).jpg"
+      ],
+      "authors": [
+        "Nickolas Titkov from Moscow, Russian Federation"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-10d39fbd2fa5",
+      "size": 2,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "8ab1255df584504b74ab5b4cdeaacc358e6e99139701fee8940982ea81cfa91c",
+        "b5a3b5eee10b3b24a855d9f4d7ad6c510fa0dda0bc5198259ed00b215631b7a0"
+      ],
+      "titles": [
+        "File:BlackNorwegianForestCatWinter (2009; cropped 2023).jpg",
+        "File:BlackNorwegianForestCatWinter.jpg"
+      ],
+      "authors": [
+        "Don Williams (talk) / Don Williams at en.wikipedia"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "near_duplicate",
+        "same_individual",
+        "same_title_author"
+      ],
+      "phash_distance_min": 10
+    },
+    {
+      "group_id": "grp-121ed5f4b83f",
+      "size": 2,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "12f6c44b5b189bbeca7da7abb24b1067637c012d7398fd78e89a72d6bc62d8db",
+        "8a65927ba96c54f1cb0df351e234465d313f6e6e1532994f3878580fc9d44b79"
+      ],
+      "titles": [
+        "File:Java (53630862).jpg",
+        "File:Java Alert (55392087).jpg"
+      ],
+      "authors": [
+        "Barb Henry from Albany, OR, USA"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-18e83fa07b92",
+      "size": 2,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "f376c71c996f1b2a4f3f1571846a44f18b61f5c2386517790f30722f54c57f57",
+        "fcd1de9be4c9df5055dfed970bef59a1427c5caabbef08321209d511f8273c54"
+      ],
+      "titles": [
+        "File:Taschina (Siamkatze, 1987) (cropped 2023).jpg",
+        "File:Taschina (Siamkatze, 1987).jpg"
+      ],
+      "authors": [
+        "Kamée"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual",
+        "same_title_author"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-392103a07277",
+      "size": 2,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "6d11296926bb22998b95a423a05d1205b66917e0b0e7e41335ca22421ddc6077",
+        "b0a5b912f2b5d339d30a32c5b23c67d7cef0c73324067ed16964cfc858383643"
+      ],
+      "titles": [
+        "File:Ballaugh - Ballavolley Lodge - White Manx cat - geograph.org.uk - 1704079.jpg",
+        "File:Ballaugh - Ballavolley Lodge - White Manx cat - geograph.org.uk - 1704089.jpg"
+      ],
+      "authors": [
+        "Joseph Mischyshyn"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-5534cc2f4577",
+      "size": 2,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "21ba5b0cf17d185c2730bdfbd30fa2faa495fbf90ae13fb13174e2b4df0ec89b",
+        "695636d40a05bcbcc345f81ddd280cecddb860db7ff470dca52518a7486f9a9d"
+      ],
+      "titles": [
+        "File:Approval (129813794) (2006; cropped 2024).jpg",
+        "File:Approval (129813794).jpg"
+      ],
+      "authors": [
+        "Barb Henry from Albany, OR, USA"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual",
+        "same_title_author"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-6204853b3288",
+      "size": 2,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "3b0d7f406ff36db1d1486807a47c689ac86a9c6faffac1480a5b8b19a58e37b8",
+        "77d980f24dd1dc91d19f832e6224c495bf94c10eae05a699ad312ca3430c7814"
+      ],
+      "titles": [
+        "File:Salvador (358697071).jpg",
+        "File:Salvador (4) (349336695).jpg"
+      ],
+      "authors": [
+        "sam.romilly"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-8bb4bbb6c597",
+      "size": 2,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "4940c6362ceccd3ee41283fad889428aafad28d24f256b6114db6a7ad6bc380a",
+        "8fed57d6e0f2cde4d4ab8230214322730a2f5790a3df93e32026a758528ce8f8"
+      ],
+      "titles": [
+        "File:Að hafa það gott (2571169173).jpg",
+        "File:Enginn flottari en hann ;) (2571995060).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "near_duplicate"
+      ],
+      "phash_distance_min": 6
+    },
+    {
+      "group_id": "grp-b835d7aafd95",
+      "size": 2,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "7509552c8b074523b0da358b1266e1bda8a738da3f21cf98b19e6eda90503ecf",
+        "b1b893da09cf64182d0bfe631e39f6bad8e7b64a4a3837be743b2408804556df"
+      ],
+      "titles": [
+        "File:Siam Lilac Point (2007; cropped 2023).jpg",
+        "File:Siam Lilac Point.jpg"
+      ],
+      "authors": [
+        "Martin Bahmann"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual",
+        "same_title_author"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-b9ebbbd0366d",
+      "size": 2,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "05b0e79f30e50ef5c33490315d2dc0e640b83caf68b5c297084276bf8afa841e",
+        "58217d2aa852502bcdf9d881c76ed2ed63e6a5a497aec00a5c0c3b94542ef890"
+      ],
+      "titles": [
+        "File:Gatto Siberiano cuccioli (cropped).JPG",
+        "File:Gatto Siberiano cuccioli.JPG"
+      ],
+      "authors": [
+        "Gatto Siberiano Murmur's"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "near_duplicate",
+        "same_title_author"
+      ],
+      "phash_distance_min": 6
+    },
+    {
+      "group_id": "grp-bbc34ca3ab97",
+      "size": 2,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "0796a172188bbeec61fa350a7d760a42e17a3a7396a3428e567f771d25597c51",
+        "25ef12457e8980a8b1011aa57b8c0448b66be80f47de14477279c0aadfff0a4e"
+      ],
+      "titles": [
+        "File:Murmur's Siberian Cat Ermes (cropped).JPG",
+        "File:Murmur's Siberian Cat Ermes.JPG"
+      ],
+      "authors": [
+        "Gatto Siberiano Murmur's"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "near_duplicate",
+        "same_individual",
+        "same_title_author"
+      ],
+      "phash_distance_min": 9
+    },
+    {
+      "group_id": "grp-edaf7dc3ab77",
+      "size": 2,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "414d0fffdaa0d580b0acee7ea4bdc47a1c439907594fbc35c04f303fbd2ea12e",
+        "933b48a4db2252a42c4714e5b440f8043fbde3dd8f9c1c3b424c8357b7bfe37a"
+      ],
+      "titles": [
+        "File:SIB (NEV) Ch. Эос из Одиссеи (4189680439).jpg",
+        "File:SIB (NEV) Ch. Эос из Одиссеи (4189682845).jpg"
+      ],
+      "authors": [
+        "Nickolas Titkov from Moscow, Russian Federation"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f32c45d70e92",
+      "size": 2,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "565e85ac1a81a121f6d40d0ef512609c076feeb7400ed04cd015eadd1f9ef1ae",
+        "5cf67d5f205fcad5396f69b350347aa43633b967a1dd7083f06dab4c3eafac83"
+      ],
+      "titles": [
+        "File:I am Siamese (424131646) (2006; cropped 2024).jpg",
+        "File:I am Siamese (424131646).jpg"
+      ],
+      "authors": [
+        "adelle roux from Stellenbosch, South Africa"
+      ],
+      "mixed_breed": false,
+      "relations": [
+        "same_individual",
+        "same_title_author"
+      ],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-000f75d8ed9d",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "e88387743436a637834529115c1aff6e23801c7a3ec2d326284e7172b29df14c"
+      ],
+      "titles": [
+        "File:Diana la gata Siamés (2010) (cropped 2023).jpg"
+      ],
+      "authors": [
+        "Noeliaschulz"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-002c740e3e67",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "abc07ad99cf15cb20ec1c0f76e416947917794ab3da5595f01579071e6ee6f01"
+      ],
+      "titles": [
+        "File:Siberian000 (8360441332).jpg"
+      ],
+      "authors": [
+        "Frank Fukuchi"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-05458b193d0c",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "1a94dfa471785dcd7b99ed176edd0c511f7e451368fd093d83982ffb2a6b4f30"
+      ],
+      "titles": [
+        "File:Blue Eyes (27408857786).jpg"
+      ],
+      "authors": [
+        "Eric Sonstroem from California, USA"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-0647e01c83bd",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "bddee2f8c021fb8b824cfa660098e1dfd0bcb2699a5ace673034e8b811654c30"
+      ],
+      "titles": [
+        "File:Minniecat.png"
+      ],
+      "authors": [
+        "Rocktendo"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-09a7f103b88e",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "a6905cedef53fbe3f9d648c61e15f8ceba9a6da39148ce0d35ce53f1f3aaccbc"
+      ],
+      "titles": [
+        "File:Tonkinese 109 cropped.jpg"
+      ],
+      "authors": [
+        "Picture_109.jpg: Rem Nightfall\nderivative work: Piisamson (talk)"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-0b299af5ba27",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "e1bf867f83634b27fd4439eae1b3812349d78da1927d7a026077e937a5474bab"
+      ],
+      "titles": [
+        "File:Brown-mink.JPG"
+      ],
+      "authors": [
+        "Silke Lautz"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-0b3d7f7bfdfe",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "688393a78ff0f065460f06803000d78289637b1a6abeee376beb905ce8db6e05"
+      ],
+      "titles": [
+        "File:Bestu vinir (2571996502).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-0bbc73525fc3",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "9c77c859b4ea64e4ddb00af1cc7b2fcabe8993be822d1b6481aa4742f6c86432"
+      ],
+      "titles": [
+        "File:Manx cat, Maughold churchyard - geograph.org.uk - 525536.jpg"
+      ],
+      "authors": [
+        "David Pickersgill"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-0c8884aacdb6",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "670e0ecfa036e28d5a3424125b2f219d20ddda886002c486c5fb2a23936d8c0d"
+      ],
+      "titles": [
+        "File:CH Lumikissan Pumpernikkeli SIB n 09.jpg"
+      ],
+      "authors": [
+        "Heikki Siltala https://catza.net/"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-0e5675684ebb",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "15b94a328b66b8c9f9f50cbdea4f70878337ab27576bbab954b6458e9896c075"
+      ],
+      "titles": [
+        "File:Krúsilíus (2571994050).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-0ea925aa0172",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "66f1641cf26ccf6e8f92472881915f73310901680d9c134cc17ccf9e56d46388"
+      ],
+      "titles": [
+        "File:SIB (Siberian) (4198942351).jpg"
+      ],
+      "authors": [
+        "Nickolas Titkov from Moscow, Russian Federation"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-12113df7bf79",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "11d30d2225858cb7a2526ce685fc77534fc03d25bf8ee754539d51d7ce8f4dea"
+      ],
+      "titles": [
+        "File:Tippy sleeping.jpg"
+      ],
+      "authors": [
+        "Miamistill"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-126ac31bc183",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "4ffc1fbcd8c61a3bca507362eaeaac416a4516544c77acbd70579af790419a20"
+      ],
+      "titles": [
+        "File:Myndarlegur er hann (2571294405).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-1395d8d4ee16",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "8eaacf8fa1378b698be713127f63f5d3045820005f6875ed1edf06081fbf2648"
+      ],
+      "titles": [
+        "File:Kisa og vikingur (2571283549).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-15c779ea0d8a",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "d0115fe4e40c3fba5767cb7810870f9af41e09b117b8ef8ef67164d4777286ed"
+      ],
+      "titles": [
+        "File:Eson6sema.jpg"
+      ],
+      "authors": [
+        "Edenvane"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-15e64955a076",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "625f7a5bc43ca622e3e8c873e5c35120186f2796ed5ae1c8fdead0f380a6e64b"
+      ],
+      "titles": [
+        "File:Lumikissan Rusina SIB fs.jpg"
+      ],
+      "authors": [
+        "Heikki Siltala https://catza.net/"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-1734f0b7bd4f",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "49a553b024095f14b42c80155813c98a1c45edc1c1e886a7d074ef7b278776a2"
+      ],
+      "titles": [
+        "File:Pixie (7 months) with Poe (7170368948).jpg"
+      ],
+      "authors": [
+        "Karen England"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-174cb965dfe6",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "0636a69df956001a76a6bf94f4df62bcffccfc58f3da477baadb13cd3ac391cc"
+      ],
+      "titles": [
+        "File:Manx Dante blue eyes.jpg"
+      ],
+      "authors": [
+        "EliasAlucard at Swedish Wikipedia"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-1ac07a5611c2",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "9f9d773c19b2033bb253cb607e210c025bf7e33dee880b3e4f2b4ee65dbf6c0a"
+      ],
+      "titles": [
+        "File:Bill Watterson at Kenyon.jpg"
+      ],
+      "authors": [
+        "Kenyon College"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-245e2694e825",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "00ad45e13bb6e99f4b9d76762343e050a833868a9b422729e70904d261bffce0"
+      ],
+      "titles": [
+        "File:Oriental and Siamese cats.jpg"
+      ],
+      "authors": [
+        "sam.romilly"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-25d0f0c90421",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "fcd0fd3a78f5deb2153cf3a0707a906e10a93e40754dc419981f64c48eea3919"
+      ],
+      "titles": [
+        "File:Gabinio.Torino?, Gatto Siamese Che Gioca Su Di Una Poltroncina 111B49.jpg"
+      ],
+      "authors": [
+        "Mario Gabinio"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-264895be743b",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "eed8d3d1e3cced833e72c20cd933176b5424b1206f022ba20c7cb66373098316"
+      ],
+      "titles": [
+        "File:Sib in wintercoat.JPG"
+      ],
+      "authors": [
+        "Roswitha Budde Cattery vom Hohen Timp"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-270c8bf90f3a",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "11c359a2db44a0d25534985042dac6eb8cf12441a2bf19be674ee71c38e6bff5"
+      ],
+      "titles": [
+        "File:Calico Manx Cat.jpg"
+      ],
+      "authors": [
+        "Roobee11"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-2770759ad3b8",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "29c43e9c7df118d07fcf5c36daca1b3fd5f551277398849434c8af1ffffdf68d"
+      ],
+      "titles": [
+        "File:Ava Yawning.jpg"
+      ],
+      "authors": [
+        "WoIfgang de Groot"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-2b507c1a635c",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "70d8a4480f5709e3b2ebb3ab2bda1072ef1c4566e84fe1c6e946bd6d0b3d0226"
+      ],
+      "titles": [
+        "File:Female Adult Siberian Cat with Seal Lynx Point Coat Color.jpg"
+      ],
+      "authors": [
+        "Ozwina"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-2f700d04dd6e",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "b32d979702945f63e516a120ddf28dc5b6e9c95bfebacdba57e245c89cc43943"
+      ],
+      "titles": [
+        "File:Chatons-norvegiens ambre.JPG"
+      ],
+      "authors": [
+        "Clarisse VINOT"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-306463ba37a7",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "d37164e59e23b4348681c9be694752ed1f4040c1b299711d2cf908e9947295e7"
+      ],
+      "titles": [
+        "File:Cymric - Norwegian forest cat presentation show Kotka 2009-02-01 IMG 0687.JPG"
+      ],
+      "authors": [
+        "Heikki Siltala"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-30ed619c067d",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "098d2c95875e557e205a1ec74f43271d786c02a192ece75078d9fbca2877b15e"
+      ],
+      "titles": [
+        "File:Siberian silver tabby cat (female, 8 moths old).jpg"
+      ],
+      "authors": [
+        "Felix Ackermann"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-319c6306a101",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "790cba6c54230ac4e3f0defa488b50a5fbf7ec56b4cc6f6e7fd6b10190a67736"
+      ],
+      "titles": [
+        "File:Horfa a eh spenno (2572118268).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-32b07a45e328",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "03255765822a856978163ef1c0f463d0d4bb716da5a21429add69823e9983b7f"
+      ],
+      "titles": [
+        "File:Female Manx cat.jpg"
+      ],
+      "authors": [
+        "Joachim Jesußek Joachim Jesußek"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-370b38e1fd02",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "4812fd998cdba7da90b21304554a3386ce0ea33f93f412f6a587c354e3ed684c"
+      ],
+      "titles": [
+        "File:Sætu loppur (2338380507).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-3a05f97ac3d6",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "10f9788d4bc1f5c66798955d3c23b152734646d7dc37722303a8ec2b4daf75c8"
+      ],
+      "titles": [
+        "File:Sæti stákurinn minn (2571171905).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-3ce45c4078b0",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "36208921efa416474413f87728f0d61ccfa6838e0e724979646e0a3b285e7f0d"
+      ],
+      "titles": [
+        "File:Sunny katsmith.jpg"
+      ],
+      "authors": [
+        "Kathryn Smith"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-419b4ede8907",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "06e7c7a6f331953d8605dcecc8a6103bd4afdb328236f19c9152cb25df6abc1f"
+      ],
+      "titles": [
+        "File:Tippy the cat sleeping.jpg"
+      ],
+      "authors": [
+        "Miamistill"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-450a57a77143",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "9b8a72ae9188161b456382f73314c9b40d8d5ea38fb11a599d45cf5ee54c8cfc"
+      ],
+      "titles": [
+        "File:Siam blue point.jpg"
+      ],
+      "authors": [
+        "Valerius Geng"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-4576084a59d4",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "371f04b0159b15a1feeac4da4e60a8488f3c359b05eaf2ed02e33584c27c9dc3"
+      ],
+      "titles": [
+        "File:Bjorn (2102045348).jpg"
+      ],
+      "authors": [
+        "Dick Smit from Netherlands"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-479d86ff9580",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "83ebdb654fe237c7314aaaed72a4766f6e90f1d24ea3ce667e603b886e4e551d"
+      ],
+      "titles": [
+        "File:Manxwithbaseball.jpg"
+      ],
+      "authors": [
+        "MoiraMoira"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-47f610c11802",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "47d346971fe274c2886ed5a6408fff206b51c25074ca091723e55519499ca06c"
+      ],
+      "titles": [
+        "File:Nadi flugu! (2572116938).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-496ba98d68d3",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "b8ada6a86b7f79cf5802737857a6aea223a04fb15b0a9ec3a584f2c2a3f10865"
+      ],
+      "titles": [
+        "File:Standing out in the Crowd (40342803).jpg"
+      ],
+      "authors": [
+        "Barb Henry from Albany, OR, USA"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-4aee808f5b06",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "8ac3b5f21edd0079cf718cae6a34e2847f1db0ba4cfffd678eda599c30ee1552"
+      ],
+      "titles": [
+        "File:Two Chocolate Lynx Point Colorpoint Shorthairs.jpg"
+      ],
+      "authors": [
+        "Kathryn Smith"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-4d7575f874f6",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "3f73972420a4fb75731658810b06206b213d27474649920ea0db5aaab22c9f24"
+      ],
+      "titles": [
+        "File:Amycarterjpg.jpg"
+      ],
+      "authors": [
+        "Charles Rafshoon"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-4f656a536a71",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "a87ab4eac9cbc29ef8939297ae468075a91d98aadc0673dccb71d27648c68de9"
+      ],
+      "titles": [
+        "File:Cat Fortepan 3741.jpg"
+      ],
+      "authors": [
+        "FOTO:Fortepan — ID 3741: Adományozó/Donor: Unknown. archive copy at the Wayback Machine"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-4f7cad60225c",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "1bdf8cce938a80cd06768c5e11e6fd287c7124390d7938c3f45f620312104486"
+      ],
+      "titles": [
+        "File:Kisa & vikingur (3234772659).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-51757d1d3c33",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "cf93a1f799119d1356ca7c1c6495f178eb6af6fc956b0f27eaba529435028252"
+      ],
+      "titles": [
+        "File:MTP Cat Show 2230152.JPG"
+      ],
+      "authors": [
+        "Krzysiu \"Jarzyna\" Szymański"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-51ad0dbf3712",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "c4a8b7066a88655107a710ca966f0ff414ac0aa31962b2cf35ce60becdc02dd6"
+      ],
+      "titles": [
+        "File:Tonkinese with stretched paw.jpg"
+      ],
+      "authors": [
+        "la fattina"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-52cdd2886e4e",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "fadc2a9215ba60618ac6dbcc7acc3dfa32d6e0b6bd14051b2046720b60a02acf"
+      ],
+      "titles": [
+        "File:A Manx cat in a garden - geograph.org.uk - 6205049.jpg"
+      ],
+      "authors": [
+        "Richard Hoare"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-5310cdfda754",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "ce9dde561619a484554033a3f2d5e903f02f3ecdd1f507c45e2079b5b4f549b9"
+      ],
+      "titles": [
+        "File:Siam chocolate point.jpg"
+      ],
+      "authors": [
+        "Martin Bahmann"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-53158bbefcad",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "c180a33f3b040dbee5a7a7f35bd3d4f81f2620959e6f82c9e8ca88d4cdaabcc2"
+      ],
+      "titles": [
+        "File:Siberian black tabby blotched cat 01 (cropped).jpg"
+      ],
+      "authors": [
+        "Tadeáš Bednarz"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-551eb4c822ad",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "af1dacf6ff8c61b7c39afb587511f1a4154f5a8471623a213560d2bd1ccfe119"
+      ],
+      "titles": [
+        "File:8 month old Norwegian Forest Cat.jpg"
+      ],
+      "authors": [
+        "The original uploader was Michael Becker 2011 at German Wikipedia."
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-589c2d80ab25",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "f172a92f3bfeace4554630212ec74e535ad2daed9edf11c1175b54561681f07c"
+      ],
+      "titles": [
+        "File:CAT SLEEPING.jpg"
+      ],
+      "authors": [
+        "It's No Game"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-589c498efa2d",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "ccd7469d913731dff0aaac7a6f5cd0d95e68bbfa0d62d0bd509ed826c60d5cac"
+      ],
+      "titles": [
+        "File:Paolo Monti - Servizio fotografico - BEIC 6361522.jpg"
+      ],
+      "authors": [
+        "Paolo Monti"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-591af42f4c78",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "a0d8db9facdf264842b0b1092730b7cb64756ca926079ad861cc07ffb03c515e"
+      ],
+      "titles": [
+        "File:Alltaf til í að leika (2961515933).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-5bb1c8c48f61",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "3ece11e8a0cb746d9b71aa1b5005097dc852b82d10be84453d7a25f2e47fdbc6"
+      ],
+      "titles": [
+        "File:Bugsy outside3.jpg"
+      ],
+      "authors": [
+        "Jan Warner"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-600c11bdee4b",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "946805e4174fc50abdfa40354ff34fe7a7f38b5b61a38ed7677327e2047d7ab0"
+      ],
+      "titles": [
+        "File:Páli (Cat).jpg"
+      ],
+      "authors": [
+        "TranqyPoo"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-658a28597c44",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "c7a5ade36c8777767c8d36b82b37d76d0d0dbd387877479a5b07c21251dcc789"
+      ],
+      "titles": [
+        "File:A Rumpy Manx Cat.jpg"
+      ],
+      "authors": [
+        "Michelle Weigold"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-6922c2f02b30",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "41ad3bdbc423459a7ba9f2bbc7dc261aff2881e0793107289e70729f256bdb97"
+      ],
+      "titles": [
+        "File:Gato tonkines.jpg"
+      ],
+      "authors": [
+        "Luisdaniel18"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-6d92e12da4b2",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "23ed6312d9f3c6a9c3edd956450cf55ff74afb4c9caf998dd715d0c52d52622f"
+      ],
+      "titles": [
+        "File:Amberkater.jpg"
+      ],
+      "authors": [
+        "Cattery de Woldberg"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-6da9637ab992",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "3f2d757111fc27c44a7dcf809560d0e04f354c0435d76cc7518dfeedff67c127"
+      ],
+      "titles": [
+        "File:Leika leika (2571167251).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-6f374bb68c1a",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "a2947cb953a3c90a7118aac5cfa233c2fe0483478840957bdf57c6b78d2febea"
+      ],
+      "titles": [
+        "File:Jerry, bird-watching.jpg"
+      ],
+      "authors": [
+        "Jerry Pank from Dartford, United Kingdom"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-70536394a215",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "ba1d77cd1b77b50f646e629e15afde21179e85c8ceaba68d3700ad4816cc064f"
+      ],
+      "titles": [
+        "File:Cymric Fond Blanc.jpg"
+      ],
+      "authors": [
+        "Desaix83, d'après le travail d'Heikki Siltala"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-7339a99965cd",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "b59885abe01257cd63f8fd503974852c18a85640c09ac7dff176c07d4634fb38"
+      ],
+      "titles": [
+        "File:Gatto Siberiano golden blotched.JPG"
+      ],
+      "authors": [
+        "Gatto Siberiano Murmur's"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-73b8d100dcf9",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "875a715aeae1facf44e6b8f0a3a42f1735e1266ff8404b758b17c0f7e3174738"
+      ],
+      "titles": [
+        "File:Cat in Lom, Norway (254046047).jpg"
+      ],
+      "authors": [
+        "Thomas Mues from Berlin, Germany"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-761b5d1ee75c",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "92540683f5a429deab4522846201c4e8438d19c9196d48f317ff9566bc68dac3"
+      ],
+      "titles": [
+        "File:Siamese (cat).JPG"
+      ],
+      "authors": [
+        "Radosiewka"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-7b1cc5cfce4c",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "5b0311ada11b1b32b26b42bebca0978de57ed1bb0ed73d071c411d6d87cbe2f0"
+      ],
+      "titles": [
+        "File:Tonkinese Cat.jpg"
+      ],
+      "authors": [
+        "Stephen Dann"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-7caef38d8b14",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "d4174998dce4e531a33264d492965fa236895b184e13371343bb62313cc95eeb"
+      ],
+      "titles": [
+        "File:Montskott (2571168157).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-7cbdd26c0554",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "f95dcb05a10412b8e459e3d3927480062abd0213ce43642f3f3dae706a2b365e"
+      ],
+      "titles": [
+        "File:Gabinio.Torino?, Gatto Siamese Su Di Un Tavolo Coperto Da Un Panno Bianco 111B46.jpg"
+      ],
+      "authors": [
+        "Mario Gabinio"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-7dad33318c61",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "07a065d7b80c8df45a571fdab1a90640b3c4529eddafefd3cb8a75bd4c2483ba"
+      ],
+      "titles": [
+        "File:OrientalShorthairAndSiameses.jpg"
+      ],
+      "authors": [
+        "CJ Isherwood"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-7f5429f6b657",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "15b5021c484984d7968c8c7ca1c6dac90b897dd4f7f69b0325613276dfa4414c"
+      ],
+      "titles": [
+        "File:Female 'riser' Manx cat crouching.jpg"
+      ],
+      "authors": [
+        "EliasAlucard at English Wikipedia.\n\nLater version(s) were uploaded by Dbenbenn at en.wikipedia.  This cleaned up and horizontally mirrored version was done by SMcCandlish (talk · contribs) with GraphicConverter."
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-7f732c53483d",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "83467346927ec0c80dbeb271c90a46d9022f7ef47415f569cd230a70106d1008"
+      ],
+      "titles": [
+        "File:Manx.jpg"
+      ],
+      "authors": [
+        "Desaix83, d'après le travail d'Heikki Siltala"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-81f6e1d186d2",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "ee8052df4a49398c80973f359f513d16d9843005be7e48d7279cff203cca522c"
+      ],
+      "titles": [
+        "File:Percyroger.jpg"
+      ],
+      "authors": [
+        "Hennyxlb"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-843186cc5f03",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "93e2ff89b2e23a1ef1afb559ead5c3d678f3c496ea3f9114313de70e054202d0"
+      ],
+      "titles": [
+        "File:Manx Beatrice white coat blue eyes.jpg"
+      ],
+      "authors": [
+        "EliasAlucard"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-84c1e8c75c7b",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "86bfbc7e429b25a7200b9d9ab2654e342a5af1597427435420e423d0593b8333"
+      ],
+      "titles": [
+        "File:Kittby.jpg"
+      ],
+      "authors": [
+        "Bmoneil17"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-852b8f62bf12",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "95142884e35a06c5ad46b5bb26285ac14bc219f9b226d4e2bf7464c8169c23b8"
+      ],
+      "titles": [
+        "File:Lilac point cat (foot pad).jpg"
+      ],
+      "authors": [
+        "It's No Game"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-8538cc0519e0",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "5ec7b62962fd90a2fd608b534aa93666469ac1cb614a8104876d73f671ecdd73"
+      ],
+      "titles": [
+        "File:Amber Norwegian Forest Cat.jpg"
+      ],
+      "authors": [
+        "Pieter Lanser from The Netherlands"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-8654c34c4e45",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "25d7b7609c5cc71cc32297464dba08820017977b9df6b08faaeb52b8e7acf3c3"
+      ],
+      "titles": [
+        "File:Siamesin lilac 0001.jpg"
+      ],
+      "authors": [
+        "Alexander Kastler"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-87b692985c65",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "0f1e434c0de09b4d143d1f2cdc4bb1012b089d89bcae22381802b033e5932d80"
+      ],
+      "titles": [
+        "File:CatnamedMouse.jpg"
+      ],
+      "authors": [
+        "Gmocopycat"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-8dd35b58973e",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "5bdbb01de8800a0bf84ccaac528e1c7afcf5077c57394ef41047b85b499b5b79"
+      ],
+      "titles": [
+        "File:Kisa og viki (2572115268).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-8e30d4981b8d",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "6f593d3f274dbcb57991cc502a30db5ffce188279cd940b82ef05f09e1b60439"
+      ],
+      "titles": [
+        "File:Manx Minus rumpy.jpg"
+      ],
+      "authors": [
+        "EliasAlucard at English Wikipedia"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-8fd5b9fc7f17",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "8258b686fcf47d835d94026ce409b35589726e5fa611bf6e8968b41b3e272750"
+      ],
+      "titles": [
+        "File:Sealpoint Siamees.jpg"
+      ],
+      "authors": [
+        "Yannbee at Dutch Wikipedia"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-90bb3a3bf50c",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "160ddb7192b4df804f0d4895dfeb606a534a4920df4d0c13378d9c9df3a45c39"
+      ],
+      "titles": [
+        "File:Kat-siamees-modern.jpg"
+      ],
+      "authors": [
+        "Aleichem at Dutch Wikipedia"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-95bc9e916eeb",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "92364dce2029eff2fc31d58083b1f278d30592556a9826c3ca47ce972260d27a"
+      ],
+      "titles": [
+        "File:Paolo Monti - Servizio fotografico (Italia, 1954) - BEIC 6341421.jpg"
+      ],
+      "authors": [
+        "Paolo Monti"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-96c7389c7b43",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "90b484d1e8688758eee4e84070e47df97566b3b8ee5e2b73836e110a41baad53"
+      ],
+      "titles": [
+        "File:Modern Seal Point Female.jpg"
+      ],
+      "authors": [
+        "Thaifong"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-97a707770bd7",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "3f7f3863a6b3df03a63a3033c8e2d6a06c0ca91319b7dd3d10aa356c5f75ef2b"
+      ],
+      "titles": [
+        "File:Bosque de noruega gatos.jpg"
+      ],
+      "authors": [
+        "Noldor*ES"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-9906cddc08b6",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "8dbac2c6ddd697f9c142ca4fa067a6f9bd2a454c1aee4d488338a6d005ddcb63"
+      ],
+      "titles": [
+        "File:Siberian Window Pose 2.jpg"
+      ],
+      "authors": [
+        "TimRudyGit"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-9bbfa55a64e7",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "522c28a6a81889c3ad80ac0ea72004e6a0a4e171bbf43f158e638109ec9dcda2"
+      ],
+      "titles": [
+        "File:Hver er nu þetta?!? (2338381027).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-9ec990608ad8",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "0c3cbb6a9411f33eee314a467e39ff7d9a41b191c30c76edf9a08147c5874317"
+      ],
+      "titles": [
+        "File:T 11st 052.JPG"
+      ],
+      "authors": [
+        "Gatto Siberiano Murmur's"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-a1904eebf19e",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "c9e7351ca6f11362fdd89eb59c75e23e97d070f08f1c1f7730c9c369244cd9de"
+      ],
+      "titles": [
+        "File:SC Alizarin Animal Beat SIB a 23.jpg"
+      ],
+      "authors": [
+        "Heikki Siltala https://catza.net/"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-a1fc2e4f6d88",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "049e58e1b0c39e37f72fed246f18dd3c1bdbe14687943b47a5cab1f8aedcac94"
+      ],
+      "titles": [
+        "File:Altaf að verða myndarlegri með hverjum deginum sem líður (2571990834).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-a54a8ca1fcd8",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "df7fbce2444089023240247d2c5586897ff3628b200a20c325898c6ef2d5f9c9"
+      ],
+      "titles": [
+        "File:Siam lilacpoint.jpg"
+      ],
+      "authors": [
+        "Karin Langner-Bahmann, upload von Martin Bahmann"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-a57921f1d534",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "07502eb60d263174558811b00b8b6802d2f28c8e9b6d542ca33726aebe0e35e7"
+      ],
+      "titles": [
+        "File:Tonkinese cats asleep.jpg"
+      ],
+      "authors": [
+        "Angela Thomas from Sydney, NSW, Australia"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-a6c63b3b1a9c",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "aa576a3ad88789d1c6c1d83d7a9129ae517da7a5d988590308a05726d3e577ec"
+      ],
+      "titles": [
+        "File:A Siamese cat in a clinic.jpg"
+      ],
+      "authors": [
+        "Aerous"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-a8daedbfd971",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "e7af831e3297d04d13a31e94695c646462377ba01cf63c19b59ed978544843fd"
+      ],
+      "titles": [
+        "File:CymricCatPerched.jpg"
+      ],
+      "authors": [
+        "Robertlucien"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ab8ccd996b13",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "8bc12eee5a2cd93e38e124d64cc4d1bb780e2076b0c356719c4411bd3de423a9"
+      ],
+      "titles": [
+        "File:Leika leika (2571997566).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ac2f6b95e1a7",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "155b95be385be435ad7cc547730e6c01714e8961c4a5cb7ee8bc990e5f30fdfd"
+      ],
+      "titles": [
+        "File:TRED5997.JPG"
+      ],
+      "authors": [
+        "Heikki Siltala or catza.net"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ac2f94458298",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "efc4e534dae4ab5e32bc770d9fa601c4ec0a07d0b5cf47f5e4f80bac6842cd1c"
+      ],
+      "titles": [
+        "File:Manx Minus rumpy behind.jpg"
+      ],
+      "authors": [
+        "EliasAlucard at English Wikipedia"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ad15aed4b74c",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "81207e3df57ef0b59f4b157fe0b9fd32dc8e6beb8580a9a04f97396a099fa56a"
+      ],
+      "titles": [
+        "File:Murmur's Siberian Cat siberiano golden (cropped).JPG"
+      ],
+      "authors": [
+        "Gatto Siberiano Murmur's"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-adb3d64ca574",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "85b5b5d752abffd0ebc6dc9b7aeb1aeed2bd68725817c9cec88a1823494e2fc4"
+      ],
+      "titles": [
+        "File:Cat Show at Indiana State Fairgrounds - 29 Oct 05.jpg"
+      ],
+      "authors": [
+        "Dina-Roberts Wakulczyk from Indianapolis, Indiana, USA"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ae533fbb8824",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "78efec70995e415946e94a778bf4530588df4541ace6a5e2155f99e97ad78d58"
+      ],
+      "titles": [
+        "File:1 dia de vida.jpg"
+      ],
+      "authors": [
+        "NOESCATS"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ae9131317118",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "fff36a3e767283b705fd044749432be1a1ad6caef3160315abfa67b93a90f7af"
+      ],
+      "titles": [
+        "File:Blue-mink.JPG"
+      ],
+      "authors": [
+        "Silke Lautz"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-afee38207a94",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "0efbd0d43c23c31cdbb1bee914c6075ee55a30f8f2b89d715e22c40248db65e2"
+      ],
+      "titles": [
+        "File:Chocolate-tortie-mink.JPG"
+      ],
+      "authors": [
+        "Silke Lautz"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-b0dfcc3f9a33",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "d21abfeab1edcf0a319c93032b05bd9fd9ef05a20a8e2cf4a1809c1c788fdb25"
+      ],
+      "titles": [
+        "File:Tonkinese cat.jpg"
+      ],
+      "authors": [
+        "Angela Thomas from Sydney, NSW, Australia"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-b2782c21bef8",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "134769471c9d8d4e8f21d14f4f77296bb3207036dc25794d5cde7a15dee2363d"
+      ],
+      "titles": [
+        "File:Gabinio.Torino?, Mostra Felina. Gabbia Con Gatta Siamese E Gattini 111B12.jpg"
+      ],
+      "authors": [
+        "Mario Gabinio"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-b284a7d20efc",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "2a5182f5c08be6b32b11ca3f0ac121d5ba3e37b3150f001167749b7144c1dd25"
+      ],
+      "titles": [
+        "File:NEV FleurAmour Caramel Frossika (15649547626).jpg"
+      ],
+      "authors": [
+        "Nickolas Titkov from Moscow, Russian Federation"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-b3d13a644189",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "28ec2212b9bfd70f66669b1c858bce4a02cb52057817a1a088b60c0a81e1aea8"
+      ],
+      "titles": [
+        "File:SE*Nova Star Twix SIA n.jpg"
+      ],
+      "authors": [
+        "Heikki Siltala of catza.net"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-b41bff29d980",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "4ed8c54c0c6a35cdd86c11cf90b4bf7811345b18989a9cb2794098acc1f8ad57"
+      ],
+      "titles": [
+        "File:Borre av Froskeland (4170377720).jpg"
+      ],
+      "authors": [
+        "Dick Smit from Netherlands"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-b51fd411e59d",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "412c6897547775428cfa7301a93ca41534496b532f5520d5df03eb7a3d92a24b"
+      ],
+      "titles": [
+        "File:Bella og Víkingur (2338381679).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-b984a070b832",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "11cced5ed30574d9bc6990054742611a5e6f42c24edc4414375a3cd85a2f72e0"
+      ],
+      "titles": [
+        "File:Bluebell 2ans.jpg"
+      ],
+      "authors": [
+        "Edenvane"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ba514499413d",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "8c59eabb0f9fa3c904c3ff37017061f1039a465c93349b72f298a448f2a421eb"
+      ],
+      "titles": [
+        "File:Cat flehmen response.jpg"
+      ],
+      "authors": [
+        "Bravevesperia8"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-bb316cb292f7",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "3ca7679363b77b1c44f02dd37387c0112c3f14c09103fc5873de1f839acf8239"
+      ],
+      "titles": [
+        "File:Pluche, Tonkinees.jpg"
+      ],
+      "authors": [
+        "C soul"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-bd4dfa920760",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "127577fadb8c4ee109d20f8ee471e06093f374a8b53fa8a1aab2143b6c8b0242"
+      ],
+      "titles": [
+        "File:Flottur á litinn (2962337112).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-bd66d842e94d",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "c059a7044fb2a59d6af034e9a45c3e353cc8c056edf5522306dd22b23fd84f4f"
+      ],
+      "titles": [
+        "File:Tonkanesenkatze-natural-mink.jpg"
+      ],
+      "authors": [
+        "Kamée"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-be0fb43e7987",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "53c616f6e5a2c21787f539672f914199464d1f7fdcef3ee423f82ac29c75aee6"
+      ],
+      "titles": [
+        "File:Chocolate-mink.JPG"
+      ],
+      "authors": [
+        "Susanne Larfeld"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-be3364bed1e5",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "0db076252452eb8c8781e379bb36739bb5fa3cb8fdf384be08903947092f0a0a"
+      ],
+      "titles": [
+        "File:Siberian portrait (Unsplash).jpg"
+      ],
+      "authors": [
+        "Mona Magnussen kireinamona"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-be76574916b0",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "34fd47a7a47532d08e72de3696131925fc7a41489e31faa88645aa154f9b2cac"
+      ],
+      "titles": [
+        "File:Reyndi að ná prófíl (2571989310).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-c0fc2555c97f",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "87553f51d25ca67572ae070ba5641cbee9a7a788151e23dc959e52d4449b423c"
+      ],
+      "titles": [
+        "File:Manxcat.jpg"
+      ],
+      "authors": [
+        "Dickelbers"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-c28c41e7381f",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "268e82ca43d3b81529f2d8e1ad694ad71a3cd429d1ed34cd0a3b03cbe4f6acc2"
+      ],
+      "titles": [
+        "File:Two Siamese cats.jpg"
+      ],
+      "authors": [
+        "Rick Truter"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-c5197c92cc89",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "2786d977e70d09756cf753e22499d9a5959ea86599debae713bc0077b95c5001"
+      ],
+      "titles": [
+        "File:A \"New\" type of Manx Cat - panoramio.jpg"
+      ],
+      "authors": [
+        "Lobster1"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-c7159c8dcb5f",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "ebe34ca8d1a710dbc7a4f757f78ab1cd67a4033fe028b86b5be2c28ca4554f37"
+      ],
+      "titles": [
+        "File:Red tabby Siberian cat.jpg"
+      ],
+      "authors": [
+        "The attribution is Heikki Siltala or catza.net."
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-c7a8a6f3ffe4",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "9c6460b6d7df393fddc59853e46b4d14d5276925efca2c520319038a71d149f9"
+      ],
+      "titles": [
+        "File:GeorgeManxProfile.jpg"
+      ],
+      "authors": [
+        "Jumpinjim"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ce2a4ec39f71",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "c87d51f00c8d6e80d8e9fbe6b913ce672b4861f2ec73b67f6db5e39457f6140c"
+      ],
+      "titles": [
+        "File:Petal (3 months) (7170382440).jpg"
+      ],
+      "authors": [
+        "Karen England"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-cfde3bb199d7",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "5638faa13a70fcb6a4be930ca11d0e587a0fd6444aaf522ccc825c44d727f0eb"
+      ],
+      "titles": [
+        "File:Siamese Cat ACAS-SI-1.jpg"
+      ],
+      "authors": [
+        "Shadowmeld Photography"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-d0ab7c75312e",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "15d05fcccecd97c18d48661d7ca22f9074610a1ebe49ab72a4da0c489d15704c"
+      ],
+      "titles": [
+        "File:Smá kattarþvottur (2571990036).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-d3280d87de87",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "d9a0713bf146efb851cb5089fcd6a55038719c4b50a8953deccf6ea5cc28ceb3"
+      ],
+      "titles": [
+        "File:Picture 109.jpg"
+      ],
+      "authors": [
+        "Rem Nightfall"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-d4fa2f5ecf8e",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "2b01a7935bf881d10dd55ba055622201f4b38f8a49af8f5367055e2f9f7ab35f"
+      ],
+      "titles": [
+        "File:Siberian black tabby blotched cat 04.jpg"
+      ],
+      "authors": [
+        "Tadeáš Bednarz"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-d573c5e02d10",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "a13ecd821e56edb98eeb4cca0339e1d52f15add202c7f4f2c3bcc95a53955d8c"
+      ],
+      "titles": [
+        "File:Abrikos Onix Gloria SIB ny 09 24 young male EX1 BIV NOM - 2.JPG"
+      ],
+      "authors": [
+        "Heikki Siltala-catza.net"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-d702664e820a",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "6f58dd6fb8567690ad0a5913a1d865167fc4ca46a3b2163e96a8a8a6eb6af36e"
+      ],
+      "titles": [
+        "File:Siamese cat, female.jpg"
+      ],
+      "authors": [
+        "Felinlove"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-d84b7c1a4a10",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "e06180da916f598f6b0668646068237db8c0ede8a93e1ee6c726dfa0451d50dd"
+      ],
+      "titles": [
+        "File:Castor av Froskeland (2776428153).jpg"
+      ],
+      "authors": [
+        "Dick Smit from Netherlands"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-d9419ed8c912",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "23d2e089f4eedf1fae92e860301bd5891df197fd5c7d26fcf6a607f1b00b1a1c"
+      ],
+      "titles": [
+        "File:Anne Adams, Newtown, with a sick swan (1453573).jpg"
+      ],
+      "authors": [
+        "Geoff Charles"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-da7767acaea0",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "9142a50ed0afcd5a169e6c7313ce92526802644efa658a8ffca34ff94eff6d71"
+      ],
+      "titles": [
+        "File:Siamois lynx point.jpg"
+      ],
+      "authors": [
+        "Floconette"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-de2c6f0e4124",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "98c1897e56bc6d01cc328af958285b12a56ca3f1f237a60d857c6a3bee9836d2"
+      ],
+      "titles": [
+        "File:Tonkinese Cat - Leo.jpg"
+      ],
+      "authors": [
+        "Luigi Leahy"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-de8ca1f8e0af",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "bd3a1fdea166229f755f18bea959f31e3e6139e033bb0dafbba74ca67e941362"
+      ],
+      "titles": [
+        "File:Gabinio.Torino?, Gatto Siamese Sulla Spalliera Di Una Poltrona 111B45.jpg"
+      ],
+      "authors": [
+        "Mario Gabinio"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-e06e8eb3b637",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "1c2d5d8f0bc8f9aadbd2f399887343a001e941e2f5ec229d18a9491218b77db3"
+      ],
+      "titles": [
+        "File:18 Months old Norwegian forest cat..jpg"
+      ],
+      "authors": [
+        "Mezuah"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-e5dd192696fe",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "3b3d632bc6c508a5ee976d6d746085d3bfb911456d68442637b5a00f76ebded7"
+      ],
+      "titles": [
+        "File:Fjör hja kisunum (2572114292).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ea8f6d1e90e5",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "a408137737a1d4f85b12d2cab0af2600187c0a1ac5751a5beb590db4776e773d"
+      ],
+      "titles": [
+        "File:Kot syjamski.JPG"
+      ],
+      "authors": [
+        "The original uploader was Olik at Polish Wikipedia."
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ebc144cb6730",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "a8d741470fb07aebd166b162cff94c22a6842ba1d6ace1de0d53dcf8b65ea184"
+      ],
+      "titles": [
+        "File:Ulla á mig (2571163181).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ec02669dc182",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "8ff4004029e6413b6bd49a3427f133f25a826eae200a36ba463e8bbe4c68cb0f"
+      ],
+      "titles": [
+        "File:3-Colored Norwegian Forest Cat.jpg"
+      ],
+      "authors": [
+        "Haggis MacHaggis"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ed253aa23b30",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "43a7677ec3518c138e79ee024f70a41c00b0e31ffb6ce924050889a1805e9136"
+      ],
+      "titles": [
+        "File:Eltast vid flugur (2572108520).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-ee700f4ba9bb",
+      "size": 1,
+      "breed_ids": [
+        "tonkinese"
+      ],
+      "ids": [
+        "bb412276cdf202f4597aacca04ee0e1bcace435581acd55e066917e404f21c36"
+      ],
+      "titles": [
+        "File:Tonk Crowd - Flickr - Barb Henry.jpg"
+      ],
+      "authors": [
+        "Barb Henry from Albany, OR, USA"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-eeb00e16d6c9",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "8fe9940ece14326cf83ea27219149f54a85a37686cb00c48232d9cb55c342f98"
+      ],
+      "titles": [
+        "File:Ballaugh - Manx Cats - geograph.org.uk - 1674805.jpg"
+      ],
+      "authors": [
+        "Joseph Mischyshyn"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f0914c5c6612",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "68b7a90cfda78a2e430af8eb62844899d70902a939984c3a6168021ab52b5e1d"
+      ],
+      "titles": [
+        "File:A blue-point lilac Siamese cat.jpg"
+      ],
+      "authors": [
+        "Thenris at English Wikipedia"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f09605774b8e",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "6cc60408ec0cdd86038dcfd0f77ef310d0a02a34148e174eb2b64f1392678f16"
+      ],
+      "titles": [
+        "File:Sibérien.jpg"
+      ],
+      "authors": [
+        "Desaix83, d'après le travail d'Heikki Siltala"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f0adfe565d95",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "e470e905afa64a84f0c7bdbc3bf68153ec87bbdbc46cb95368037833f9318d8a"
+      ],
+      "titles": [
+        "File:Maschio siamese seal.JPG"
+      ],
+      "authors": [
+        "The original uploader was LauraBocchi at Italian Wikipedia."
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f44dd9a37c24",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "53a24e0ff1ff27871ddaffae5ae7b0b84633094d4991cc73b7fb0510216712e1"
+      ],
+      "titles": [
+        "File:Petal and Pixie (3 months) (7170379344).jpg"
+      ],
+      "authors": [
+        "Karen England"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f4b09b35eab9",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "f4dcdd2912f3a260ee8a20b361f13c92b0a2e1f9f518068c0d6a02c73282c49c"
+      ],
+      "titles": [
+        "File:Horfa út um gluggan (2571991940).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f4e2b5aa8b63",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "3caa36e7cb4488defdca0aacc28afed42127118d41e4dce7a622edd71b9b8266"
+      ],
+      "titles": [
+        "File:Cat Nap.jpg"
+      ],
+      "authors": [
+        "It's No Game"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f514b4684963",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "009dbdd0a07e02ee0609ee118a36ce56eab4ccb9c8d16fb17d3871ce8f2dc393"
+      ],
+      "titles": [
+        "File:Gatto Siberiano golden (cropped).JPG"
+      ],
+      "authors": [
+        "Gatto Siberiano Murmur's"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f58758fb82d3",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "30d96a9b0ae29fbd0eda271d36ac35997b3a8d4f68a50be01f123b54ebebfd79"
+      ],
+      "titles": [
+        "File:Cherrytail's Baby Jean (Tittis) SIB e 09 23.jpg"
+      ],
+      "authors": [
+        "Heikki Siltala https://catza.net/"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f5f09babfb1b",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "5d5e65a89a6e42c9aa37568cb69217fe7e9b8da8bb4a8f2f0498170e596d37e7"
+      ],
+      "titles": [
+        "File:Fallegi minn -D (2339213680).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f6250170d1a4",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "3a0d359b8c95656921bceee69e5efc4c59888bf87be65748f6b16e991bc2e8f8"
+      ],
+      "titles": [
+        "File:Töffarinn! (2571169531).jpg"
+      ],
+      "authors": [
+        "Elma from Reykjavík"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-f74706eb285b",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "63d8599b7414c2eef6a587743a3aff485730f1760677e33b27f85387358d7f36"
+      ],
+      "titles": [
+        "File:SIB (Siberian) (4198940971).jpg"
+      ],
+      "authors": [
+        "Nickolas Titkov from Moscow, Russian Federation"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-fc0c77630fd9",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "5a717aa885ca621feb771e1ce2788e0ffa21d73e11f83ebbe5ab0cde23e1dddd"
+      ],
+      "titles": [
+        "File:Manx2.jpg"
+      ],
+      "authors": [
+        "Murka Šántová"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-fca9868c8d7f",
+      "size": 1,
+      "breed_ids": [
+        "norwegian-forest-cat"
+      ],
+      "ids": [
+        "c9b1d6dd8329dece08ee184455ff4c821e97c3da605f16e3aa3cf60d3bb95251"
+      ],
+      "titles": [
+        "File:All the new borns (2721105594).jpg"
+      ],
+      "authors": [
+        "Dick Smit from Netherlands"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-fd431a47947f",
+      "size": 1,
+      "breed_ids": [
+        "siamese"
+      ],
+      "ids": [
+        "23a9630a50c40a786071e6829237a8eb5395d592a983ace6c91b2c75f87453b3"
+      ],
+      "titles": [
+        "File:Siamese cat, chocolate point.jpg"
+      ],
+      "authors": [
+        "Felinlove"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-fdf13d0af617",
+      "size": 1,
+      "breed_ids": [
+        "siberian"
+      ],
+      "ids": [
+        "b39e34a8ee673725043085e0f6f95f15ca1952b30cdb3a9b5641329952af104b"
+      ],
+      "titles": [
+        "File:Siberian Cat blue point female.jpg"
+      ],
+      "authors": [
+        "Juandedeboca"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    },
+    {
+      "group_id": "grp-fe5246d56171",
+      "size": 1,
+      "breed_ids": [
+        "manx"
+      ],
+      "ids": [
+        "b5e4eecf10e80c71c835ddcaa31a7067bbffff70290aa79131cbf72ee09cf723"
+      ],
+      "titles": [
+        "File:Orange Stumpy Tail Manx.jpg"
+      ],
+      "authors": [
+        "ThomasVenelli"
+      ],
+      "mixed_breed": false,
+      "relations": [],
+      "phash_distance_min": null
+    }
+  ]
+}
