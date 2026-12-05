@@ -121,14 +121,18 @@ shipped 14.3% top-1), not a new claim.
 
 Collected 10 additional Wikimedia Commons Tonkinese candidates to address the
 breed estimator's weak confidence. One monochrome candidate was rejected by the
-collector; 10 rows were written. All 10 remain `pending`, `asset_type:
-unknown`, and `training_eligible: false` until the existing solo human review
-classifies and approves them. No training or classifier change was started.
+collector; 10 rows were written. All 10 were human-reviewed on 2026-12-05 and
+approved, but with `asset_type: unknown`, so they are verified yet still
+`training_eligible: false`. No training or classifier change was started.
 
-The manifest now contains 313 rows: 206 verified, 91 rejected, 6 ambiguous and
-10 pending; the training-eligible count remains 71. The new rows are ordinary
-Commons candidates with source title, author, licence, dimensions, hash and
-stored-file provenance. They are not breeder-consented records.
+The manifest now contains 313 rows, all human-reviewed: 227 verified,
+77 rejected and 9 ambiguous, with 0 pending; the training-eligible count is
+73. The 20 Siamese rows previously rejected only by the automated
+`quality-gate` were also human-reviewed on 2026-12-05 (11 approved,
+6 rejected, 3 ambiguous; 2 became training-eligible). The new Tonkinese rows
+are ordinary Commons candidates with source title, author, licence,
+dimensions, hash and stored-file provenance. They are not breeder-consented
+records.
 
 **Metadata repair (2026-12-03):** the collector now writes decoded thumbnail
 width/height/bytes/format, and `--repair-metadata` rewrote all 220 pre-existing
