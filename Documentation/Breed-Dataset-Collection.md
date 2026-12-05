@@ -142,6 +142,19 @@ specimens: several rows are crops of a single photo or same-author/same-cat
 series and `individual_id` is still unrecorded, so grouped splitting by
 author remains necessary.
 
+**Asset classification, remaining breeds (2026-12-05):** all 128 remaining
+verified+`unknown` rows (Siamese 72, Norwegian Forest Cat 27, Manx 19,
+Siberian 10) were viewed on labeled contact sheets and classified per image
+via `classify_assets(image_ids=...)`: 120 `animal_photograph` and
+8 `historical_photograph` (the B&W Anne Adams, Bill Watterson, Gabinio and
+Paolo Monti photographs, plus the vintage Amy Carter studio portrait).
+Training-eligible images are now Siamese 78, Norwegian Forest Cat 44,
+Tonkinese 38, Siberian 34 and Manx 28 (222 total), with no
+verified+`unknown` rows left. As above, these are image counts: same-cat
+series dominate several breeds (e.g. the NFO household set and the Siamese
+cat-show series), so unique-specimen counts are much lower until
+`individual_id`/`cattery_id` are recorded and grouped splitting applied.
+
 **Metadata repair (2026-12-03):** the collector now writes decoded thumbnail
 width/height/bytes/format, and `--repair-metadata` rewrote all 220 pre-existing
 rows. Zero rows now disagree with their stored file. Two Tonkinese rows whose

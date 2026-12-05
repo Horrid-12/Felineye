@@ -14,7 +14,7 @@ import json
 import os
 import time
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, Iterable, List
 
 DECISIONS = ("approved", "rejected", "ambiguous")
 # How many distinct reviewers must agree before a verdict is recorded.
@@ -231,12 +231,15 @@ def load_asset_type_overrides(path: Path) -> Dict[str, str]:
 
 def classify_assets(dataset_root: Path, reviewer: str, asset_type: str,
                     status: str | None = "verified", only_unknown: bool = True,
-                    breed: str | None = None, apply: bool = False) -> Dict[str, Any]:
+                    breed: str | None = None, apply: bool = False,
+                    image_ids: Iterable[str] | None = None) -> Dict[str, Any]:
     """Record an explicit, auditable asset classification for a set of rows.
 
     Writes to ``asset_types.jsonl`` (never edits history) and re-syncs the
     manifest. ``apply=False`` is a dry run. Filtering by review status only
-    selects rows; it never changes a decision.
+    selects rows; it never changes a decision. ``image_ids`` restricts targets
+    to explicitly listed rows (per-image inspection) instead of every row
+    matching the filters; unknown ids are an error.
     """
     reviewer = (reviewer or "").strip()
     if not reviewer:
@@ -248,10 +251,17 @@ def classify_assets(dataset_root: Path, reviewer: str, asset_type: str,
     rows = [json.loads(l) for l in manifest_path.read_text(encoding="utf-8").splitlines() if l.strip()]
     reviews = load_reviews(dataset_root / "reviews.jsonl")
     overrides = load_asset_type_overrides(dataset_root / ASSET_TYPE_LOG)
+    wanted = {str(i) for i in image_ids} if image_ids is not None else None
+    if wanted is not None:
+        unknown_ids = wanted - {r["id"] for r in rows}
+        if unknown_ids:
+            raise ValueError(f"unknown image_ids: {sorted(unknown_ids)[:5]}")
     targets = []
     for r in rows:
         st = image_status(reviews, r["id"])
         current = (overrides.get(r["id"]) or r.get("asset_type") or "unknown").strip().lower()
+        if wanted is not None and r["id"] not in wanted:
+            continue
         if status and st != status:
             continue
         if breed and r["breed_id"] != breed:
@@ -269,9 +279,12 @@ def classify_assets(dataset_root: Path, reviewer: str, asset_type: str,
                     "image_id": r["id"], "breed_id": r["breed_id"],
                     "asset_type": asset_type,
                     "previous_asset_type": (r.get("asset_type") or "unknown"),
-                    "reviewer": reviewer, "scope": "bulk",
-                    "reason": f"bulk classification of {status or 'all'} rows"
-                              + (" with unknown asset type" if only_unknown else ""),
+                    "reviewer": reviewer,
+                    "scope": "explicit" if wanted is not None else "bulk",
+                    "reason": ("per-image classification of explicitly listed rows"
+                               if wanted is not None else
+                               f"bulk classification of {status or 'all'} rows"
+                               + (" with unknown asset type" if only_unknown else "")),
                     "timestamp": stamp,
                 }, ensure_ascii=True) + "\n")
         sync_manifest(dataset_root)

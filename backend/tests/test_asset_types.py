@@ -91,6 +91,36 @@ def test_bulk_classification_unlocks_verified_photos_only(tmp_path):
     assert synced[f"{3:064x}"]["training_eligible"] is False
 
 
+def test_explicit_id_classification_only_touches_listed_rows(tmp_path):
+    rows = [_row(1), _row(2)]
+    (tmp_path / "manifest.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    reviews = tmp_path / "reviews.jsonl"
+    append_review(reviews, f"{1:064x}", "siamese", "alice", "approved")
+    append_review(reviews, f"{2:064x}", "siamese", "alice", "approved")
+    sync_manifest(tmp_path)
+
+    result = classify_assets(tmp_path, "alice", "animal_photograph", apply=True,
+                             image_ids=[f"{2:064x}"])
+    assert result["matched"] == 1 and result["ids"] == [f"{2:064x}"]
+    log = [json.loads(l) for l in (tmp_path / "asset_types.jsonl").read_text().splitlines() if l.strip()]
+    assert log[0]["scope"] == "explicit"
+    synced = {r["id"]: r for r in
+              (json.loads(l) for l in (tmp_path / "manifest.jsonl").read_text().splitlines() if l.strip())}
+    assert synced[f"{1:064x}"]["asset_type"] == "unknown"
+    assert synced[f"{2:064x}"]["asset_type"] == "animal_photograph"
+
+
+def test_explicit_id_classification_rejects_unknown_ids(tmp_path):
+    (tmp_path / "manifest.jsonl").write_text(json.dumps(_row(1)) + "\n", encoding="utf-8")
+    try:
+        classify_assets(tmp_path, "alice", "animal_photograph", image_ids=["f" * 64])
+    except ValueError as exc:
+        assert "unknown image_ids" in str(exc)
+    else:
+        raise AssertionError("expected ValueError")
+
+
 def test_bulk_classification_dry_run_writes_nothing(tmp_path):
     (tmp_path / "manifest.jsonl").write_text(json.dumps(_row(1)) + "\n", encoding="utf-8")
     reviews = tmp_path / "reviews.jsonl"
