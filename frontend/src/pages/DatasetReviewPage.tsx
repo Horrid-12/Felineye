@@ -769,10 +769,13 @@ interface WorkspaceProps {
   onDecided?: () => void;
 }
 
-/** A candidate the workspace should queue by default: no verdict yet and no
- *  decision from this reviewer. Rows rejected/approved by anyone else are done. */
+/** A candidate the workspace should queue by default: no human verdict yet and
+ *  no decision from this reviewer. Rows decided by another human are done, but
+ *  a `quality-gate`-only rejection has `review_count === 0` (automated, not a
+ *  human review) — the solo reviewer must still see it to confirm or supersede. */
 export const isQueueItem = (c: DatasetCandidate): boolean =>
-  c.status === 'pending' && !c.my_decision;
+  !c.my_decision &&
+  (c.status === 'pending' || (c.review_count ?? 0) === 0);
 
 const getAllDatasetCandidates = async (
   session: string,
@@ -828,8 +831,8 @@ export const DatasetReviewWorkspace: React.FC<WorkspaceProps> = ({
   }, [load]);
 
   // Default: only genuinely open rows. Hiding solely on `my_decision` leaves
-  // rows another reviewer already rejected (e.g. the quality gate) in the
-  // queue forever, so resolved verdicts are excluded too.
+  // rows another human already decided in the queue forever, so human-resolved
+  // verdicts are excluded too — but automated quality-gate-only rows stay.
   const items = useMemo(
     () => (includeDecided ? allItems : allItems.filter(isQueueItem)),
     [allItems, includeDecided],
@@ -972,6 +975,14 @@ export const DatasetReviewWorkspace: React.FC<WorkspaceProps> = ({
             <span className="text-[11px] font-mono text-felid-muted-ink">
               {current.review_count ?? 0}/{required} reviews
             </span>
+            {(current.review_count ?? 0) === 0 && current.status !== 'pending' && (
+              <span
+                className="text-[10px] font-mono px-1.5 py-0.5 rounded-sm border border-felid-highlight/60 text-felid-highlight-ink bg-felid-highlight/10 uppercase"
+                title="Rejected by the automated quality gate only; no human has reviewed this image yet."
+              >
+                automated rejection — no human review yet
+              </span>
+            )}
             {current.my_decision && (
               <span className="text-[11px] font-mono text-felid-cobalt-ink">
                 you: {current.my_decision}

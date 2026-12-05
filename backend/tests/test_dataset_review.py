@@ -149,6 +149,30 @@ def test_stats_report_single_review_progress(dataset_root):
     assert un["total"] == 2
 
 
+def test_human_review_supersedes_quality_gate_only_rejection(dataset_root):
+    """Regression: a quality-gate-only row reports status=rejected but
+    review_count=0. The workspace sends expected_reviews=0, so the submit
+    route must not count the automated review (previously a spurious 409)."""
+    from backend.app.routes import dataset_review
+    dataset_review.settings.reviewer_session_secret = SECRET
+    dataset_review.settings.reviewer_names = "reviewer-a,reviewer-b"
+    item = client.get("/api/dataset-review/candidates", headers=_h()).json()["items"][0]
+    append_review(dataset_root / "reviews.jsonl", item["id"], item["breed_id"],
+                  "quality-gate", "rejected", "foreign_breed")
+    gated = client.get("/api/dataset-review/candidates", headers=_h()).json()["items"][0]
+    assert gated["status"] == "rejected" and gated["review_count"] == 0
+    assert gated["my_decision"] is None
+
+    res = client.post(
+        f"/api/dataset-review/candidates/{item['id'][:16]}/review",
+        headers=_h(),
+        json={"decision": "approved", "asset_type": "animal_photograph",
+              "expected_reviews": 0},
+    )
+    assert res.status_code == 200
+    assert res.json()["status"] == "verified"
+
+
 def test_review_with_asset_type_persists_without_crashing(dataset_root):
     """Regression: a review carrying asset_type used to hit a NameError while
     rewriting the manifest, after the review row had already been appended."""

@@ -245,3 +245,27 @@ it('candidate table uses required_reviewers denominator and zoom resizes image l
   expect(img.style.width).toBe('auto');
   vi.unstubAllGlobals();
 });
+
+it('workspace queues quality-gate-only rejections (no human review) but not human-decided rows', async () => {
+  vi.spyOn(window, 'fetch').mockResolvedValue(new Response(new Blob(['x']), { status: 200 }) as any);
+  vi.spyOn(api, 'getDatasetCandidates').mockResolvedValue({
+    total: 2,
+    page: 1,
+    page_size: 100,
+    items: [
+      // Automated quality-gate rejection only: status=rejected, 0 human reviews.
+      { ...candidates[0], status: 'rejected', review_count: 0, my_decision: null },
+      // Rejected by another human: resolved, stays out of the default queue.
+      { ...candidates[1], status: 'rejected', review_count: 1, my_decision: null },
+    ],
+  } as any);
+
+  render(<DatasetReviewPage />);
+  await act(async () => { fireEvent.change(screen.getByTestId('reviewer-input'), { target: { value: 'reviewer-a' } }); });
+  await act(async () => { fireEvent.click(screen.getByText('Sign in')); });
+  await act(async () => { fireEvent.click(screen.getByText('Review workspace')); });
+
+  expect(await screen.findByAltText('File:siamese 1')).toBeTruthy();
+  expect(screen.getByText(/Image 1 of 1/)).toBeTruthy();
+  expect(screen.getByText(/automated rejection — no human review yet/i)).toBeTruthy();
+});

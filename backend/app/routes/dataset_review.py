@@ -346,8 +346,11 @@ def candidate_image(image_ref: str, reviewer: str = Depends(verify_session)):
 def submit_review(image_ref: str, body: ReviewBody, reviewer: str = Depends(verify_session)):
     row = _find(image_ref)
     with _WRITE_LOCK:
-        current = [r for r in _reviews() if r["image_id"] == row["id"]]
-        if len(current) != body.expected_reviews:
+        # expected_reviews is the human review_count (review_progress excludes
+        # the automated quality-gate), so count the same way or a
+        # quality-gate-only row can never be submitted (spurious 409).
+        current_count = review_progress(_reviews(), row["id"], reviewer)["review_count"]
+        if current_count != body.expected_reviews:
             raise HTTPException(409, "Candidate changed since fetch; reload before deciding.")
         try:
             saved = append_review(_root() / "reviews.jsonl", row["id"], row["breed_id"],
