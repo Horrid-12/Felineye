@@ -126,13 +126,21 @@ approved, but with `asset_type: unknown`, so they are verified yet still
 `training_eligible: false`. No training or classifier change was started.
 
 The manifest now contains 313 rows, all human-reviewed: 227 verified,
-77 rejected and 9 ambiguous, with 0 pending; the training-eligible count is
-73. The 20 Siamese rows previously rejected only by the automated
-`quality-gate` were also human-reviewed on 2026-12-05 (11 approved,
-6 rejected, 3 ambiguous; 2 became training-eligible). The new Tonkinese rows
-are ordinary Commons candidates with source title, author, licence,
-dimensions, hash and stored-file provenance. They are not breeder-consented
-records.
+77 rejected and 9 ambiguous, with 0 pending. The 20 Siamese rows previously
+rejected only by the automated `quality-gate` were also human-reviewed on
+2026-12-05 (11 approved, 6 rejected, 3 ambiguous; 2 became
+training-eligible). The new Tonkinese rows are ordinary Commons candidates
+with source title, author, licence, dimensions, hash and stored-file
+provenance. They are not breeder-consented records.
+
+**Asset classification (2026-12-05):** the 21 verified Tonkinese rows left at
+`asset_type: unknown` were each viewed and classified as
+`animal_photograph` (append-only `asset_types.jsonl`, reviewer `opencode`;
+latest entry wins if reclassified). Tonkinese training-eligible images rose
+17 → 38 and the dataset total to 94. This is an image count, not distinct
+specimens: several rows are crops of a single photo or same-author/same-cat
+series and `individual_id` is still unrecorded, so grouped splitting by
+author remains necessary.
 
 **Metadata repair (2026-12-03):** the collector now writes decoded thumbnail
 width/height/bytes/format, and `--repair-metadata` rewrote all 220 pre-existing
