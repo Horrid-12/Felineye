@@ -429,7 +429,7 @@ def run_experiment(
             "No independent test set: the audit showed every breed cannot supply one.",
             "Groups are inferred; different photos of the same cat can still straddle folds.",
             "Labels are single-reviewer Commons-category labels, not pedigrees.",
-            "Results are a feasibility probe at n=70, not a production candidate.",
+            f"Results are a feasibility probe at n={len(train_labels)}, not a production candidate.",
             "BioCLIP is a species encoder; it was not trained for breed discrimination.",
         ],
     }
