@@ -1,0 +1,28 @@
+{
+  "version": "breed-v2-test-freeze-2026-12-07",
+  "created_at": "2026-12-07T13:55:58Z",
+  "frozen_from": "backend/datasets/breed-v2-test",
+  "eligible_rule": "training_eligibility(asset_type, review_status) is true",
+  "partition": "test",
+  "record_count": 35,
+  "by_breed": {
+    "manx": 2,
+    "norwegian-forest-cat": 11,
+    "siamese": 12,
+    "siberian": 7,
+    "tonkinese": 3
+  },
+  "source_file_sha256": {
+    "manifest.jsonl": "ed335cac5ee58238ba7fdd3a38b4f676918807133458d81bd352e99147419d3f",
+    "reviews.jsonl": "3d16e832c470f0bb45f433142a3573d746272c9db7c0d8fcfdfb3f29b581cb66"
+  },
+  "image_checksums": "checksums.sha256",
+  "schema_files": {
+    "manifest": "manifest.jsonl",
+    "reviews": "reviews.jsonl",
+    "asset_types": "asset_types.jsonl",
+    "provenance": "provenance.json",
+    "identification_evidence": "identification_evidence.json"
+  },
+  "notes": "Immutable audit snapshot. The source dataset continues to evolve; this directory is never updated in place. Re-run the freeze script with a new version string to snapshot a later state."
+}

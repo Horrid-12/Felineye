@@ -104,6 +104,9 @@ class AnimalBody(BaseModel):
     cattery_id: str
     identification_evidence: str
     animal_id: Optional[str] = None
+    coat_pattern: Optional[str] = None
+    coat_color: Optional[str] = None
+    age_class: Optional[str] = None
 
 
 class RevokeConsentBody(BaseModel):
@@ -198,7 +201,11 @@ def animal_list(reviewer: str = Depends(verify_session)):
 @router.post("/animals")
 def animal_create(body: AnimalBody, reviewer: str = Depends(verify_session)):
     if body.breed_id not in BREEDER_INTAKE_BREEDS:
-        raise HTTPException(400, "breeder intake is limited to Manx, Siamese and Tonkinese")
+        raise HTTPException(
+            400,
+            "breeder intake is limited to Manx, Norwegian Forest Cat, "
+            "Siamese, Siberian and Tonkinese",
+        )
     try:
         return register_animal(
             _root(),
@@ -207,6 +214,9 @@ def animal_create(body: AnimalBody, reviewer: str = Depends(verify_session)):
             identification_evidence=body.identification_evidence,
             animal_id=body.animal_id,
             recorded_by=reviewer,
+            coat_pattern=body.coat_pattern,
+            coat_color=body.coat_color,
+            age_class=body.age_class,
         )
     except ValueError as exc:
         raise HTTPException(400, str(exc))
@@ -222,6 +232,11 @@ async def contribution_create(
     collection_date: str = Form(...),
     consent_reference: str = Form(...),
     reviewer: str = Depends(verify_session),
+    pose: Optional[str] = Form(None),
+    lighting: Optional[str] = Form(None),
+    coat_pattern: Optional[str] = Form(None),
+    coat_color: Optional[str] = Form(None),
+    age_class: Optional[str] = Form(None),
 ):
     data = await file.read()
     if len(data) > settings.max_image_size_mb * 1024 * 1024:
@@ -238,6 +253,11 @@ async def contribution_create(
             collection_date=collection_date,
             consent_reference=consent_reference,
             recorded_by=reviewer,
+            pose=pose,
+            lighting=lighting,
+            coat_pattern=coat_pattern,
+            coat_color=coat_color,
+            age_class=age_class,
         )
     except ValueError as exc:
         raise HTTPException(400, str(exc))

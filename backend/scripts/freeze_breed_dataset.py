@@ -39,7 +39,8 @@ DEFAULT_SOURCE = REPO / "backend" / "datasets" / "breed-v1"
 DEFAULT_FROZEN_ROOT = REPO / "backend" / "datasets" / "frozen"
 
 
-def freeze(source_root: Path, destination_root: Path, version: str) -> dict:
+def freeze(source_root: Path, destination_root: Path, version: str,
+           partition: str | None = None) -> dict:
     manifest = read_jsonl(source_root / "manifest.jsonl")
     reviews = read_jsonl(source_root / "reviews.jsonl")
     asset_types = read_jsonl(source_root / "asset_types.jsonl")
@@ -55,6 +56,9 @@ def freeze(source_root: Path, destination_root: Path, version: str) -> dict:
         allowed, reason = training_eligibility(row.get("asset_type", "unknown"), status)
         if not allowed:
             excluded.append({"id": row["id"], "reason": reason or "not_eligible"})
+            continue
+        if partition and row.get("partition") != partition:
+            excluded.append({"id": row["id"], "reason": "partition_mismatch"})
             continue
         if not row.get("training_eligible"):
             raise ValueError(
@@ -77,6 +81,7 @@ def freeze(source_root: Path, destination_root: Path, version: str) -> dict:
         asset_types=asset_types,
         quality_audit=quality_audit,
         source_manifest_path=source_root / "manifest.jsonl",
+        partition=partition,
     )
     report["excluded_count"] = len(excluded)
     return report
@@ -87,6 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--version", default=DEFAULT_FREEZE_VERSION)
     parser.add_argument("--destination", type=Path, default=None)
+    parser.add_argument("--partition", choices=["all", "train", "val", "test"], default="all",
+                        help="only freeze manifest rows whose partition matches (default all)")
     parser.add_argument("--verify", action="store_true", help="verify an existing freeze instead of creating one")
     parser.add_argument("--json", action="store_true", help="print the full report as JSON")
     args = parser.parse_args(argv)
@@ -100,7 +107,10 @@ def main(argv: list[str] | None = None) -> int:
         ))
         return 0 if report["ok"] else 1
 
-    report = freeze(args.source, destination, args.version)
+    report = freeze(
+        args.source, destination, args.version,
+        partition=None if args.partition == "all" else args.partition,
+    )
     if args.json:
         print(json.dumps(report, indent=2))
     else:

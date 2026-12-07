@@ -293,6 +293,8 @@ npm run build --prefix frontend      # tsc -b && vite build
 - [Breed Baseline Evaluation](Documentation/Breed-Baseline-Evaluation.md) — shipped classifier on the frozen eligible set: 14.3% top-1, 0/9 asserted correct, no tuning.
 - [Breed Experiment Results](Documentation/Breed-Experiment-Results.md) — isolated frozen-encoder pilot, grouped-CV results and the data-collection recommendation.
 - [Breed Experiment Results v1](Documentation/Breed-Experiment-Results-v1.md) — Dataset v1 freeze comparison: shipped top-1 31.5% vs grouped 65.8% and author-held-out 57.2% (experiment only, not production).
+- [Breed Dataset v2](Documentation/Breed-Dataset-v2.md) — targeted Manx/NFO/Tonkinese collection and the independent test lockbox (35 eligible images, unseen authors).
+- [Breed Experiment Results v2](Documentation/Breed-Experiment-Results-v2.md) — same-lockbox comparison: shipped 45.7% vs frozen head 51.4% vs fine-tuned BioCLIP 51.4% top-1; 90% abstention calibration does not transfer (experiment only, not production).
 - [Felid Detection Audit](Documentation/Felid-Detection-Audit.md) — why dark-coated leopards and jaguars can return `NO FELINE DETECTED`, with the test matrix, false negatives and validation-gated fixes.
 - [Breeder Collection Workflow](Documentation/Breeder-Collection-Workflow.md) — consent-gated Manx/Siamese intake, animal IDs, provenance, Dataset Studio review and collection progress.
 - [Specimen Identity](Documentation/Specimen-Identity.md) — evidence-backed individual IDs for breed-v1, coverage (57/222 eligible identified), deliberate unknowns, and group-safe split guarantees.

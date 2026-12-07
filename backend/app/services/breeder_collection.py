@@ -23,7 +23,9 @@ ANIMALS_LOG = "animals.jsonl"
 CONTRIBUTIONS_LOG = "contributions.jsonl"
 REQUIRED_CONSENT_SCOPE = "machine_learning"
 BREEDER_SOURCE = "breeder-consented"
-BREEDER_INTAKE_BREEDS = ("manx", "siamese", "tonkinese")
+BREEDER_INTAKE_BREEDS = (
+    "manx", "norwegian-forest-cat", "siamese", "siberian", "tonkinese",
+)
 
 
 def _now() -> str:
@@ -142,6 +144,9 @@ def register_animal(
     identification_evidence: str,
     animal_id: str | None,
     recorded_by: str,
+    coat_pattern: str | None = None,
+    coat_color: str | None = None,
+    age_class: str | None = None,
 ) -> Dict[str, Any]:
     cattery_id = cattery_id.strip()
     evidence = identification_evidence.strip()
@@ -156,6 +161,9 @@ def register_animal(
         "breed_id": breed_id,
         "cattery_id": cattery_id,
         "identification_evidence": evidence,
+        "coat_pattern": coat_pattern.strip() if coat_pattern and coat_pattern.strip() else None,
+        "coat_color": coat_color.strip() if coat_color and coat_color.strip() else None,
+        "age_class": age_class.strip() if age_class and age_class.strip() else None,
         "created_at": _now(),
         "recorded_by": recorded_by,
     }
@@ -187,6 +195,11 @@ def record_contribution(
     collection_date: str,
     consent_reference: str,
     recorded_by: str,
+    pose: str | None = None,
+    lighting: str | None = None,
+    coat_pattern: str | None = None,
+    coat_color: str | None = None,
+    age_class: str | None = None,
 ) -> Dict[str, Any]:
     contributor = contributor_map(root).get(contributor_id)
     if not contributor or not contributor["consent_active"]:
@@ -197,7 +210,9 @@ def record_contribution(
     if animal["cattery_id"] != cattery_id or not cattery_id.strip():
         raise ValueError("cattery_id must match the registered animal")
     if animal["breed_id"] not in BREEDER_INTAKE_BREEDS:
-        raise ValueError("breeder intake is limited to Manx, Siamese and Tonkinese")
+        raise ValueError(
+            "breeder intake is limited to Manx, Norwegian Forest Cat, "
+            "Siamese, Siberian and Tonkinese")
     if not original_filename.strip() or not photographer.strip() or not consent_reference.strip():
         raise ValueError("filename, photographer and consent reference are required")
     try:
@@ -238,6 +253,11 @@ def record_contribution(
         "collection_date": collection_date.strip(),
         "license_or_consent": consent_reference.strip(),
         "consent_reference": consent_reference.strip(),
+        "pose": pose.strip() if pose and pose.strip() else None,
+        "lighting": lighting.strip() if lighting and lighting.strip() else None,
+        "coat_pattern": (coat_pattern or animal.get("coat_pattern") or "").strip() or None,
+        "coat_color": (coat_color or animal.get("coat_color") or "").strip() or None,
+        "age_class": (age_class or animal.get("age_class") or "").strip() or None,
         "width": width,
         "height": height,
         "format": image_format,
@@ -284,6 +304,11 @@ def record_contribution(
         "original_sha256": original_sha256,
         "photographer": photographer.strip(),
         "collection_date": collection_date.strip(),
+        "pose": pose.strip() if pose and pose.strip() else None,
+        "lighting": lighting.strip() if lighting and lighting.strip() else None,
+        "coat_pattern": (coat_pattern or animal.get("coat_pattern") or "").strip() or None,
+        "coat_color": (coat_color or animal.get("coat_color") or "").strip() or None,
+        "age_class": (age_class or animal.get("age_class") or "").strip() or None,
     })
     return row
 

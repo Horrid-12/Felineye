@@ -356,9 +356,12 @@ export interface DatasetContributor {
 
 export interface DatasetAnimal {
   animal_id: string;
-  breed_id: 'manx' | 'siamese' | 'tonkinese';
+  breed_id: 'manx' | 'norwegian-forest-cat' | 'siamese' | 'siberian' | 'tonkinese';
   cattery_id: string;
   identification_evidence: string;
+  coat_pattern?: string | null;
+  coat_color?: string | null;
+  age_class?: string | null;
 }
 
 export interface CollectionDashboardBreed {

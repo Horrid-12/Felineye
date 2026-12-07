@@ -1,0 +1,1099 @@
+{
+  "classes": [
+    "manx",
+    "norwegian-forest-cat",
+    "siamese",
+    "siberian",
+    "tonkinese"
+  ],
+  "models": {
+    "fine_tuned_bioclip": {
+      "available": true,
+      "val_records": [
+        {
+          "id": "2786d977e70d09756cf753e22499d9a5959ea86599debae713bc0077b95c5001",
+          "breed_id": "manx",
+          "scores": {
+            "manx": 0.151502,
+            "norwegian-forest-cat": 0.809809,
+            "siamese": 0.01624,
+            "siberian": 0.012723,
+            "tonkinese": 0.009726
+          }
+        },
+        {
+          "id": "345efdd861a0fdc30e627f47062abf9b8f9a64a28e138b5bd7687067bb2cd391",
+          "breed_id": "manx",
+          "scores": {
+            "manx": 0.699921,
+            "norwegian-forest-cat": 0.069306,
+            "siamese": 0.18259,
+            "siberian": 0.017259,
+            "tonkinese": 0.030924
+          }
+        },
+        {
+          "id": "83ebdb654fe237c7314aaaed72a4766f6e90f1d24ea3ce667e603b886e4e551d",
+          "breed_id": "manx",
+          "scores": {
+            "manx": 0.782206,
+            "norwegian-forest-cat": 0.067102,
+            "siamese": 0.083505,
+            "siberian": 0.049747,
+            "tonkinese": 0.01744
+          }
+        },
+        {
+          "id": "9c77c859b4ea64e4ddb00af1cc7b2fcabe8993be822d1b6481aa4742f6c86432",
+          "breed_id": "manx",
+          "scores": {
+            "manx": 0.651175,
+            "norwegian-forest-cat": 0.232953,
+            "siamese": 0.008305,
+            "siberian": 0.085272,
+            "tonkinese": 0.022295
+          }
+        },
+        {
+          "id": "a6f81b6e061e9a78704a85adbf3c13a92c99462282d68765aa600a90f83aa20b",
+          "breed_id": "manx",
+          "scores": {
+            "manx": 0.522383,
+            "norwegian-forest-cat": 0.30815,
+            "siamese": 0.059819,
+            "siberian": 0.029476,
+            "tonkinese": 0.080172
+          }
+        },
+        {
+          "id": "b5e4eecf10e80c71c835ddcaa31a7067bbffff70290aa79131cbf72ee09cf723",
+          "breed_id": "manx",
+          "scores": {
+            "manx": 0.45793,
+            "norwegian-forest-cat": 0.14799,
+            "siamese": 0.03095,
+            "siberian": 0.071094,
+            "tonkinese": 0.292035
+          }
+        },
+        {
+          "id": "c7a5ade36c8777767c8d36b82b37d76d0d0dbd387877479a5b07c21251dcc789",
+          "breed_id": "manx",
+          "scores": {
+            "manx": 0.242329,
+            "norwegian-forest-cat": 0.262466,
+            "siamese": 0.013524,
+            "siberian": 0.299802,
+            "tonkinese": 0.181879
+          }
+        },
+        {
+          "id": "fadc2a9215ba60618ac6dbcc7acc3dfa32d6e0b6bd14051b2046720b60a02acf",
+          "breed_id": "manx",
+          "scores": {
+            "manx": 0.481096,
+            "norwegian-forest-cat": 0.412572,
+            "siamese": 0.029487,
+            "siberian": 0.038381,
+            "tonkinese": 0.038463
+          }
+        },
+        {
+          "id": "29c43e9c7df118d07fcf5c36daca1b3fd5f551277398849434c8af1ffffdf68d",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.043981,
+            "norwegian-forest-cat": 0.076484,
+            "siamese": 0.007403,
+            "siberian": 0.81997,
+            "tonkinese": 0.052162
+          }
+        },
+        {
+          "id": "2dfd2ee68611a0e399e14f69295d53968e354cb15e08c97d8ba969b4e35e47c0",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.120202,
+            "norwegian-forest-cat": 0.728384,
+            "siamese": 0.005729,
+            "siberian": 0.140713,
+            "tonkinese": 0.004972
+          }
+        },
+        {
+          "id": "371f04b0159b15a1feeac4da4e60a8488f3c359b05eaf2ed02e33584c27c9dc3",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.010647,
+            "norwegian-forest-cat": 0.042418,
+            "siamese": 0.001063,
+            "siberian": 0.941954,
+            "tonkinese": 0.003918
+          }
+        },
+        {
+          "id": "3f7f3863a6b3df03a63a3033c8e2d6a06c0ca91319b7dd3d10aa356c5f75ef2b",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.244984,
+            "norwegian-forest-cat": 0.624785,
+            "siamese": 0.041722,
+            "siberian": 0.049711,
+            "tonkinese": 0.038798
+          }
+        },
+        {
+          "id": "4ed8c54c0c6a35cdd86c11cf90b4bf7811345b18989a9cb2794098acc1f8ad57",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.059505,
+            "norwegian-forest-cat": 0.251238,
+            "siamese": 0.004407,
+            "siberian": 0.485736,
+            "tonkinese": 0.199113
+          }
+        },
+        {
+          "id": "5b3f0143c05b3370d11e824614679b5c7b4cea84081fb155404527cdacb40325",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.34604,
+            "norwegian-forest-cat": 0.102204,
+            "siamese": 0.356975,
+            "siberian": 0.11797,
+            "tonkinese": 0.076811
+          }
+        },
+        {
+          "id": "875a715aeae1facf44e6b8f0a3a42f1735e1266ff8404b758b17c0f7e3174738",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.168419,
+            "norwegian-forest-cat": 0.55915,
+            "siamese": 0.005419,
+            "siberian": 0.228607,
+            "tonkinese": 0.038406
+          }
+        },
+        {
+          "id": "997166fc8e2c613967093f15c3acd2c7172d505277bda3852903b2088112a755",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.161846,
+            "norwegian-forest-cat": 0.712029,
+            "siamese": 0.056917,
+            "siberian": 0.022753,
+            "tonkinese": 0.046455
+          }
+        },
+        {
+          "id": "b32d979702945f63e516a120ddf28dc5b6e9c95bfebacdba57e245c89cc43943",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.494512,
+            "norwegian-forest-cat": 0.333924,
+            "siamese": 0.033207,
+            "siberian": 0.126741,
+            "tonkinese": 0.011616
+          }
+        },
+        {
+          "id": "c9b1d6dd8329dece08ee184455ff4c821e97c3da605f16e3aa3cf60d3bb95251",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.234025,
+            "norwegian-forest-cat": 0.30146,
+            "siamese": 0.243466,
+            "siberian": 0.036647,
+            "tonkinese": 0.184402
+          }
+        },
+        {
+          "id": "d9498474fbac62d58bf9f0dcc1060df786729d9c4c80fb24b8fccc24eea3e0ad",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.325441,
+            "norwegian-forest-cat": 0.53944,
+            "siamese": 0.01104,
+            "siberian": 0.116386,
+            "tonkinese": 0.007694
+          }
+        },
+        {
+          "id": "e06180da916f598f6b0668646068237db8c0ede8a93e1ee6c726dfa0451d50dd",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.0305,
+            "norwegian-forest-cat": 0.651888,
+            "siamese": 0.021383,
+            "siberian": 0.156951,
+            "tonkinese": 0.139278
+          }
+        },
+        {
+          "id": "06e7c7a6f331953d8605dcecc8a6103bd4afdb328236f19c9152cb25df6abc1f",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.169351,
+            "norwegian-forest-cat": 0.144291,
+            "siamese": 0.08612,
+            "siberian": 0.414525,
+            "tonkinese": 0.185712
+          }
+        },
+        {
+          "id": "0f1e434c0de09b4d143d1f2cdc4bb1012b089d89bcae22381802b033e5932d80",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.012843,
+            "norwegian-forest-cat": 0.001788,
+            "siamese": 0.966171,
+            "siberian": 0.003584,
+            "tonkinese": 0.015614
+          }
+        },
+        {
+          "id": "11d30d2225858cb7a2526ce685fc77534fc03d25bf8ee754539d51d7ce8f4dea",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.184777,
+            "norwegian-forest-cat": 0.187011,
+            "siamese": 0.114669,
+            "siberian": 0.091749,
+            "tonkinese": 0.421794
+          }
+        },
+        {
+          "id": "268e82ca43d3b81529f2d8e1ad694ad71a3cd429d1ed34cd0a3b03cbe4f6acc2",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.022285,
+            "norwegian-forest-cat": 0.005506,
+            "siamese": 0.944461,
+            "siberian": 0.006991,
+            "tonkinese": 0.020757
+          }
+        },
+        {
+          "id": "3caa36e7cb4488defdca0aacc28afed42127118d41e4dce7a622edd71b9b8266",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.48951,
+            "norwegian-forest-cat": 0.050851,
+            "siamese": 0.384167,
+            "siberian": 0.018969,
+            "tonkinese": 0.056503
+          }
+        },
+        {
+          "id": "68b7a90cfda78a2e430af8eb62844899d70902a939984c3a6168021ab52b5e1d",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.041582,
+            "norwegian-forest-cat": 0.008348,
+            "siamese": 0.808322,
+            "siberian": 0.005609,
+            "tonkinese": 0.136139
+          }
+        },
+        {
+          "id": "86bfbc7e429b25a7200b9d9ab2654e342a5af1597427435420e423d0593b8333",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.078138,
+            "norwegian-forest-cat": 0.053465,
+            "siamese": 0.793384,
+            "siberian": 0.020811,
+            "tonkinese": 0.054202
+          }
+        },
+        {
+          "id": "9142a50ed0afcd5a169e6c7313ce92526802644efa658a8ffca34ff94eff6d71",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.242819,
+            "norwegian-forest-cat": 0.452483,
+            "siamese": 0.028178,
+            "siberian": 0.179698,
+            "tonkinese": 0.096821
+          }
+        },
+        {
+          "id": "92364dce2029eff2fc31d58083b1f278d30592556a9826c3ca47ce972260d27a",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.06406,
+            "norwegian-forest-cat": 0.041721,
+            "siamese": 0.851844,
+            "siberian": 0.009515,
+            "tonkinese": 0.032859
+          }
+        },
+        {
+          "id": "946805e4174fc50abdfa40354ff34fe7a7f38b5b61a38ed7677327e2047d7ab0",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.041666,
+            "norwegian-forest-cat": 0.099311,
+            "siamese": 0.116014,
+            "siberian": 0.110238,
+            "tonkinese": 0.63277
+          }
+        },
+        {
+          "id": "95142884e35a06c5ad46b5bb26285ac14bc219f9b226d4e2bf7464c8169c23b8",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.101507,
+            "norwegian-forest-cat": 0.039104,
+            "siamese": 0.788842,
+            "siberian": 0.025048,
+            "tonkinese": 0.045499
+          }
+        },
+        {
+          "id": "a87ab4eac9cbc29ef8939297ae468075a91d98aadc0673dccb71d27648c68de9",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.148444,
+            "norwegian-forest-cat": 0.044796,
+            "siamese": 0.692776,
+            "siberian": 0.02036,
+            "tonkinese": 0.093623
+          }
+        },
+        {
+          "id": "aa576a3ad88789d1c6c1d83d7a9129ae517da7a5d988590308a05726d3e577ec",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.116449,
+            "norwegian-forest-cat": 0.025449,
+            "siamese": 0.661816,
+            "siberian": 0.043832,
+            "tonkinese": 0.152453
+          }
+        },
+        {
+          "id": "ccd7469d913731dff0aaac7a6f5cd0d95e68bbfa0d62d0bd509ed826c60d5cac",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.05627,
+            "norwegian-forest-cat": 0.063219,
+            "siamese": 0.750981,
+            "siberian": 0.011171,
+            "tonkinese": 0.118359
+          }
+        },
+        {
+          "id": "cf93a1f799119d1356ca7c1c6495f178eb6af6fc956b0f27eaba529435028252",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.109905,
+            "norwegian-forest-cat": 0.071543,
+            "siamese": 0.726406,
+            "siberian": 0.041895,
+            "tonkinese": 0.050251
+          }
+        },
+        {
+          "id": "df7fbce2444089023240247d2c5586897ff3628b200a20c325898c6ef2d5f9c9",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.015311,
+            "norwegian-forest-cat": 0.008046,
+            "siamese": 0.630416,
+            "siberian": 0.026208,
+            "tonkinese": 0.32002
+          }
+        },
+        {
+          "id": "ee8052df4a49398c80973f359f513d16d9843005be7e48d7279cff203cca522c",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.195078,
+            "norwegian-forest-cat": 0.010457,
+            "siamese": 0.583727,
+            "siberian": 0.028148,
+            "tonkinese": 0.18259
+          }
+        },
+        {
+          "id": "f172a92f3bfeace4554630212ec74e535ad2daed9edf11c1175b54561681f07c",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.032858,
+            "norwegian-forest-cat": 0.033581,
+            "siamese": 0.909802,
+            "siberian": 0.009943,
+            "tonkinese": 0.013815
+          }
+        },
+        {
+          "id": "098d2c95875e557e205a1ec74f43271d786c02a192ece75078d9fbca2877b15e",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.0477,
+            "norwegian-forest-cat": 0.620897,
+            "siamese": 0.003639,
+            "siberian": 0.292136,
+            "tonkinese": 0.035628
+          }
+        },
+        {
+          "id": "0db076252452eb8c8781e379bb36739bb5fa3cb8fdf384be08903947092f0a0a",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.002831,
+            "norwegian-forest-cat": 0.014388,
+            "siamese": 0.00051,
+            "siberian": 0.968833,
+            "tonkinese": 0.013438
+          }
+        },
+        {
+          "id": "2b01a7935bf881d10dd55ba055622201f4b38f8a49af8f5367055e2f9f7ab35f",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.050015,
+            "norwegian-forest-cat": 0.301485,
+            "siamese": 0.002512,
+            "siberian": 0.627774,
+            "tonkinese": 0.018214
+          }
+        },
+        {
+          "id": "70d8a4480f5709e3b2ebb3ab2bda1072ef1c4566e84fe1c6e946bd6d0b3d0226",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.00426,
+            "norwegian-forest-cat": 0.049706,
+            "siamese": 0.000784,
+            "siberian": 0.915794,
+            "tonkinese": 0.029456
+          }
+        },
+        {
+          "id": "8dbac2c6ddd697f9c142ca4fa067a6f9bd2a454c1aee4d488338a6d005ddcb63",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.017161,
+            "norwegian-forest-cat": 0.290315,
+            "siamese": 0.001257,
+            "siberian": 0.661875,
+            "tonkinese": 0.029392
+          }
+        },
+        {
+          "id": "abc07ad99cf15cb20ec1c0f76e416947917794ab3da5595f01579071e6ee6f01",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.019627,
+            "norwegian-forest-cat": 0.045096,
+            "siamese": 0.002649,
+            "siberian": 0.917392,
+            "tonkinese": 0.015236
+          }
+        },
+        {
+          "id": "b39e34a8ee673725043085e0f6f95f15ca1952b30cdb3a9b5641329952af104b",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.073967,
+            "norwegian-forest-cat": 0.040995,
+            "siamese": 0.020656,
+            "siberian": 0.833354,
+            "tonkinese": 0.031028
+          }
+        },
+        {
+          "id": "c180a33f3b040dbee5a7a7f35bd3d4f81f2620959e6f82c9e8ca88d4cdaabcc2",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.015917,
+            "norwegian-forest-cat": 0.024369,
+            "siamese": 0.000634,
+            "siberian": 0.94946,
+            "tonkinese": 0.00962
+          }
+        },
+        {
+          "id": "eed8d3d1e3cced833e72c20cd933176b5424b1206f022ba20c7cb66373098316",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.040235,
+            "norwegian-forest-cat": 0.191888,
+            "siamese": 0.001601,
+            "siberian": 0.75705,
+            "tonkinese": 0.009227
+          }
+        },
+        {
+          "id": "07502eb60d263174558811b00b8b6802d2f28c8e9b6d542ca33726aebe0e35e7",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.054491,
+            "norwegian-forest-cat": 0.081807,
+            "siamese": 0.645797,
+            "siberian": 0.016913,
+            "tonkinese": 0.200992
+          }
+        },
+        {
+          "id": "0efbd0d43c23c31cdbb1bee914c6075ee55a30f8f2b89d715e22c40248db65e2",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.025532,
+            "norwegian-forest-cat": 0.029703,
+            "siamese": 0.015185,
+            "siberian": 0.019761,
+            "tonkinese": 0.90982
+          }
+        },
+        {
+          "id": "3ca7679363b77b1c44f02dd37387c0112c3f14c09103fc5873de1f839acf8239",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.07008,
+            "norwegian-forest-cat": 0.32051,
+            "siamese": 0.078219,
+            "siberian": 0.093326,
+            "tonkinese": 0.437865
+          }
+        },
+        {
+          "id": "41ad3bdbc423459a7ba9f2bbc7dc261aff2881e0793107289e70729f256bdb97",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.122813,
+            "norwegian-forest-cat": 0.117391,
+            "siamese": 0.36805,
+            "siberian": 0.062142,
+            "tonkinese": 0.329604
+          }
+        },
+        {
+          "id": "61be3f8110f54e6cbebea0dca8214afc57768e388c9c8d1e326500bf0b0614f9",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.136003,
+            "norwegian-forest-cat": 0.247366,
+            "siamese": 0.007379,
+            "siberian": 0.151875,
+            "tonkinese": 0.457377
+          }
+        },
+        {
+          "id": "98c1897e56bc6d01cc328af958285b12a56ca3f1f237a60d857c6a3bee9836d2",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.048914,
+            "norwegian-forest-cat": 0.044298,
+            "siamese": 0.224938,
+            "siberian": 0.045188,
+            "tonkinese": 0.636663
+          }
+        },
+        {
+          "id": "c4a8b7066a88655107a710ca966f0ff414ac0aa31962b2cf35ce60becdc02dd6",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.317297,
+            "norwegian-forest-cat": 0.376661,
+            "siamese": 0.137171,
+            "siberian": 0.031265,
+            "tonkinese": 0.137606
+          }
+        },
+        {
+          "id": "d21abfeab1edcf0a319c93032b05bd9fd9ef05a20a8e2cf4a1809c1c788fdb25",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.093333,
+            "norwegian-forest-cat": 0.063811,
+            "siamese": 0.098613,
+            "siberian": 0.102639,
+            "tonkinese": 0.641603
+          }
+        },
+        {
+          "id": "e1bf867f83634b27fd4439eae1b3812349d78da1927d7a026077e937a5474bab",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.012572,
+            "norwegian-forest-cat": 0.013188,
+            "siamese": 0.040283,
+            "siberian": 0.007668,
+            "tonkinese": 0.926289
+          }
+        },
+        {
+          "id": "fff36a3e767283b705fd044749432be1a1ad6caef3160315abfa67b93a90f7af",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.006881,
+            "norwegian-forest-cat": 0.01203,
+            "siamese": 0.022454,
+            "siberian": 0.004482,
+            "tonkinese": 0.954153
+          }
+        }
+      ],
+      "test_records": [
+        {
+          "id": "a8096ea81086046ea76da9c85cc3228ca624eb398ea48b462d10baf9e714373d",
+          "breed_id": "manx",
+          "scores": {
+            "manx": 0.136581,
+            "norwegian-forest-cat": 0.538907,
+            "siamese": 0.211289,
+            "siberian": 0.014232,
+            "tonkinese": 0.098992
+          }
+        },
+        {
+          "id": "b82a6a2291d5a877130b16f8c0caa05beb14f091cf3683c7ecb6b81057ec94eb",
+          "breed_id": "manx",
+          "scores": {
+            "manx": 0.262698,
+            "norwegian-forest-cat": 0.469331,
+            "siamese": 0.010842,
+            "siberian": 0.180646,
+            "tonkinese": 0.076483
+          }
+        },
+        {
+          "id": "05a4a90ca78ad709c69f36a575ce3704281ae92367dfdaf5035680ef5352c389",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.059861,
+            "norwegian-forest-cat": 0.668277,
+            "siamese": 0.004585,
+            "siberian": 0.241397,
+            "tonkinese": 0.02588
+          }
+        },
+        {
+          "id": "145837536f5e1f80f33daf23996d68cb2d5b79ed183ee6d2ad2c9fe5775c742a",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.158352,
+            "norwegian-forest-cat": 0.311028,
+            "siamese": 0.276036,
+            "siberian": 0.154866,
+            "tonkinese": 0.099719
+          }
+        },
+        {
+          "id": "36a3ffbf4b91976135c0ee8b17efa396cd9fa936d294bb6afa99b887531243a7",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.157443,
+            "norwegian-forest-cat": 0.362854,
+            "siamese": 0.05229,
+            "siberian": 0.394042,
+            "tonkinese": 0.033371
+          }
+        },
+        {
+          "id": "4fd9e55d22b2cc51c5097caa9aa2389c53fd3f589a668826724c84124ff23302",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.055394,
+            "norwegian-forest-cat": 0.587007,
+            "siamese": 0.019575,
+            "siberian": 0.266057,
+            "tonkinese": 0.071967
+          }
+        },
+        {
+          "id": "58c9da641e8ad5e080bee89a84532fe3ce337200f902da2e377cad321ef2988d",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.45726,
+            "norwegian-forest-cat": 0.211039,
+            "siamese": 0.043891,
+            "siberian": 0.180866,
+            "tonkinese": 0.106945
+          }
+        },
+        {
+          "id": "5a99e4daa09daede96408424821ccdaf0a1e9aeda421f148c82563b78c0d9d33",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.02752,
+            "norwegian-forest-cat": 0.035552,
+            "siamese": 0.002131,
+            "siberian": 0.907854,
+            "tonkinese": 0.026943
+          }
+        },
+        {
+          "id": "6f2dc7b9853223a65a509a8d038255a5c0a3324b32263b8b8c50dbc2105f380d",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.042896,
+            "norwegian-forest-cat": 0.036005,
+            "siamese": 0.001663,
+            "siberian": 0.897276,
+            "tonkinese": 0.02216
+          }
+        },
+        {
+          "id": "8151d71db247ccf6e545b984d1b17d1f27cba3f394b72e6f18c5fb9cf334361a",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.023927,
+            "norwegian-forest-cat": 0.050801,
+            "siamese": 0.00102,
+            "siberian": 0.917406,
+            "tonkinese": 0.006845
+          }
+        },
+        {
+          "id": "87f5e05bb2261333449e96878d50443b09902b612698934b4bf26a5fae564390",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.009876,
+            "norwegian-forest-cat": 0.038453,
+            "siamese": 0.001602,
+            "siberian": 0.937884,
+            "tonkinese": 0.012186
+          }
+        },
+        {
+          "id": "b21870ea4f50bc895059884a4fb13d13ee80b8737ee81aac7375ddce046584af",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.18079,
+            "norwegian-forest-cat": 0.112732,
+            "siamese": 0.007552,
+            "siberian": 0.67373,
+            "tonkinese": 0.025196
+          }
+        },
+        {
+          "id": "c9de2e01ef823f021b7bdc4c50944981fad41ec5de112c0ea2f64358b1ae15c2",
+          "breed_id": "norwegian-forest-cat",
+          "scores": {
+            "manx": 0.037286,
+            "norwegian-forest-cat": 0.74147,
+            "siamese": 0.002942,
+            "siberian": 0.037633,
+            "tonkinese": 0.18067
+          }
+        },
+        {
+          "id": "26f8ccad4cc4579164039a82090bb3f99266d27db731c0b8ad8f21b699777553",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.092709,
+            "norwegian-forest-cat": 0.084758,
+            "siamese": 0.530047,
+            "siberian": 0.177269,
+            "tonkinese": 0.115217
+          }
+        },
+        {
+          "id": "2c83b9deafa3e1829090e0d5b0c8c61fbd3aa4575b31ad9a7f957963e2254ea0",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.011917,
+            "norwegian-forest-cat": 0.002578,
+            "siamese": 0.96966,
+            "siberian": 0.002154,
+            "tonkinese": 0.013691
+          }
+        },
+        {
+          "id": "399812e0c9b7e5d8aae41a729fe66fb6adb82bb329a2bc710861518ac5c53fe3",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.013081,
+            "norwegian-forest-cat": 0.000987,
+            "siamese": 0.980445,
+            "siberian": 0.002709,
+            "tonkinese": 0.002777
+          }
+        },
+        {
+          "id": "3c5ed1a09dcc9eb91cd1cb560b6c0e8f58f4ef8db6e8787e6c8a6795d873d73d",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.09414,
+            "norwegian-forest-cat": 0.035508,
+            "siamese": 0.792011,
+            "siberian": 0.015711,
+            "tonkinese": 0.06263
+          }
+        },
+        {
+          "id": "46f5ca3c5ebca18a8394790dbb05a740d310c359137c86dc5a5a9d33415baf9f",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.101148,
+            "norwegian-forest-cat": 0.114831,
+            "siamese": 0.341955,
+            "siberian": 0.024381,
+            "tonkinese": 0.417685
+          }
+        },
+        {
+          "id": "4c2f74fec73d72b863ba76b987d03ce70f48aa41d402ee124fcc2a62bf8d7b77",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.177511,
+            "norwegian-forest-cat": 0.28594,
+            "siamese": 0.151517,
+            "siberian": 0.130602,
+            "tonkinese": 0.25443
+          }
+        },
+        {
+          "id": "5597ea447afb390fddcbd423186bd53abc780764179d3c83ca067dd82725a5fa",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.02377,
+            "norwegian-forest-cat": 0.035551,
+            "siamese": 0.245583,
+            "siberian": 0.042943,
+            "tonkinese": 0.652154
+          }
+        },
+        {
+          "id": "7425f2b8700957cb2e0519ce48065da21d27b2745c1fadf710a7ab8f04c6e800",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.09368,
+            "norwegian-forest-cat": 0.142537,
+            "siamese": 0.304137,
+            "siberian": 0.021609,
+            "tonkinese": 0.438037
+          }
+        },
+        {
+          "id": "7ec0794911bdd839a98dd899831c0f45460564d85165ef31225302637285928e",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.392497,
+            "norwegian-forest-cat": 0.101527,
+            "siamese": 0.212979,
+            "siberian": 0.017586,
+            "tonkinese": 0.275411
+          }
+        },
+        {
+          "id": "90e867063f0b8035663fa4de0690543812d7ea5288b1fb5ac0af076d37f9b9e0",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.015523,
+            "norwegian-forest-cat": 0.00841,
+            "siamese": 0.937284,
+            "siberian": 0.008967,
+            "tonkinese": 0.029817
+          }
+        },
+        {
+          "id": "b4f8319ff5400353f70d13e5ab2acc0110404314aa2d5d389e2de3bd1db479ec",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.229104,
+            "norwegian-forest-cat": 0.010916,
+            "siamese": 0.664984,
+            "siberian": 0.010133,
+            "tonkinese": 0.084863
+          }
+        },
+        {
+          "id": "e901d572ec47c6782e12542f12d7dd710c959528d90b4a375becdc3c707fcbb0",
+          "breed_id": "siamese",
+          "scores": {
+            "manx": 0.150577,
+            "norwegian-forest-cat": 0.138642,
+            "siamese": 0.375184,
+            "siberian": 0.025939,
+            "tonkinese": 0.309658
+          }
+        },
+        {
+          "id": "3ba18d839f6c830289ddbaf7c22d7c70b47bafe561afa81789b21dc02b8f7fd7",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.010498,
+            "norwegian-forest-cat": 0.074811,
+            "siamese": 0.001401,
+            "siberian": 0.900479,
+            "tonkinese": 0.012811
+          }
+        },
+        {
+          "id": "7139aa92b088162825b342cdd04c5562533568214b78812a05d407324dfe349c",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.017993,
+            "norwegian-forest-cat": 0.746974,
+            "siamese": 0.005189,
+            "siberian": 0.165896,
+            "tonkinese": 0.063948
+          }
+        },
+        {
+          "id": "75fcb917129865c67323869dc5cd3f0fc1cf5eb76357b1ea30f246b1d87eb43c",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.239726,
+            "norwegian-forest-cat": 0.14135,
+            "siamese": 0.020087,
+            "siberian": 0.584266,
+            "tonkinese": 0.014571
+          }
+        },
+        {
+          "id": "7e1c3640546461ecf1328b9a4586219d896367ea91899c0db025e6a493a175f1",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.236306,
+            "norwegian-forest-cat": 0.074257,
+            "siamese": 0.009025,
+            "siberian": 0.646654,
+            "tonkinese": 0.033758
+          }
+        },
+        {
+          "id": "d203980b940a902900681b7fb3da118b83fcbf6f67efbaf92880311acf9aa599",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.012181,
+            "norwegian-forest-cat": 0.02466,
+            "siamese": 0.000843,
+            "siberian": 0.957497,
+            "tonkinese": 0.004819
+          }
+        },
+        {
+          "id": "d54bb9fb557ce323e4cb9db78e0f6a4e8aa1a9fefa1a07301a25273bad0356ad",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.077924,
+            "norwegian-forest-cat": 0.148774,
+            "siamese": 0.027687,
+            "siberian": 0.698798,
+            "tonkinese": 0.046818
+          }
+        },
+        {
+          "id": "fe754bea6d7c39ee14d90fbbbe35c90f8320a08d11eb8d769cce50d97e32e4b4",
+          "breed_id": "siberian",
+          "scores": {
+            "manx": 0.215741,
+            "norwegian-forest-cat": 0.048983,
+            "siamese": 0.02105,
+            "siberian": 0.565019,
+            "tonkinese": 0.149208
+          }
+        },
+        {
+          "id": "08f8903c1cf29eede72a2508119d8626177361f366be6c689b784bbe046bbccf",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.61494,
+            "norwegian-forest-cat": 0.061386,
+            "siamese": 0.071926,
+            "siberian": 0.057963,
+            "tonkinese": 0.193785
+          }
+        },
+        {
+          "id": "b845bd4c4aef8739d09a18ac099267185c57279010bc741a2eb31c3bb84b28de",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.05758,
+            "norwegian-forest-cat": 0.023892,
+            "siamese": 0.75354,
+            "siberian": 0.017205,
+            "tonkinese": 0.147783
+          }
+        },
+        {
+          "id": "f4ffd50ee43ee7ecb6de5aed4f7ebe633ddf0c735c04c0c4e8cab874f3750f00",
+          "breed_id": "tonkinese",
+          "scores": {
+            "manx": 0.033721,
+            "norwegian-forest-cat": 0.009389,
+            "siamese": 0.275815,
+            "siberian": 0.013743,
+            "tonkinese": 0.667332
+          }
+        }
+      ],
+      "training": {
+        "base_model": "hf-hub:imageomics/bioclip",
+        "epochs": 8,
+        "last_blocks": 2,
+        "batch_size": 16,
+        "lr_head": 0.001,
+        "lr_encoder": 1e-05,
+        "weight_decay": 0.01,
+        "seed": 20261207,
+        "train_images": 185,
+        "class_counts": {
+          "manx": 24,
+          "norwegian-forest-cat": 41,
+          "siamese": 60,
+          "siberian": 25,
+          "tonkinese": 35
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.4484,
+            "val_n": 57,
+            "val_accuracy": 0.5789
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.9771,
+            "val_n": 57,
+            "val_accuracy": 0.6491
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.6714,
+            "val_n": 57,
+            "val_accuracy": 0.6842
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.4838,
+            "val_n": 57,
+            "val_accuracy": 0.6667
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.3723,
+            "val_n": 57,
+            "val_accuracy": 0.7193
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.3145,
+            "val_n": 57,
+            "val_accuracy": 0.6667
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.2833,
+            "val_n": 57,
+            "val_accuracy": 0.7368
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.2694,
+            "val_n": 57,
+            "val_accuracy": 0.7193
+          }
+        ],
+        "device": "cpu"
+      }
+    }
+  }
+}

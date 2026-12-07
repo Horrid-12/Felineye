@@ -1,0 +1,539 @@
+{
+  "generated": "2026-12-03",
+  "scanned": 303,
+  "flagged": 65,
+  "by_flag": {
+    "greyscale": 49,
+    "toned_monochrome": 3,
+    "foreign_breed": 5,
+    "irrelevant_subject": 8
+  },
+  "by_breed": {
+    "norwegian-forest-cat": 4,
+    "siamese": 38,
+    "manx": 23
+  },
+  "applied": true,
+  "items": [
+    {
+      "id": "c9b1d6dd8329dece08ee184455ff4c821e97c3da605f16e3aa3cf60d3bb95251",
+      "breed_id": "norwegian-forest-cat",
+      "title": "File:All the new borns (2721105594).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "c1eb28c285bccecce09fb62608adaace41ff3d31f2f28ce03294d85736763d3a",
+      "breed_id": "norwegian-forest-cat",
+      "title": "File:Baldr (1878909506).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "2158d8b5e343238a3cd05d0462b343dd0c9f3ec277ae167f451e036e40a81f6e",
+      "breed_id": "norwegian-forest-cat",
+      "title": "File:Bjorn, Baldr & Borre (2084381443).jpg",
+      "flags": [
+        "toned_monochrome"
+      ]
+    },
+    {
+      "id": "e06180da916f598f6b0668646068237db8c0ede8a93e1ee6c726dfa0451d50dd",
+      "breed_id": "norwegian-forest-cat",
+      "title": "File:Castor av Froskeland (2776428153).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "1d8e0a3aa9b7de70c821ee54213226e0a8638de83df446845d9fafa8f5d868a2",
+      "breed_id": "siamese",
+      "title": "File:Belly´s cat radiography.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "0cd8bbd1c22f8cc946444fe4e07b406bdc35e46aa0f97bc5d31c7b41803c4668",
+      "breed_id": "siamese",
+      "title": "File:Side stand´s cat radiography.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "6523ef1a615348ff800aa546619dd70b8a18b0a8abdfac64c6898f7ee18d3e2e",
+      "breed_id": "siamese",
+      "title": "File:Aveline Steinlein.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "af77b0a0158b327b6e88eefd9c553c518a619f48873e80c79f27fa813493e5bb",
+      "breed_id": "siamese",
+      "title": "File:Beker van Van Nelle met afbeelding van een kat, Siamees, deel van vier mokken ‘Minet’, objectnr 90863-2.JPG",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "019d0aa638f1c8def6018ee53c3a71c673a179a648e4d3d471048c3ea0bb70f4",
+      "breed_id": "siamese",
+      "title": "File:Cat (Siamese) (PSF).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "b140baa3a63fbe02aea514da0f515e5c89c8df962ffe3a4d60c890a259621352",
+      "breed_id": "siamese",
+      "title": "File:PSM V37 D108 Royal cat of siam prize winner.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "5a6174136d64ed47226259ce2794a90b23e7a8f390f1a8b2d8939c3fdfa693a3",
+      "breed_id": "siamese",
+      "title": "File:Siamese Cat (PSF).png",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "99cf28dd16e665e38decd59dd9ff4922820e5a2453c29b78f7c382fc3a7fd1e3",
+      "breed_id": "siamese",
+      "title": "File:Siamkatze H18.8.JPG",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "fc1286ed6f2f07a804ec336eeac472835134bfa83c6366dee43eaa29d1d82ed6",
+      "breed_id": "siamese",
+      "title": "File:The cat, a guide to the classification and varieties of cats and a short tratise upon their care, diseases, and treatment (Page 70) BHL23731738.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "b34832ff21d4b6ddcf574deaa4c52feaaddcc300f756f04cba3f08ac58f0fc00",
+      "breed_id": "siamese",
+      "title": "File:The cat, a guide to the classification and varieties of cats and a short treaties upon their care, diseases, and treatment (1895) (20398219350).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "b91b008e0307b593553890e07a0cca6b3ae9edb1d42156ce52c43fea63c0adee",
+      "breed_id": "siamese",
+      "title": "File:Wichienmaat Thai cat.jpg",
+      "flags": [
+        "toned_monochrome"
+      ]
+    },
+    {
+      "id": "e8e0f9109fabc0d9d336fa9a9c430d7dae55cb7153159aad97a8e169ffca9a0b",
+      "breed_id": "siamese",
+      "title": "File:1950s style Siamese cat.png",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "09f84991dc067513afa3796e95d388e67e2e60d046c5fd9d39a776fcbc003020",
+      "breed_id": "siamese",
+      "title": "File:20.Pets.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "c48135e33bf26978641141c09e3e16a19e08543d5f6edbaedde80302e03650b3",
+      "breed_id": "siamese",
+      "title": "File:AhChoo.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "ac15d82c01af3e240a643f5d31a71ecd0ab5f57132a96811ae29c6b1cf6a23d2",
+      "breed_id": "siamese",
+      "title": "File:Alehin i Chess.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "ab988d5bbf38c912a5a9ce989642b92f5b9f4e173095722416d2e6412b83ce3d",
+      "breed_id": "manx",
+      "title": "File:Our cats and all about them (Page 80) BHL18095166.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "f3941fd4e136db802c818c45a50d9fdb28506af2f7e5e3fc5cc70276da86c4d0",
+      "breed_id": "manx",
+      "title": "File:PSM V37 D106 Manx cat.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "17c91d47f71c5c514f677f4b0b5c98cc5f64d6112697b7333d3f99b03f6c7582",
+      "breed_id": "manx",
+      "title": "File:The cat, a guide to the classification and varieties of cats and a short tratise upon their care, diseases, and treatment (1895) (14762138894).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "d1d205b3e585818d140f45bee3268e6837816e0790678b8d9a5a55ccc639fed7",
+      "breed_id": "manx",
+      "title": "File:The cat, a guide to the classification and varieties of cats and a short tratise upon their care, diseases, and treatment (Page 72) BHL23731740.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "6b105efef853149c352ce34cfe17ae5a4ee26ac6b014bb2cd927a879857374d2",
+      "breed_id": "manx",
+      "title": "File:The cat, a guide to the classification and varieties of cats and a short treaties upon their care, diseases, and treatment (1895) (19963606064).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "b5f981ea2b91128471d6abaf9126ec80ec174803763d0d2bfce654250581826c",
+      "breed_id": "manx",
+      "title": "File:The Strand Magazine vol. 2, no. 8, pg. 139 - Manx Cat.png",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "126def6af76e8b6f258d355aae134590931eda4f78b4009b8a067b788a143d7b",
+      "breed_id": "manx",
+      "title": "File:Americana 1920 Cat Domestic (1).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "f6808b768fc40f2176e723910733dba7f00348691e308b665e849c833cbe39bf",
+      "breed_id": "manx",
+      "title": "File:Cats and all about them BHL23766287.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "e14925b4f75a0ae4ae901bc9a538bc2b716703bd393d8c7b454c05c347706963",
+      "breed_id": "manx",
+      "title": "File:Manx Silverwing.JPG",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "142fa1bbdd24eefd8bd6fa4773923f677e90cca877bb8ef15223b5652c1cd83a",
+      "breed_id": "manx",
+      "title": "File:NIE 1905 Cat - domestic cats.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "092c3c196f4c79239e2f079ea8bdcd61affc1f7a58a6765940e51bd06f67d5d3",
+      "breed_id": "siamese",
+      "title": "File:Americana 1920 Cat Domestic (2).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "23d2e089f4eedf1fae92e860301bd5891df197fd5c7d26fcf6a607f1b00b1a1c",
+      "breed_id": "siamese",
+      "title": "File:Anne Adams, Newtown, with a sick swan (1453573).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "9f9d773c19b2033bb253cb607e210c025bf7e33dee880b3e4f2b4ee65dbf6c0a",
+      "breed_id": "siamese",
+      "title": "File:Bill Watterson at Kenyon.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "69c1a5e1d3ec3e502988d3f2b513d741ff2b72ae1809c8afb883ea8345cd8b76",
+      "breed_id": "siamese",
+      "title": "File:Cats and all about them BHL23766275.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "0ce493511c3719eae66906f8ae5ca5f5461fc11c376bc808746b51f8bf70bbe5",
+      "breed_id": "siamese",
+      "title": "File:CatullusSiamese.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "ffd5a1c193ab5506e69ace7b7a62bae1cf85381225916304c10c0414a6ac1a4d",
+      "breed_id": "siamese",
+      "title": "File:Elsa morante gatti (cropped).jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "6fc4e8f6c94b5fb57e3732500342ad5443d4f42af45cc5c65d89780a87c1508f",
+      "breed_id": "siamese",
+      "title": "File:Elsa morante gatti.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "79898b146087228c20373061b36da6ee9bdaa6381f45e4120ff6d7ca392c6b17",
+      "breed_id": "siamese",
+      "title": "File:Felikat kattententoonstelling Amsterdam, Bestanddeelnr 925-2297.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "a4ce9d8360053fa8e57ef248ed51960108ad3867100017217bb13d5703d10265",
+      "breed_id": "siamese",
+      "title": "File:Cat Fortepan 3591.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "a87ab4eac9cbc29ef8939297ae468075a91d98aadc0673dccb71d27648c68de9",
+      "breed_id": "siamese",
+      "title": "File:Cat Fortepan 3741.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "fcd0fd3a78f5deb2153cf3a0707a906e10a93e40754dc419981f64c48eea3919",
+      "breed_id": "siamese",
+      "title": "File:Gabinio.Torino?, Gatto Siamese Che Gioca Su Di Una Poltroncina 111B49.jpg",
+      "flags": [
+        "toned_monochrome"
+      ]
+    },
+    {
+      "id": "f95dcb05a10412b8e459e3d3927480062abd0213ce43642f3f3dae706a2b365e",
+      "breed_id": "siamese",
+      "title": "File:Gabinio.Torino?, Gatto Siamese Su Di Un Tavolo Coperto Da Un Panno Bianco 111B46.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "bd3a1fdea166229f755f18bea959f31e3e6139e033bb0dafbba74ca67e941362",
+      "breed_id": "siamese",
+      "title": "File:Gabinio.Torino?, Gatto Siamese Sulla Spalliera Di Una Poltrona 111B45.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "134769471c9d8d4e8f21d14f4f77296bb3207036dc25794d5cde7a15dee2363d",
+      "breed_id": "siamese",
+      "title": "File:Gabinio.Torino?, Mostra Felina. Gabbia Con Gatta Siamese E Gattini 111B12.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "2f62a08fa3da7410c76d8622eeb5f02bc02dadf4acc4067f9ab39d69d88c84b3",
+      "breed_id": "siamese",
+      "title": "File:Gabinio.Torino?, Mostra Felina. Gatto Siamese Legato Ad Una Lunga Fettuccia 111B31.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "8c0db44d0e0e395a2b407fa57f830fdffb7dd89bddb04b26b057adf70451c92c",
+      "breed_id": "siamese",
+      "title": "File:Gabinio.Torino?, Mostra Felina. Ragazza Con Gatto Siamese In Braccio 111B19.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "6bd5a9b4c690f788482ad942448e09195efdf76fa443f6273ee2377795f707c3",
+      "breed_id": "siamese",
+      "title": "File:GeorgetteSiamese.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "8f8cd65b0eec87f04e07d6e7e99b3f4a302c93c57424b1cb2af1ad2313720c78",
+      "breed_id": "siamese",
+      "title": "File:Internationale kattententoonstelling in Koopmansbeurs te Amsterdam, kampioen, Bestanddeelnr 917-2347.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "e42d01c3dbb318c91f37564762d77704a090ea417faa58089744b61273cb43ca",
+      "breed_id": "siamese",
+      "title": "File:Internationale kattententoonstelling in Koopmansbeurs te Amsterdam, kampioen, Bestanddeelnr 917-2348.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "2ad1b8e1d972b06e9672e71a8fde5490cc822daf6bdc85bd74ad68a740c54aea",
+      "breed_id": "siamese",
+      "title": "File:Internationale kattententoonstelling in Koopmansbeurs te Amsterdam, kampioen, Bestanddeelnr 917-2350.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "09461d09feb3d3d3c0a7c4ad9a60f85fecdc4ea21c23c429c0dbf7de3d2abb26",
+      "breed_id": "siamese",
+      "title": "File:Ornella Vanoni 64.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "92364dce2029eff2fc31d58083b1f278d30592556a9826c3ca47ce972260d27a",
+      "breed_id": "siamese",
+      "title": "File:Paolo Monti - Servizio fotografico (Italia, 1954) - BEIC 6341421.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "ccd7469d913731dff0aaac7a6f5cd0d95e68bbfa0d62d0bd509ed826c60d5cac",
+      "breed_id": "siamese",
+      "title": "File:Paolo Monti - Servizio fotografico - BEIC 6361522.jpg",
+      "flags": [
+        "greyscale"
+      ]
+    },
+    {
+      "id": "d37164e59e23b4348681c9be694752ed1f4040c1b299711d2cf908e9947295e7",
+      "breed_id": "manx",
+      "title": "File:Cymric - Norwegian forest cat presentation show Kotka 2009-02-01 IMG 0687.JPG",
+      "flags": [
+        "foreign_breed"
+      ]
+    },
+    {
+      "id": "ba1d77cd1b77b50f646e629e15afde21179e85c8ceaba68d3700ad4816cc064f",
+      "breed_id": "manx",
+      "title": "File:Cymric Fond Blanc.jpg",
+      "flags": [
+        "foreign_breed"
+      ]
+    },
+    {
+      "id": "e7af831e3297d04d13a31e94695c646462377ba01cf63c19b59ed978544843fd",
+      "breed_id": "manx",
+      "title": "File:CymricCatPerched.jpg",
+      "flags": [
+        "foreign_breed"
+      ]
+    },
+    {
+      "id": "f747ab6e23889e6f94075a22c3bd59f791f4af684ed94b0ee1e3811aab96ce4a",
+      "breed_id": "manx",
+      "title": "File:Aclassic seal point Owyhee Bob female at 1 year of age.jpg",
+      "flags": [
+        "foreign_breed"
+      ]
+    },
+    {
+      "id": "79e5ec6bd55320f4c0f7eabbe91e7d24039f8431493ead46e51d676d264b7914",
+      "breed_id": "manx",
+      "title": "File:Mountain Bob male and Owyhee Bob Female.jpg",
+      "flags": [
+        "foreign_breed"
+      ]
+    },
+    {
+      "id": "8ae03da4aeb209152c9a8776e0032db11b48767dfc35fb80e78f75e395b403ce",
+      "breed_id": "manx",
+      "title": "File:2019 Senior Manx Grand Prix.jpg",
+      "flags": [
+        "irrelevant_subject"
+      ]
+    },
+    {
+      "id": "fa4d8ca1b9f571fb7100ebf899699a9983c769c64f693feddfc89d6d75afcc84",
+      "breed_id": "manx",
+      "title": "File:2019 Senior Manx Grand Prix (2).jpg",
+      "flags": [
+        "irrelevant_subject"
+      ]
+    },
+    {
+      "id": "b74d7f9daccabcaf8b3cb984959ad5d1bfb716707c788e9925a30a74e3055469",
+      "breed_id": "manx",
+      "title": "File:2019 Senior Manx Grand Prix (3).jpg",
+      "flags": [
+        "irrelevant_subject"
+      ]
+    },
+    {
+      "id": "835c55d045e54e822dce8ef4b7e28e7149c521d98192f7a353704086536fc3f5",
+      "breed_id": "manx",
+      "title": "File:2019 Senior Manx Grand Prix (4).jpg",
+      "flags": [
+        "irrelevant_subject"
+      ]
+    },
+    {
+      "id": "3ab5625c226f2ca9f78d996627adcd812dc915402630cc63ca1b77c4ff50ca99",
+      "breed_id": "manx",
+      "title": "File:2019 Senior Manx Grand Prix (5).jpg",
+      "flags": [
+        "irrelevant_subject"
+      ]
+    },
+    {
+      "id": "d50f2ea53e3d41c39586bb4b16fc9ff085a42f099ee0bb8ef2d638c74ac884b2",
+      "breed_id": "manx",
+      "title": "File:2019 Senior Manx Grand Prix (6).jpg",
+      "flags": [
+        "irrelevant_subject"
+      ]
+    },
+    {
+      "id": "eb4bdf032d6d5d69e799d4a53c233285794173cde2006ceb8fed18019501a000",
+      "breed_id": "manx",
+      "title": "File:2019 Senior Manx Grand Prix (8).jpg",
+      "flags": [
+        "irrelevant_subject"
+      ]
+    },
+    {
+      "id": "e14b168ed71512ef7b06f1eadeaf86c29df4748954a8b41c9b2801bc6c3a508a",
+      "breed_id": "manx",
+      "title": "File:2026 Norton Manx R.jpg",
+      "flags": [
+        "irrelevant_subject"
+      ]
+    }
+  ]
+}

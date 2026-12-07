@@ -267,6 +267,7 @@ def run_experiment(
     folds = grouped_folds(groups)
     fold_reports = []
     oof_fold: Dict[str, str] = {}
+    oof_fold_probabilities: Dict[str, Dict[str, float]] = {}
     for fold_index, held_out in enumerate(folds):
         held_ids = {image_id for group in held_out for image_id in group["ids"]}
         train_ids = [row["id"] for row in rows if row["id"] not in held_ids]
@@ -289,6 +290,11 @@ def run_experiment(
         truths = [train_labels[i] for i in test_index]
         for image_id, prediction in zip(test_ids, predictions):
             oof_fold[image_id] = prediction
+        for image_id, row_probabilities in zip(test_ids, probabilities):
+            oof_fold_probabilities[image_id] = {
+                label: round(float(row_probabilities[index]), 6)
+                for index, label in enumerate(classes)
+            }
         report = _metrics_for(truths, predictions, classes, top3)
         report["fold"] = fold_index
         report["train_images"] = len(train_ids)
@@ -308,6 +314,7 @@ def run_experiment(
 
     # Leave-one-group-out: every image gets exactly one out-of-group prediction.
     logo_predictions: Dict[str, str] = {}
+    logo_probabilities: Dict[str, Dict[str, float]] = {}
     logo_reports = []
     for group in groups:
         held_ids = set(group["ids"])
@@ -329,6 +336,12 @@ def run_experiment(
         truths = [train_labels[i] for i in test_index]
         for image_id, prediction in zip([rows[i]["id"] for i in test_index], predictions):
             logo_predictions[image_id] = prediction
+        for image_id, row_probabilities in zip(
+                [rows[i]["id"] for i in test_index], probabilities):
+            logo_probabilities[image_id] = {
+                label: round(float(row_probabilities[index]), 6)
+                for index, label in enumerate(classes)
+            }
         logo_reports.append(_metrics_for(truths, predictions, classes, top3))
 
     logo_truths = [id_to_row[image_id]["breed_id"] for image_id in logo_predictions]
@@ -420,6 +433,10 @@ def run_experiment(
         "predictions": {
             "five_fold": oof_fold,
             "leave_one_group_out": logo_predictions,
+        },
+        "probabilities": {
+            "five_fold": oof_fold_probabilities,
+            "leave_one_group_out": logo_probabilities,
         },
         "production_baseline_on_same_rows": _load_production_baseline(frozen_root),
         "majority_class_accuracy": round(

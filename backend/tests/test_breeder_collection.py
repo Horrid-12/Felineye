@@ -107,6 +107,49 @@ def test_same_animal_id_is_reused_not_duplicated(tmp_path):
         )
 
 
+def test_nfo_intake_records_coat_age_pose_and_lighting(tmp_path):
+    contributor = create_contributor(
+        tmp_path,
+        display_name="Example Cattery",
+        contact_reference="cattery@example.test",
+        consent_reference="consent-2026-002",
+        consent_scope=["machine_learning"],
+        cattery_id="cattery-nfo",
+        recorded_by="Howwid",
+    )
+    animal = register_animal(
+        tmp_path,
+        breed_id="norwegian-forest-cat",
+        cattery_id="cattery-nfo",
+        identification_evidence="pedigree record supplied by contributor",
+        animal_id="animal-nfo-1",
+        recorded_by="Howwid",
+        coat_pattern="mink",
+        coat_color="blue",
+        age_class="adult",
+    )
+    contribution = record_contribution(
+        tmp_path,
+        data=_jpeg(),
+        original_filename="nfo-profile.jpg",
+        photographer="Example Cattery",
+        contributor_id=contributor["contributor_id"],
+        animal_id=animal["animal_id"],
+        cattery_id="cattery-nfo",
+        collection_date="2026-12-07",
+        consent_reference="consent-2026-002",
+        recorded_by="Howwid",
+        pose="profile",
+        lighting="outdoor daylight",
+    )
+    assert contribution["breed_id"] == "norwegian-forest-cat"
+    assert contribution["coat_pattern"] == "mink"
+    assert contribution["coat_color"] == "blue"
+    assert contribution["age_class"] == "adult"
+    assert contribution["pose"] == "profile"
+    assert contribution["lighting"] == "outdoor daylight"
+
+
 def test_tonkinese_is_supported_by_breeder_intake(tmp_path):
     animal = register_animal(
         tmp_path,

@@ -1,0 +1,18 @@
+{
+  "created_at": "2026-12-07T14:08:46Z",
+  "inputs": {
+    "candidate_records.json": "b581f219a9872126edc0106a6c583f725423c3f5e54c5f8de5c897be4d2be2ab",
+    "finetune_records.json": "5f6be05aece10315732f1736829b3e51f907b3457acb68671086c649bac88628"
+  },
+  "calibration_policy": {
+    "selected_on": "validation records only",
+    "min_precision": 0.9,
+    "min_asserted_per_breed": 3,
+    "objective": "maximise macro-F1 at the precision target, then coverage"
+  },
+  "models": [
+    "fine_tuned_bioclip",
+    "frozen_bioclip_head",
+    "shipped_classifier"
+  ]
+}

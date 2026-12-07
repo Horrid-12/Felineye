@@ -86,10 +86,13 @@ const BreederCollectionPanel: React.FC<{
     cattery_id: '',
   });
   const [animalForm, setAnimalForm] = useState({
-    breed_id: 'manx' as 'manx' | 'siamese' | 'tonkinese',
+    breed_id: 'manx' as 'manx' | 'norwegian-forest-cat' | 'siamese' | 'siberian' | 'tonkinese',
     cattery_id: '',
     identification_evidence: '',
     animal_id: '',
+    coat_pattern: '',
+    coat_color: '',
+    age_class: '',
   });
   const [uploadForm, setUploadForm] = useState({
     contributor_id: '',
@@ -98,6 +101,11 @@ const BreederCollectionPanel: React.FC<{
     photographer: '',
     collection_date: new Date().toISOString().slice(0, 10),
     consent_reference: '',
+    pose: '',
+    lighting: '',
+    coat_pattern: '',
+    coat_color: '',
+    age_class: '',
     file: null as File | null,
   });
 
@@ -138,7 +146,10 @@ const BreederCollectionPanel: React.FC<{
     try {
       const animal = await api.createDatasetAnimal(session, animalForm);
       setMessage(`Animal registered: ${animal.animal_id}`);
-      setAnimalForm({ ...animalForm, identification_evidence: '', animal_id: '' });
+      setAnimalForm({
+        ...animalForm, identification_evidence: '', animal_id: '',
+        coat_pattern: '', coat_color: '', age_class: '',
+      });
       refresh();
     } catch (error: any) {
       setMessage(error?.message || 'Animal registration failed.');
@@ -160,6 +171,11 @@ const BreederCollectionPanel: React.FC<{
         photographer: string;
         collection_date: string;
         consent_reference: string;
+        pose: string;
+        lighting: string;
+        coat_pattern: string;
+        coat_color: string;
+        age_class: string;
       });
       setMessage(`Image added to Dataset Studio as pending: ${result.contribution_id}`);
       setUploadForm({ ...uploadForm, file: null });
@@ -271,22 +287,28 @@ const BreederCollectionPanel: React.FC<{
             value={animalForm.breed_id}
             onChange={(event) => setAnimalForm({
               ...animalForm,
-              breed_id: event.target.value as 'manx' | 'siamese' | 'tonkinese',
+              breed_id: event.target.value as
+                'manx' | 'norwegian-forest-cat' | 'siamese' | 'siberian' | 'tonkinese',
             })}
             className="w-full border border-felid-border-strong bg-felid-surface px-2 py-1.5 text-xs"
           >
             <option value="manx">Manx</option>
+            <option value="norwegian-forest-cat">Norwegian Forest Cat</option>
             <option value="siamese">Siamese</option>
+            <option value="siberian">Siberian</option>
             <option value="tonkinese">Tonkinese</option>
           </select>
           {([
             ['cattery_id', 'Cattery ID'],
             ['animal_id', 'Animal ID (optional)'],
             ['identification_evidence', 'Identification evidence'],
+            ['coat_pattern', 'Coat pattern (optional)'],
+            ['coat_color', 'Coat colour (optional)'],
+            ['age_class', 'Age class (optional)'],
           ] as const).map(([key, label]) => (
             <input
               key={key}
-              required={key !== 'animal_id'}
+              required={key === 'cattery_id' || key === 'identification_evidence'}
               aria-label={label}
               placeholder={label}
               value={animalForm[key]}
@@ -333,6 +355,22 @@ const BreederCollectionPanel: React.FC<{
             <input
               key={key}
               required
+              aria-label={label}
+              placeholder={label}
+              value={uploadForm[key]}
+              onChange={(event) => setUploadForm({ ...uploadForm, [key]: event.target.value })}
+              className="w-full border border-felid-border-strong bg-felid-surface px-2 py-1.5 text-xs"
+            />
+          ))}
+          {([
+            ['pose', 'Pose (optional)'],
+            ['lighting', 'Lighting (optional)'],
+            ['coat_pattern', 'Coat pattern override (optional)'],
+            ['coat_color', 'Coat colour override (optional)'],
+            ['age_class', 'Age class override (optional)'],
+          ] as const).map(([key, label]) => (
+            <input
+              key={key}
               aria-label={label}
               placeholder={label}
               value={uploadForm[key]}

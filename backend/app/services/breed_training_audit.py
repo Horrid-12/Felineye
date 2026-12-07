@@ -716,6 +716,7 @@ def freeze_dataset(
     asset_types: Sequence[Dict[str, Any]],
     quality_audit: Optional[Dict[str, Any]] = None,
     source_manifest_path: Optional[Path] = None,
+    partition: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Copy eligible rows and their images into a new, immutable snapshot.
 
@@ -830,6 +831,7 @@ def freeze_dataset(
         "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "frozen_from": str(source_root).replace("\\", "/"),
         "eligible_rule": "training_eligibility(asset_type, review_status) is true",
+        "partition": partition or "all",
         "record_count": len(rows),
         "by_breed": dict(sorted(by_breed.items())),
         "source_file_sha256": source_hashes,
@@ -853,7 +855,8 @@ def freeze_dataset(
 
     limitations = f"""# Frozen dataset {version}
 
-Read-only snapshot of **{len(rows)} training-eligible images**, created
+Read-only snapshot of **{len(rows)} training-eligible images** (partition:
+{partition or 'all'}), created
 {dataset_version['created_at']}.
 
 | Breed | Images |

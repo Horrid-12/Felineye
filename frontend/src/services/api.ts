@@ -228,10 +228,13 @@ export const api = {
   },
 
   async createDatasetAnimal(session: string, body: {
-    breed_id: 'manx' | 'siamese' | 'tonkinese';
+    breed_id: 'manx' | 'norwegian-forest-cat' | 'siamese' | 'siberian' | 'tonkinese';
     cattery_id: string;
     identification_evidence: string;
     animal_id?: string;
+    coat_pattern?: string;
+    coat_color?: string;
+    age_class?: string;
   }): Promise<DatasetAnimal> {
     const res = await fetch(`${API_BASE}/dataset-review/animals`, {
       method: 'POST',
@@ -256,6 +259,11 @@ export const api = {
     photographer: string;
     collection_date: string;
     consent_reference: string;
+    pose?: string;
+    lighting?: string;
+    coat_pattern?: string;
+    coat_color?: string;
+    age_class?: string;
   }): Promise<Record<string, any>> {
     const form = new FormData();
     Object.entries(body).forEach(([key, value]) => form.append(key, value));
