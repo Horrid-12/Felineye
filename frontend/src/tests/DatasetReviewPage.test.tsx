@@ -305,6 +305,9 @@ it('breeder panel shows specimen coverage per breed', async () => {
         identified_images: 6, unknown_identity_images: 22,
         eligible_specimens: 2, images_per_specimen_max: 4,
         unique_breeders: 0, unique_photographers: 0, images_per_individual_max: 4,
+        unique_specimens: 2, evidence_tiers: { category_only: 22, named_specimen_documented: 6 },
+        insufficient_evidence_images: 22, title_does_not_name_breed: 3,
+        test_sources: { flickr: 1, 'wikimedia-commons': 1 }, test_source_js_divergence: 0.42,
         training_images: 28, training_author_groups: 20,
         independent_test_images: 2, independent_test_groups: 2,
         independent_test_sufficient: false, independent_test_status: 'insufficient',
@@ -320,4 +323,6 @@ it('breeder panel shows specimen coverage per breed', async () => {
 
   expect(await screen.findByText(/6 identified · 22 unknown ID · max 4\/specimen/)).toBeTruthy();
   expect(await screen.findByText(/test 2 img\/2 groups · insufficient · 3 to floor · 8 to target/)).toBeTruthy();
+  expect(await screen.findByText(/evidence: category_only 22, named_specimen_documented 6/)).toBeTruthy();
+  expect(await screen.findByText(/test sources: flickr 1, wikimedia-commons 1/)).toBeTruthy();
 });

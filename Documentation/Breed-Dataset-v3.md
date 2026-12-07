@@ -144,6 +144,58 @@ source mix and for breeds with thin validation support.
 No threshold was changed and no configuration was chosen from these test
 numbers. The production breed thresholds remain as shipped.
 
+## 2026-12-08 specimen and evidence re-audit
+
+The 23 newly approved images were audited as one cohort against the live pool.
+They add **0 identified specimens**: none carries an `individual_id`, so unique
+specimens stay at **19** and identified images at 60. They do add 23 atomic
+image groups (no pHash ≤ 10 link to an existing row) and 22 distinct author
+groups, 10 of them new to the pool; 13 images share an author with existing
+rows. Sources: 20 Wikimedia Commons, 1 other Wikimedia, 2 Flickr. They are more
+photographs and some new authors, **not measured independent cats** - the
+identity is unknown, so they cannot be claimed as either new cats or repeats of
+existing ones. Two Tonkinese rows additionally received the source-stated
+cattery `edenvane`; that improves cattery provenance but adds no specimen.
+
+Evidence over the 265 eligible images: **0 breeder-attested, 16
+cattery-documented, 54 named-specimen, 9 institutional and 186 category-only**;
+137 titles do not name the breed. Unknown individual identity is **205/265
+(77%)**, and description-URL provenance is 94% (the only provenance field below
+100%). Weakest evidence is NFO (56/59 category-only), Siberian (34/42), Siamese
+(57/86), Manx (22/33) and Tonkinese (17/45).
+
+Leakage checks: all 265 eligible rows now carry a train/val partition (202
+train / 63 val), forming 214 atomic groups with **0 cross-partition groups**.
+Frozen v2 train/val/test pairs are clean for author, individual, cattery,
+SHA-256 and pHash; the single train/val title collision (`Tonkinese cat`)
+belongs to different authors, hashes and pHashes, so it is a generic-title
+false positive, not specimen leakage. The full test manifest is still clean
+against the 322-row pool.
+
+Test representativeness is the weak point. Test shares vs pool shares: Manx
+5.7% vs 12.7%, Tonkinese 8.6% vs 17.1%, NFO 31.4% vs 22.0%, Siamese 34.3% vs
+32.3%, Siberian 20.0% vs 15.8%. Validation is Wikimedia-heavy (57/57) while the
+lockbox mixes Flickr and Wikimedia (source JS 0.187). Author groups in test:
+Manx 2, Tonkinese 3, NFO 11, Siamese 11, Siberian 7. The lockbox is independent
+but not representative enough for per-breed claims.
+
+**Freeze decision: do not freeze Dataset v3 yet.**
+`audit_dataset_readiness.py` was re-run and regenerated
+`Documentation/Dataset-Readiness-Audit.md` plus the 265-record
+`proposed-v1-freeze-manifest.json` (`PROPOSED_NOT_FROZEN`); its mechanical
+verdict is `READY_FOR_APPROVAL_WITH_WARNINGS`. That is not the v3 bar.
+
+Partition assignment is complete (2026-12-08): 17 new rows went to train and 6
+to val, preserving all 242 locked rows; a second run reported 0 changes.
+Remaining before a v3 freeze:
+
+1. Collect breeder-consented Manx and Tonkinese specimens until each has ≥5
+   (ideally 10) independent test groups.
+2. Add distinct NFO individuals or resolve the Elma-household identity; one
+   identified cat across 71 images is not a specimen-diverse class.
+3. Either accept explicitly that the test set cannot support per-breed claims,
+   or rebalance/expand it before re-freezing.
+
 ## Remaining weaknesses
 
 - Manx and Tonkinese lockboxes are below the 5-group floor; per-breed test rates

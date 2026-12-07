@@ -630,15 +630,29 @@ export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats
                     </span>
                   </div>
                   <div className="text-[11px] font-mono text-felid-muted-ink">
-                    {breed.eligible_images}/{breed.target} eligible · {breed.unique_individuals} individuals ·{' '}
-                    {breed.unique_catteries} catteries
+                    {breed.eligible_images}/{breed.target} eligible · {breed.identified_images ?? 0} identified ·{' '}
+                    {breed.unknown_identity_images ?? 0} unknown
+                  </div>
+                  <div className="text-[11px] font-mono text-felid-muted-ink">
+                    {breed.unique_specimens ?? breed.eligible_specimens ?? breed.unique_individuals} specimens ·{' '}
+                    {breed.unique_catteries} catteries · max{' '}
+                    {breed.images_per_individual_max ?? breed.images_per_specimen_max ?? 0} / individual
                   </div>
                   <div className="text-[11px] font-mono text-felid-muted-ink">
                     {breed.unique_breeders ?? 0} breeders · {breed.unique_photographers ?? 0} photographers ·{' '}
-                    max {breed.images_per_individual_max ?? breed.images_per_specimen_max ?? 0} / individual
+                    {breed.unique_authors ?? 0} authors
+                  </div>
+                  <div className="text-[11px] font-mono text-felid-muted-ink">
+                    evidence: {summariseCounts(breed.evidence_tiers)} ·{' '}
+                    {breed.insufficient_evidence_images ?? 0} insufficient ·{' '}
+                    {breed.title_does_not_name_breed ?? 0} title mismatch
                   </div>
                   <div className="text-[11px] font-mono text-felid-muted-ink">
                     coat: {summariseCounts(breed.coat_patterns)} · age: {summariseCounts(breed.age_classes)}
+                  </div>
+                  <div className="text-[11px] font-mono text-felid-muted-ink">
+                    test sources: {summariseCounts(breed.test_sources)} · source JS{' '}
+                    {breed.test_source_js_divergence ?? 'n/a'}
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>

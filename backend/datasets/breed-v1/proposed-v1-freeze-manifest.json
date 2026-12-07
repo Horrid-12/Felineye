@@ -1,38 +1,37 @@
 {
  "status": "PROPOSED_NOT_FROZEN",
  "version": "breed-v1-proposed",
- "generated": "2026-12-06",
+ "generated": "2026-12-08",
  "note": "Proposal only. No immutable snapshot exists; training requires explicit approval after review of blockers/warnings.",
  "source_hashes": {
-  "manifest.jsonl": "40ba026a19b5ea0cde5ea2b88ccf27caba085f75fb71fefa076d9bd7f4ef9c37",
-  "reviews.jsonl": "5730b5d3f3d3ce0bb304801a921c725542025d0c935ad693572865b485e81dae",
-  "asset_types.jsonl": "1a4d406ef4f12a77cba7a8ba1caee4d9d13a8b854ee109b9cca102b2ff73ec4b",
-  "specimen_assignments.jsonl": "923da730fdaaf4f8506ce9879167ef788a90fd3d6c913eb77b3082411f67bdef"
+  "manifest.jsonl": "1e9fc0336a2fbcb07d3393e7cb9badd4fd23b2ff63c79ec7c77bd523a323c927",
+  "reviews.jsonl": "9f105ae9c152c21779d809bc9123e361426b7234cbaa76530df54aa552dbd5f6",
+  "asset_types.jsonl": "478cebe1c3e513dfff7cfbbfd210baa1ebc65e11ddbba83ecd35b9713f91971b",
+  "specimen_assignments.jsonl": "bf46eb83f814b0350da6e6ce2bd558acbe660e9d4572d8df6210fc781e534d23"
  },
  "verdict": "READY_FOR_APPROVAL_WITH_WARNINGS",
  "blockers": [],
  "warnings": [
-  "manx: 19/28 eligible labels are category-only evidence (68%)",
-  "norwegian-forest-cat: 41/44 eligible labels are category-only evidence (93%)",
-  "siamese: 49/78 eligible labels are category-only evidence (63%)",
-  "siberian: 26/34 eligible labels are category-only evidence (76%)",
-  "165/222 eligible images have unknown individual identity (74%)",
-  "no breeder-attested rows yet; all eligible labels rest on Commons cattery/institutional/named or category evidence",
-  "manx: 28 eligible images (below the 30/breed collection target)"
+  "manx: 22/33 eligible labels are category-only evidence (67%)",
+  "norwegian-forest-cat: 56/59 eligible labels are category-only evidence (95%)",
+  "siamese: 57/86 eligible labels are category-only evidence (66%)",
+  "siberian: 34/42 eligible labels are category-only evidence (81%)",
+  "205/265 eligible images have unknown individual identity (77%)",
+  "no breeder-attested rows yet; all eligible labels rest on Commons cattery/institutional/named or category evidence"
  ],
  "summary": {
-  "eligible_images": 222,
+  "eligible_images": 265,
   "per_breed": {
    "manx": {
     "breed_id": "manx",
-    "eligible_images": 28,
+    "eligible_images": 33,
     "tiers": {
-     "category_only": 19,
-     "institutional_documented": 3,
+     "category_only": 22,
+     "institutional_documented": 5,
      "named_specimen_documented": 6
     },
-    "insufficient_evidence_images": 19,
-    "title_does_not_name_breed": 1,
+    "insufficient_evidence_images": 22,
+    "title_does_not_name_breed": 3,
     "weak_top_authors": [
      [
       "EliasAlucard at English Wikipedia",
@@ -43,29 +42,29 @@
       2
      ],
      [
+      "Michelle Weigold",
+      2
+     ],
+     [
       "EliasAlucard at English Wikipedia.\n\nLater version(s) were uploaded by Dbenbenn at en.wikipedia.  This cleaned up and horizontally mirrored version was done by SMcCandlish (talk · contribs) with GraphicConverter.",
       1
      ],
      [
       "Joachim Jesußek Joachim Jesußek",
       1
-     ],
-     [
-      "Murka Šántová",
-      1
      ]
     ]
    },
    "norwegian-forest-cat": {
     "breed_id": "norwegian-forest-cat",
-    "eligible_images": 44,
+    "eligible_images": 59,
     "tiers": {
-     "category_only": 41,
+     "category_only": 56,
      "cattery_documented": 1,
      "named_specimen_documented": 2
     },
-    "insufficient_evidence_images": 41,
-    "title_does_not_name_breed": 37,
+    "insufficient_evidence_images": 56,
+    "title_does_not_name_breed": 40,
     "weak_top_authors": [
      [
       "Elma from Reykjavík",
@@ -77,32 +76,36 @@
      ],
      [
       "Mezuah",
-      1
+      3
      ],
      [
-      "NOESCATS",
-      1
+      "Pieter Lanser",
+      3
      ],
      [
-      "Haggis MacHaggis",
-      1
+      "Pieter Lanser from The Netherlands",
+      2
      ]
     ]
    },
    "siamese": {
     "breed_id": "siamese",
-    "eligible_images": 78,
+    "eligible_images": 86,
     "tiers": {
-     "category_only": 49,
+     "category_only": 57,
      "institutional_documented": 4,
      "named_specimen_documented": 25
     },
-    "insufficient_evidence_images": 49,
-    "title_does_not_name_breed": 46,
+    "insufficient_evidence_images": 57,
+    "title_does_not_name_breed": 47,
     "weak_top_authors": [
      [
       "Mario Gabinio",
       4
+     ],
+     [
+      "Felinlove",
+      3
      ],
      [
       "It's No Game",
@@ -115,23 +118,19 @@
      [
       "Edenvane",
       2
-     ],
-     [
-      "Miamistill",
-      2
      ]
     ]
    },
    "siberian": {
     "breed_id": "siberian",
-    "eligible_images": 34,
+    "eligible_images": 42,
     "tiers": {
-     "category_only": 26,
+     "category_only": 34,
      "cattery_documented": 1,
      "named_specimen_documented": 7
     },
-    "insufficient_evidence_images": 26,
-    "title_does_not_name_breed": 16,
+    "insufficient_evidence_images": 34,
+    "title_does_not_name_breed": 21,
     "weak_top_authors": [
      [
       "Gatto Siberiano Murmur's",
@@ -142,33 +141,33 @@
       4
      ],
      [
+      "Tadeáš Bednarz",
+      3
+     ],
+     [
       "Nickolas Titkov from Moscow, Russian Federation",
       3
      ],
      [
-      "Tadeáš Bednarz",
-      2
-     ],
-     [
       "Heikki Siltala-catza.net",
-      1
+      2
      ]
     ]
    },
    "tonkinese": {
     "breed_id": "tonkinese",
-    "eligible_images": 38,
+    "eligible_images": 45,
     "tiers": {
-     "category_only": 15,
-     "cattery_documented": 12,
-     "named_specimen_documented": 11
+     "category_only": 17,
+     "cattery_documented": 14,
+     "named_specimen_documented": 14
     },
-    "insufficient_evidence_images": 15,
-    "title_does_not_name_breed": 21,
+    "insufficient_evidence_images": 17,
+    "title_does_not_name_breed": 26,
     "weak_top_authors": [
      [
       "Silke Lautz",
-      3
+      4
      ],
      [
       "Angela Thomas from Sydney, NSW, Australia",
@@ -193,120 +192,120 @@
    "per_breed": {
     "manx": {
      "breed_id": "manx",
-     "eligible_images": 28,
+     "eligible_images": 33,
      "identified_images": 6,
-     "unknown_identity_images": 22,
+     "unknown_identity_images": 27,
      "unique_individuals": 2,
      "unique_catteries": 0,
      "images_per_individual_max": 4,
      "multi_image_specimens": 2,
-     "identified_fraction": 0.2143
+     "identified_fraction": 0.1818
     },
     "norwegian-forest-cat": {
      "breed_id": "norwegian-forest-cat",
-     "eligible_images": 44,
+     "eligible_images": 59,
      "identified_images": 2,
-     "unknown_identity_images": 42,
+     "unknown_identity_images": 57,
      "unique_individuals": 1,
      "unique_catteries": 0,
      "images_per_individual_max": 2,
      "multi_image_specimens": 1,
-     "identified_fraction": 0.0455
+     "identified_fraction": 0.0339
     },
     "siamese": {
      "breed_id": "siamese",
-     "eligible_images": 78,
+     "eligible_images": 86,
      "identified_images": 25,
-     "unknown_identity_images": 53,
+     "unknown_identity_images": 61,
      "unique_individuals": 7,
      "unique_catteries": 0,
      "images_per_individual_max": 8,
      "multi_image_specimens": 7,
-     "identified_fraction": 0.3205
+     "identified_fraction": 0.2907
     },
     "siberian": {
      "breed_id": "siberian",
-     "eligible_images": 34,
+     "eligible_images": 42,
      "identified_images": 7,
-     "unknown_identity_images": 27,
+     "unknown_identity_images": 35,
      "unique_individuals": 3,
      "unique_catteries": 0,
      "images_per_individual_max": 3,
      "multi_image_specimens": 3,
-     "identified_fraction": 0.2059
+     "identified_fraction": 0.1667
     },
     "tonkinese": {
      "breed_id": "tonkinese",
-     "eligible_images": 38,
-     "identified_images": 17,
-     "unknown_identity_images": 21,
-     "unique_individuals": 5,
+     "eligible_images": 45,
+     "identified_images": 20,
+     "unknown_identity_images": 25,
+     "unique_individuals": 6,
      "unique_catteries": 2,
      "images_per_individual_max": 7,
-     "multi_image_specimens": 5,
-     "identified_fraction": 0.4474
+     "multi_image_specimens": 6,
+     "identified_fraction": 0.4444
     }
    },
-   "total_eligible": 222,
-   "total_identified_images": 57,
-   "total_unknown_identity_images": 165,
-   "total_unique_individuals": 18
+   "total_eligible": 265,
+   "total_identified_images": 60,
+   "total_unknown_identity_images": 205,
+   "total_unique_individuals": 19
   },
   "proposed_splits": {
    "per_breed": {
     "manx": {
      "breed_id": "manx",
-     "author_groups": 24,
-     "required_groups": 9,
-     "feasible": true,
-     "images_by_split": {
-      "test": 5,
-      "val": 6,
-      "train": 17
-     }
-    },
-    "norwegian-forest-cat": {
-     "breed_id": "norwegian-forest-cat",
-     "author_groups": 42,
-     "required_groups": 9,
-     "feasible": true,
-     "images_by_split": {
-      "test": 5,
-      "val": 4,
-      "train": 35
-     }
-    },
-    "siamese": {
-     "breed_id": "siamese",
-     "author_groups": 60,
-     "required_groups": 9,
-     "feasible": true,
-     "images_by_split": {
-      "test": 6,
-      "val": 4,
-      "train": 68
-     }
-    },
-    "siberian": {
-     "breed_id": "siberian",
      "author_groups": 29,
      "required_groups": 9,
      "feasible": true,
      "images_by_split": {
+      "test": 6,
+      "val": 3,
+      "train": 24
+     }
+    },
+    "norwegian-forest-cat": {
+     "breed_id": "norwegian-forest-cat",
+     "author_groups": 57,
+     "required_groups": 9,
+     "feasible": true,
+     "images_by_split": {
+      "test": 5,
+      "val": 4,
+      "train": 50
+     }
+    },
+    "siamese": {
+     "breed_id": "siamese",
+     "author_groups": 68,
+     "required_groups": 9,
+     "feasible": true,
+     "images_by_split": {
       "test": 5,
       "val": 3,
-      "train": 26
+      "train": 78
+     }
+    },
+    "siberian": {
+     "breed_id": "siberian",
+     "author_groups": 37,
+     "required_groups": 9,
+     "feasible": true,
+     "images_by_split": {
+      "test": 5,
+      "val": 3,
+      "train": 34
      }
     },
     "tonkinese": {
      "breed_id": "tonkinese",
-     "author_groups": 20,
+     "author_groups": 23,
      "required_groups": 9,
      "feasible": true,
      "images_by_split": {
-      "test": 6,
+      "test": 15,
       "val": 3,
-      "train": 29
+      "train": 27
      }
     }
    },
@@ -436,7 +435,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-270c8bf90f3a",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "15b5021c484984d7968c8c7ca1c6dac90b897dd4f7f69b0325613276dfa4414c",
@@ -477,7 +476,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-7f5429f6b657",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "185467edb54c4cb56915011e51aadb9af4c090135ff83f7fe2ccac960f74b939",
@@ -517,7 +516,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-99372ee0c730",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "2786d977e70d09756cf753e22499d9a5959ea86599debae713bc0077b95c5001",
@@ -558,7 +557,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-c5197c92cc89",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "2e996bca15c3727d2accc365fb6efde2128a33f7d4cff5cf16b8ae0c75a63b8a",
@@ -598,7 +597,46 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-99372ee0c730",
-   "proposed_split": "val"
+   "proposed_split": "train"
+  },
+  {
+   "id": "345efdd861a0fdc30e627f47062abf9b8f9a64a28e138b5bd7687067bb2cd391",
+   "sha256": "345efdd861a0fdc30e627f47062abf9b8f9a64a28e138b5bd7687067bb2cd391",
+   "file": "images/candidates/manx/345efdd861a0fdc30e627f47062abf9b8f9a64a28e138b5bd7687067bb2cd391.jpg",
+   "breed_id": "manx",
+   "evidence": {
+    "tier": "institutional_documented",
+    "bucket": "institutional_documented",
+    "reasons": [
+     "institutional/archival/documented source account"
+    ],
+    "flags": [],
+    "insufficient": false
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Richard Hoare",
+   "photographer": "Richard Hoare",
+   "source": "openverse",
+   "title": "Manx cat at rest - geograph.org.uk - 5779103",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-28be8653052a",
+   "proposed_split": "train"
   },
   {
    "id": "4522c6519ca1c81a44fead4f976dedc0e2a94d0acf0ad0de6142cc25f484a578",
@@ -638,7 +676,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-99372ee0c730",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "5a717aa885ca621feb771e1ce2788e0ffa21d73e11f83ebbe5ab0cde23e1dddd",
@@ -682,6 +720,48 @@
    "proposed_split": "train"
   },
   {
+   "id": "5dd3e81eea8e2c0a8e3acb3657692a8caca68130d1bc15611ac4dcfb0f0e2c50",
+   "sha256": "5dd3e81eea8e2c0a8e3acb3657692a8caca68130d1bc15611ac4dcfb0f0e2c50",
+   "file": "images/candidates/manx/5dd3e81eea8e2c0a8e3acb3657692a8caca68130d1bc15611ac4dcfb0f0e2c50.jpg",
+   "breed_id": "manx",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "debaird™",
+   "photographer": "debaird™",
+   "source": "openverse",
+   "title": "good night panda jane",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-fc6416296943",
+   "proposed_split": "val"
+  },
+  {
    "id": "6d11296926bb22998b95a423a05d1205b66917e0b0e7e41335ca22421ddc6077",
    "sha256": "6d11296926bb22998b95a423a05d1205b66917e0b0e7e41335ca22421ddc6077",
    "file": "images/candidates/manx/6d11296926bb22998b95a423a05d1205b66917e0b0e7e41335ca22421ddc6077.jpg",
@@ -719,7 +799,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-392103a07277",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "6f593d3f274dbcb57991cc502a30db5ffce188279cd940b82ef05f09e1b60439",
@@ -928,6 +1008,45 @@
    "proposed_split": "train"
   },
   {
+   "id": "8c96cf665060ce2442c9e53b2a8a51dd550ea6959aa38c5b8a3b03702742e005",
+   "sha256": "8c96cf665060ce2442c9e53b2a8a51dd550ea6959aa38c5b8a3b03702742e005",
+   "file": "images/candidates/manx/8c96cf665060ce2442c9e53b2a8a51dd550ea6959aa38c5b8a3b03702742e005.jpg",
+   "breed_id": "manx",
+   "evidence": {
+    "tier": "institutional_documented",
+    "bucket": "institutional_documented",
+    "reasons": [
+     "institutional/archival/documented source account"
+    ],
+    "flags": [],
+    "insufficient": false
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Stephen McKay",
+   "photographer": "Stephen McKay",
+   "source": "openverse",
+   "title": "Manx cat at Castletown - geograph.org.uk - 5360270",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-2b3385bbe8e9",
+   "proposed_split": "train"
+  },
+  {
    "id": "8fe9940ece14326cf83ea27219149f54a85a37686cb00c48232d9cb55c342f98",
    "sha256": "8fe9940ece14326cf83ea27219149f54a85a37686cb00c48232d9cb55c342f98",
    "file": "images/candidates/manx/8fe9940ece14326cf83ea27219149f54a85a37686cb00c48232d9cb55c342f98.jpg",
@@ -1005,7 +1124,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-843186cc5f03",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "9c6460b6d7df393fddc59853e46b4d14d5276925efca2c520319038a71d149f9",
@@ -1088,6 +1207,47 @@
    "proposed_split": "test"
   },
   {
+   "id": "a6f81b6e061e9a78704a85adbf3c13a92c99462282d68765aa600a90f83aa20b",
+   "sha256": "a6f81b6e061e9a78704a85adbf3c13a92c99462282d68765aa600a90f83aa20b",
+   "file": "images/candidates/manx/a6f81b6e061e9a78704a85adbf3c13a92c99462282d68765aa600a90f83aa20b.jpg",
+   "breed_id": "manx",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Michelle Weigold",
+   "photographer": "Michelle Weigold",
+   "source": "wikimedia-commons",
+   "title": "File:Rumpy Riser Manx Kitten.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Rumpy_Riser_Manx_Kitten.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-3c11e8432eee",
+   "proposed_split": "test"
+  },
+  {
    "id": "b0a5b912f2b5d339d30a32c5b23c67d7cef0c73324067ed16964cfc858383643",
    "sha256": "b0a5b912f2b5d339d30a32c5b23c67d7cef0c73324067ed16964cfc858383643",
    "file": "images/candidates/manx/b0a5b912f2b5d339d30a32c5b23c67d7cef0c73324067ed16964cfc858383643.jpg",
@@ -1125,7 +1285,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-392103a07277",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "b5e4eecf10e80c71c835ddcaa31a7067bbffff70290aa79131cbf72ee09cf723",
@@ -1166,7 +1326,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-fe5246d56171",
-   "proposed_split": "test"
+   "proposed_split": "val"
   },
   {
    "id": "ba1d77cd1b77b50f646e629e15afde21179e85c8ceaba68d3700ad4816cc064f",
@@ -1253,7 +1413,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-99372ee0c730",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "c7a5ade36c8777767c8d36b82b37d76d0d0dbd387877479a5b07c21251dcc789",
@@ -1294,7 +1454,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-658a28597c44",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "d37164e59e23b4348681c9be694752ed1f4040c1b299711d2cf908e9947295e7",
@@ -1344,6 +1504,48 @@
    "proposed_split": "train"
   },
   {
+   "id": "e4ff3bb860e76c8e662cdc226b364a3f90b3940141a7565120ab22c2d34b7ce1",
+   "sha256": "e4ff3bb860e76c8e662cdc226b364a3f90b3940141a7565120ab22c2d34b7ce1",
+   "file": "images/candidates/manx/e4ff3bb860e76c8e662cdc226b364a3f90b3940141a7565120ab22c2d34b7ce1.jpg",
+   "breed_id": "manx",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T17:59:51Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "ismael villafranco",
+   "photographer": "ismael villafranco",
+   "source": "openverse",
+   "title": "Ichi",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-ff255a5a68cc",
+   "proposed_split": "train"
+  },
+  {
    "id": "e7af831e3297d04d13a31e94695c646462377ba01cf63c19b59ed978544843fd",
    "sha256": "e7af831e3297d04d13a31e94695c646462377ba01cf63c19b59ed978544843fd",
    "file": "images/candidates/manx/e7af831e3297d04d13a31e94695c646462377ba01cf63c19b59ed978544843fd.jpg",
@@ -1388,7 +1590,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-a8daedbfd971",
-   "proposed_split": "train"
+   "proposed_split": "val"
   },
   {
    "id": "efc4e534dae4ab5e32bc770d9fa601c4ec0a07d0b5cf47f5e4f80bac6842cd1c",
@@ -1429,7 +1631,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-ac2f94458298",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "fadc2a9215ba60618ac6dbcc7acc3dfa32d6e0b6bd14051b2046720b60a02acf",
@@ -1468,7 +1670,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-52cdd2886e4e",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "049e58e1b0c39e37f72fed246f18dd3c1bdbe14687943b47a5cab1f8aedcac94",
@@ -1510,7 +1712,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-a1fc2e4f6d88",
-   "proposed_split": "test"
+   "proposed_split": "val"
   },
   {
    "id": "10f9788d4bc1f5c66798955d3c23b152734646d7dc37722303a8ec2b4daf75c8",
@@ -1802,7 +2004,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-6d92e12da4b2",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "29c43e9c7df118d07fcf5c36daca1b3fd5f551277398849434c8af1ffffdf68d",
@@ -1845,6 +2047,89 @@
    "consent_active": true,
    "group_id": "grp-2770759ad3b8",
    "proposed_split": "train"
+  },
+  {
+   "id": "2b67844b3651926ae0e4179994676caf125ce8fc4df8a18572355e688866ffae",
+   "sha256": "2b67844b3651926ae0e4179994676caf125ce8fc4df8a18572355e688866ffae",
+   "file": "images/candidates/norwegian-forest-cat/2b67844b3651926ae0e4179994676caf125ce8fc4df8a18572355e688866ffae.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T17:59:55Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Clarisse VINOT",
+   "photographer": "Clarisse VINOT",
+   "source": "wikimedia-commons",
+   "title": "File:Dalaja--10122009.JPG",
+   "license": "CC BY 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Dalaja--10122009.JPG",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-e69249599a4a",
+   "proposed_split": "train"
+  },
+  {
+   "id": "2dfd2ee68611a0e399e14f69295d53968e354cb15e08c97d8ba969b4e35e47c0",
+   "sha256": "2dfd2ee68611a0e399e14f69295d53968e354cb15e08c97d8ba969b4e35e47c0",
+   "file": "images/candidates/norwegian-forest-cat/2dfd2ee68611a0e399e14f69295d53968e354cb15e08c97d8ba969b4e35e47c0.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Keegan",
+   "photographer": "Keegan",
+   "source": "openverse",
+   "title": "Elder Norwegian forest cat",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-1b3c609b6052",
+   "proposed_split": "test"
   },
   {
    "id": "34fd47a7a47532d08e72de3696131925fc7a41489e31faa88645aa154f9b2cac",
@@ -2138,7 +2423,48 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-b51fd411e59d",
-   "proposed_split": "val"
+   "proposed_split": "train"
+  },
+  {
+   "id": "41f251a8b6cfef2c9c8e09fb3eaa72731ba8f7f24bc948b4cf07eccde642d4fd",
+   "sha256": "41f251a8b6cfef2c9c8e09fb3eaa72731ba8f7f24bc948b4cf07eccde642d4fd",
+   "file": "images/candidates/norwegian-forest-cat/41f251a8b6cfef2c9c8e09fb3eaa72731ba8f7f24bc948b4cf07eccde642d4fd.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Mezuah",
+   "photographer": "Mezuah",
+   "source": "openverse",
+   "title": "Male Norwegian Forest Cat (12 months)",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-04fd39b6f5d0",
+   "proposed_split": "train"
   },
   {
    "id": "43a7677ec3518c138e79ee024f70a41c00b0e31ffb6ce924050889a1805e9136",
@@ -2180,7 +2506,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-ed253aa23b30",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "47d346971fe274c2886ed5a6408fff206b51c25074ca091723e55519499ca06c",
@@ -2222,7 +2548,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-47f610c11802",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "4812fd998cdba7da90b21304554a3386ce0ea33f93f412f6a587c354e3ed684c",
@@ -2264,7 +2590,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-370b38e1fd02",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "4940c6362ceccd3ee41283fad889428aafad28d24f256b6114db6a7ad6bc380a",
@@ -2348,7 +2674,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-b41bff29d980",
-   "proposed_split": "train"
+   "proposed_split": "val"
   },
   {
    "id": "4ffc1fbcd8c61a3bca507362eaeaac416a4516544c77acbd70579af790419a20",
@@ -2432,6 +2758,88 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-9bbfa55a64e7",
+   "proposed_split": "train"
+  },
+  {
+   "id": "54bad1e81ea5d1fac94b024a399b2d6af929760a8b3a4a8fadad463ddd6fa259",
+   "sha256": "54bad1e81ea5d1fac94b024a399b2d6af929760a8b3a4a8fadad463ddd6fa259",
+   "file": "images/candidates/norwegian-forest-cat/54bad1e81ea5d1fac94b024a399b2d6af929760a8b3a4a8fadad463ddd6fa259.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:00:02Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Pieter Lanser",
+   "photographer": "Pieter Lanser",
+   "source": "openverse",
+   "title": "Norwegian Forest Cat face",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-f479508a408a",
+   "proposed_split": "train"
+  },
+  {
+   "id": "5b3f0143c05b3370d11e824614679b5c7b4cea84081fb155404527cdacb40325",
+   "sha256": "5b3f0143c05b3370d11e824614679b5c7b4cea84081fb155404527cdacb40325",
+   "file": "images/candidates/norwegian-forest-cat/5b3f0143c05b3370d11e824614679b5c7b4cea84081fb155404527cdacb40325.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Ocdp",
+   "photographer": "Ocdp",
+   "source": "openverse",
+   "title": "Yawning Norwegian Forest Cat",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-635ffe849854",
    "proposed_split": "train"
   },
   {
@@ -2560,6 +2968,88 @@
    "proposed_split": "train"
   },
   {
+   "id": "5f0290cb94c37688c76014d4d21db0bd3d669427002de0fcff52c502c4023a1d",
+   "sha256": "5f0290cb94c37688c76014d4d21db0bd3d669427002de0fcff52c502c4023a1d",
+   "file": "images/candidates/norwegian-forest-cat/5f0290cb94c37688c76014d4d21db0bd3d669427002de0fcff52c502c4023a1d.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T17:59:57Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "NeoMeesje",
+   "photographer": "NeoMeesje",
+   "source": "wikimedia-commons",
+   "title": "File:Black Norwegian Forest cat kitten.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Black_Norwegian_Forest_cat_kitten.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-cfaec6ff9a17",
+   "proposed_split": "train"
+  },
+  {
+   "id": "6213033f8d8e4afee28476c0bf2f5055348c8fa5380098650954e4891fef7408",
+   "sha256": "6213033f8d8e4afee28476c0bf2f5055348c8fa5380098650954e4891fef7408",
+   "file": "images/candidates/norwegian-forest-cat/6213033f8d8e4afee28476c0bf2f5055348c8fa5380098650954e4891fef7408.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Pieter Lanser",
+   "photographer": "Pieter Lanser",
+   "source": "openverse",
+   "title": "Grey Norwegian Forest Cat",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-91cbc34e0ac2",
+   "proposed_split": "train"
+  },
+  {
    "id": "688393a78ff0f065460f06803000d78289637b1a6abeee376beb905ce8db6e05",
    "sha256": "688393a78ff0f065460f06803000d78289637b1a6abeee376beb905ce8db6e05",
    "file": "images/candidates/norwegian-forest-cat/688393a78ff0f065460f06803000d78289637b1a6abeee376beb905ce8db6e05.jpg",
@@ -2599,6 +3089,47 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-0b3d7f7bfdfe",
+   "proposed_split": "train"
+  },
+  {
+   "id": "7253ecf0b29cad6747eb575a3ff7e192cd60c079566a2233cf0a12f8b934dcac",
+   "sha256": "7253ecf0b29cad6747eb575a3ff7e192cd60c079566a2233cf0a12f8b934dcac",
+   "file": "images/candidates/norwegian-forest-cat/7253ecf0b29cad6747eb575a3ff7e192cd60c079566a2233cf0a12f8b934dcac.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Pieter Lanser from The Netherlands",
+   "photographer": "Pieter Lanser from The Netherlands",
+   "source": "openverse",
+   "title": "File:JJF- Norwegian Forest Cat in the snow.jpg",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-bf60576fabfe",
    "proposed_split": "train"
   },
   {
@@ -2683,7 +3214,49 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-319c6306a101",
-   "proposed_split": "test"
+   "proposed_split": "train"
+  },
+  {
+   "id": "80a3d387f87916250aade14507ff47b867183afa843a4774dcc5b60df59b230c",
+   "sha256": "80a3d387f87916250aade14507ff47b867183afa843a4774dcc5b60df59b230c",
+   "file": "images/candidates/norwegian-forest-cat/80a3d387f87916250aade14507ff47b867183afa843a4774dcc5b60df59b230c.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T17:59:58Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Dominique Legros",
+   "photographer": "Dominique Legros",
+   "source": "wikimedia-commons",
+   "title": "File:Gaïa (17381345).jpeg",
+   "license": "CC BY 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Ga%C3%AFa_(17381345).jpeg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-e36b60741c5c",
+   "proposed_split": "train"
   },
   {
    "id": "875a715aeae1facf44e6b8f0a3a42f1735e1266ff8404b758b17c0f7e3174738",
@@ -2807,6 +3380,47 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-ab8ccd996b13",
+   "proposed_split": "train"
+  },
+  {
+   "id": "8d280009c6fedef9163f4e62520b6e280f2915365871f32113be6cc8cb37e09c",
+   "sha256": "8d280009c6fedef9163f4e62520b6e280f2915365871f32113be6cc8cb37e09c",
+   "file": "images/candidates/norwegian-forest-cat/8d280009c6fedef9163f4e62520b6e280f2915365871f32113be6cc8cb37e09c.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Mezuah",
+   "photographer": "Mezuah",
+   "source": "openverse",
+   "title": "Norwegian Forest Cat Kitten (3 months)",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-1727120798e6",
    "proposed_split": "train"
   },
   {
@@ -2935,6 +3549,88 @@
    "proposed_split": "train"
   },
   {
+   "id": "997166fc8e2c613967093f15c3acd2c7172d505277bda3852903b2088112a755",
+   "sha256": "997166fc8e2c613967093f15c3acd2c7172d505277bda3852903b2088112a755",
+   "file": "images/candidates/norwegian-forest-cat/997166fc8e2c613967093f15c3acd2c7172d505277bda3852903b2088112a755.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Guni Abel at German Wikipedia",
+   "photographer": "Guni Abel at German Wikipedia",
+   "source": "openverse",
+   "title": "Norwegian Forest Cat climbing down tree",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-72423f5dd967",
+   "proposed_split": "test"
+  },
+  {
+   "id": "9a00c1e52851154f82efc2801f0ffe49492c934fc15d6ea6327753eb43ea8d83",
+   "sha256": "9a00c1e52851154f82efc2801f0ffe49492c934fc15d6ea6327753eb43ea8d83",
+   "file": "images/candidates/norwegian-forest-cat/9a00c1e52851154f82efc2801f0ffe49492c934fc15d6ea6327753eb43ea8d83.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:00:00Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "DarkAp89",
+   "photographer": "DarkAp89",
+   "source": "wikimedia-commons",
+   "title": "File:Desire - gatto norvegiese.jpg",
+   "license": "Public domain",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Desire_-_gatto_norvegiese.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-21f0fa41b187",
+   "proposed_split": "train"
+  },
+  {
    "id": "a0d8db9facdf264842b0b1092730b7cb64756ca926079ad861cc07ffb03c515e",
    "sha256": "a0d8db9facdf264842b0b1092730b7cb64756ca926079ad861cc07ffb03c515e",
    "file": "images/candidates/norwegian-forest-cat/a0d8db9facdf264842b0b1092730b7cb64756ca926079ad861cc07ffb03c515e.jpg",
@@ -3057,6 +3753,47 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-551eb4c822ad",
+   "proposed_split": "train"
+  },
+  {
+   "id": "b25c15b0e0035d4c90de048f7c4585207a806858282a00c9f7b3afafca90e07e",
+   "sha256": "b25c15b0e0035d4c90de048f7c4585207a806858282a00c9f7b3afafca90e07e",
+   "file": "images/candidates/norwegian-forest-cat/b25c15b0e0035d4c90de048f7c4585207a806858282a00c9f7b3afafca90e07e.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Pieter Lanser",
+   "photographer": "Pieter Lanser",
+   "source": "openverse",
+   "title": "Norwegian Forest Cat face profile",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-0a2319220a80",
    "proposed_split": "train"
   },
   {
@@ -3225,6 +3962,47 @@
    "proposed_split": "train"
   },
   {
+   "id": "d9498474fbac62d58bf9f0dcc1060df786729d9c4c80fb24b8fccc24eea3e0ad",
+   "sha256": "d9498474fbac62d58bf9f0dcc1060df786729d9c4c80fb24b8fccc24eea3e0ad",
+   "file": "images/candidates/norwegian-forest-cat/d9498474fbac62d58bf9f0dcc1060df786729d9c4c80fb24b8fccc24eea3e0ad.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Bfe at German Wikipedia",
+   "photographer": "Bfe at German Wikipedia",
+   "source": "openverse",
+   "title": "Norwegian forest cat",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-10f18dc623a6",
+   "proposed_split": "train"
+  },
+  {
    "id": "e06180da916f598f6b0668646068237db8c0ede8a93e1ee6c726dfa0451d50dd",
    "sha256": "e06180da916f598f6b0668646068237db8c0ede8a93e1ee6c726dfa0451d50dd",
    "file": "images/candidates/norwegian-forest-cat/e06180da916f598f6b0668646068237db8c0ede8a93e1ee6c726dfa0451d50dd.jpg",
@@ -3264,7 +4042,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-d84b7c1a4a10",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "f4dcdd2912f3a260ee8a20b361f13c92b0a2e1f9f518068c0d6a02c73282c49c",
@@ -3309,6 +4087,48 @@
    "proposed_split": "train"
   },
   {
+   "id": "f698f15de7819fe845e0e1a86def7a5dd63964dbdb6570b596166badd7d86705",
+   "sha256": "f698f15de7819fe845e0e1a86def7a5dd63964dbdb6570b596166badd7d86705",
+   "file": "images/candidates/norwegian-forest-cat/f698f15de7819fe845e0e1a86def7a5dd63964dbdb6570b596166badd7d86705.jpg",
+   "breed_id": "norwegian-forest-cat",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:00:01Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "eva from brooklyn, usa",
+   "photographer": "eva from brooklyn, usa",
+   "source": "wikimedia-commons",
+   "title": "File:Cat Mandoo.jpg",
+   "license": "CC BY 2.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Cat_Mandoo.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-0915034038bf",
+   "proposed_split": "train"
+  },
+  {
    "id": "00ad45e13bb6e99f4b9d76762343e050a833868a9b422729e70904d261bffce0",
    "sha256": "00ad45e13bb6e99f4b9d76762343e050a833868a9b422729e70904d261bffce0",
    "file": "images/candidates/siamese/00ad45e13bb6e99f4b9d76762343e050a833868a9b422729e70904d261bffce0.jpg",
@@ -3347,6 +4167,47 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-245e2694e825",
+   "proposed_split": "train"
+  },
+  {
+   "id": "0470848e66cc95bfb7b7a1a127d8d4ddb71f9a12f6e6b706b65ae0afa4d985df",
+   "sha256": "0470848e66cc95bfb7b7a1a127d8d4ddb71f9a12f6e6b706b65ae0afa4d985df",
+   "file": "images/candidates/siamese/0470848e66cc95bfb7b7a1a127d8d4ddb71f9a12f6e6b706b65ae0afa4d985df.jpg",
+   "breed_id": "siamese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:00:48Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Felinlove",
+   "photographer": "Felinlove",
+   "source": "wikimedia-commons",
+   "title": "File:Siamese cat with oriental shorthair kitten.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Siamese_cat_with_oriental_shorthair_kitten.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-f87b7a84fba5",
    "proposed_split": "train"
   },
   {
@@ -3475,6 +4336,88 @@
    "proposed_split": "train"
   },
   {
+   "id": "0803d794c353cb8fd788c6bbeea50829f98507aafbc04b5117eb6ad6bd2a56d0",
+   "sha256": "0803d794c353cb8fd788c6bbeea50829f98507aafbc04b5117eb6ad6bd2a56d0",
+   "file": "images/candidates/siamese/0803d794c353cb8fd788c6bbeea50829f98507aafbc04b5117eb6ad6bd2a56d0.jpg",
+   "breed_id": "siamese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:02:48Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Emery",
+   "photographer": "Emery",
+   "source": "wikimedia-commons",
+   "title": "File:Siamese Cat Cross-Eyed.jpg",
+   "license": "CC BY-SA 2.5",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Siamese_Cat_Cross-Eyed.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-f7a5db9eecca",
+   "proposed_split": "train"
+  },
+  {
+   "id": "0c33ad653bbf7f7c131bb92963ef71f4f7d7dbdc62f0c60e37364dc59155275d",
+   "sha256": "0c33ad653bbf7f7c131bb92963ef71f4f7d7dbdc62f0c60e37364dc59155275d",
+   "file": "images/candidates/siamese/0c33ad653bbf7f7c131bb92963ef71f4f7d7dbdc62f0c60e37364dc59155275d.jpg",
+   "breed_id": "siamese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:01:42Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "The Sean & Lauren Spectacular",
+   "photographer": "The Sean & Lauren Spectacular",
+   "source": "openverse",
+   "title": "stray Siamese cat wandering the fields",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-f2c5e98c2a45",
+   "proposed_split": "train"
+  },
+  {
    "id": "0f1e434c0de09b4d143d1f2cdc4bb1012b089d89bcae22381802b033e5932d80",
    "sha256": "0f1e434c0de09b4d143d1f2cdc4bb1012b089d89bcae22381802b033e5932d80",
    "file": "images/candidates/siamese/0f1e434c0de09b4d143d1f2cdc4bb1012b089d89bcae22381802b033e5932d80.jpg",
@@ -3598,7 +4541,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-12113df7bf79",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "134769471c9d8d4e8f21d14f4f77296bb3207036dc25794d5cde7a15dee2363d",
@@ -3812,7 +4755,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-05458b193d0c",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "23a9630a50c40a786071e6829237a8eb5395d592a983ace6c91b2c75f87453b3",
@@ -4028,6 +4971,47 @@
    "proposed_split": "train"
   },
   {
+   "id": "2f0838640b0a23ffb11d5ee534f008bc9e51f795a8ea70e3e86ba232129fd6a9",
+   "sha256": "2f0838640b0a23ffb11d5ee534f008bc9e51f795a8ea70e3e86ba232129fd6a9",
+   "file": "images/candidates/siamese/2f0838640b0a23ffb11d5ee534f008bc9e51f795a8ea70e3e86ba232129fd6a9.jpg",
+   "breed_id": "siamese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:00:15Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Kamée",
+   "photographer": "Kamée",
+   "source": "wikimedia-commons",
+   "title": "File:Siam Seal Tabby Silver.jpg",
+   "license": "CC BY 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Siam_Seal_Tabby_Silver.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-f3148820a0f7",
+   "proposed_split": "train"
+  },
+  {
    "id": "30aecdcc3533ffd79f44e85830891fec3cf8f945b382c290370d3a350f6fe0ef",
    "sha256": "30aecdcc3533ffd79f44e85830891fec3cf8f945b382c290370d3a350f6fe0ef",
    "file": "images/candidates/siamese/30aecdcc3533ffd79f44e85830891fec3cf8f945b382c290370d3a350f6fe0ef.jpg",
@@ -4151,7 +5135,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-3ce45c4078b0",
-   "proposed_split": "test"
+   "proposed_split": "val"
   },
   {
    "id": "385422e32a33591f8dc64b6eb5b29a5217b2a4d41d711ef722a1b4d7deb112fb",
@@ -4448,6 +5432,47 @@
    "proposed_split": "train"
   },
   {
+   "id": "4a4d820b406b82097be730e5c01698b9b93df04106c7a21f3852f4eb0c348b37",
+   "sha256": "4a4d820b406b82097be730e5c01698b9b93df04106c7a21f3852f4eb0c348b37",
+   "file": "images/candidates/siamese/4a4d820b406b82097be730e5c01698b9b93df04106c7a21f3852f4eb0c348b37.jpg",
+   "breed_id": "siamese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:01:08Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Shadowmeld Photography",
+   "photographer": "Shadowmeld Photography",
+   "source": "wikimedia-commons",
+   "title": "File:Siamese Cat Profile ACAS-SI-3.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Siamese_Cat_Profile_ACAS-SI-3.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-141642444a6d",
+   "proposed_split": "train"
+  },
+  {
    "id": "53a24e0ff1ff27871ddaffae5ae7b0b84633094d4991cc73b7fb0510216712e1",
    "sha256": "53a24e0ff1ff27871ddaffae5ae7b0b84633094d4991cc73b7fb0510216712e1",
    "file": "images/candidates/siamese/53a24e0ff1ff27871ddaffae5ae7b0b84633094d4991cc73b7fb0510216712e1.jpg",
@@ -4487,7 +5512,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-f44dd9a37c24",
-   "proposed_split": "train"
+   "proposed_split": "val"
   },
   {
    "id": "53c616f6e5a2c21787f539672f914199464d1f7fdcef3ee423f82ac29c75aee6",
@@ -4695,6 +5720,88 @@
    "proposed_split": "train"
   },
   {
+   "id": "61abc548605968342495f90cc6c895b4f9960900c7f7d0bf4843f0668b5dd7aa",
+   "sha256": "61abc548605968342495f90cc6c895b4f9960900c7f7d0bf4843f0668b5dd7aa",
+   "file": "images/candidates/siamese/61abc548605968342495f90cc6c895b4f9960900c7f7d0bf4843f0668b5dd7aa.jpg",
+   "breed_id": "siamese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:01:54Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Valerius Geng",
+   "photographer": "Valerius Geng",
+   "source": "wikimedia-commons",
+   "title": "File:Siam lynx point.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Siam_lynx_point.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-d2101640d0f5",
+   "proposed_split": "train"
+  },
+  {
+   "id": "64e4238370d4dfb806cdf055ae2a10447df4d94ba0a616f38924730d6a1d8f0b",
+   "sha256": "64e4238370d4dfb806cdf055ae2a10447df4d94ba0a616f38924730d6a1d8f0b",
+   "file": "images/candidates/siamese/64e4238370d4dfb806cdf055ae2a10447df4d94ba0a616f38924730d6a1d8f0b.jpg",
+   "breed_id": "siamese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:01:40Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Thaifong",
+   "photographer": "Thaifong",
+   "source": "wikimedia-commons",
+   "title": "File:Modern Siamese Kittens.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Modern_Siamese_Kittens.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-57ac4d3c2d3d",
+   "proposed_split": "train"
+  },
+  {
    "id": "68b7a90cfda78a2e430af8eb62844899d70902a939984c3a6168021ab52b5e1d",
    "sha256": "68b7a90cfda78a2e430af8eb62844899d70902a939984c3a6168021ab52b5e1d",
    "file": "images/candidates/siamese/68b7a90cfda78a2e430af8eb62844899d70902a939984c3a6168021ab52b5e1d.jpg",
@@ -4814,7 +5921,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-b835d7aafd95",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "77d980f24dd1dc91d19f832e6224c495bf94c10eae05a699ad312ca3430c7814",
@@ -5109,6 +6216,48 @@
    "proposed_split": "train"
   },
   {
+   "id": "8fac3135b9f5b60e30e0692afbb41caea9910c616aedc7a89993d8967b6b3904",
+   "sha256": "8fac3135b9f5b60e30e0692afbb41caea9910c616aedc7a89993d8967b6b3904",
+   "file": "images/candidates/siamese/8fac3135b9f5b60e30e0692afbb41caea9910c616aedc7a89993d8967b6b3904.jpg",
+   "breed_id": "siamese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:01:06Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Heikki Siltala",
+   "photographer": "Heikki Siltala",
+   "source": "wikimedia-commons",
+   "title": "File:Black-Belle's Yamazakura-SYS h 03-female kitten EX1.JPG",
+   "license": "CC BY 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Black-Belle%27s_Yamazakura-SYS_h_03-female_kitten_EX1.JPG",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-8d5d9b72ffb3",
+   "proposed_split": "train"
+  },
+  {
    "id": "90b484d1e8688758eee4e84070e47df97566b3b8ee5e2b73836e110a41baad53",
    "sha256": "90b484d1e8688758eee4e84070e47df97566b3b8ee5e2b73836e110a41baad53",
    "file": "images/candidates/siamese/90b484d1e8688758eee4e84070e47df97566b3b8ee5e2b73836e110a41baad53.jpg",
@@ -5277,7 +6426,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-95bc9e916eeb",
-   "proposed_split": "train"
+   "proposed_split": "val"
   },
   {
    "id": "92540683f5a429deab4522846201c4e8438d19c9196d48f317ff9566bc68dac3",
@@ -5401,7 +6550,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-852b8f62bf12",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "9b8a72ae9188161b456382f73314c9b40d8d5ea38fb11a599d45cf5ee54c8cfc",
@@ -5531,7 +6680,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-6f374bb68c1a",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "a408137737a1d4f85b12d2cab0af2600187c0a1ac5751a5beb590db4776e773d",
@@ -5620,7 +6769,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-4f656a536a71",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "aa576a3ad88789d1c6c1d83d7a9129ae517da7a5d988590308a05726d3e577ec",
@@ -5783,7 +6932,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-b835d7aafd95",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "b5ee743512d4ee84f680726b6d44c56d1361e49dfe8a99336e073d6a9f9ea411",
@@ -5956,7 +7105,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-ce2a4ec39f71",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "ca8635e03a7e9ec00b6f61bd7f65afd348431c113b2a225322e2e9468c6005eb",
@@ -6086,7 +7235,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-5310cdfda754",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "cf93a1f799119d1356ca7c1c6495f178eb6af6fc956b0f27eaba529435028252",
@@ -6128,7 +7277,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-51757d1d3c33",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "d0115fe4e40c3fba5767cb7810870f9af41e09b117b8ef8ef67164d4777286ed",
@@ -6459,7 +7608,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-18e83fa07b92",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "f95dcb05a10412b8e459e3d3927480062abd0213ce43642f3f3dae706a2b365e",
@@ -6593,7 +7742,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-18e83fa07b92",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "009dbdd0a07e02ee0609ee118a36ce56eab4ccb9c8d16fb17d3871ce8f2dc393",
@@ -6756,7 +7905,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-30ed619c067d",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "0c3cbb6a9411f33eee314a467e39ff7d9a41b191c30c76edf9a08147c5874317",
@@ -6921,7 +8070,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-b284a7d20efc",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "2b01a7935bf881d10dd55ba055622201f4b38f8a49af8f5367055e2f9f7ab35f",
@@ -6962,7 +8111,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-d4fa2f5ecf8e",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "30d96a9b0ae29fbd0eda271d36ac35997b3a8d4f68a50be01f123b54ebebfd79",
@@ -7004,6 +8153,89 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-f58758fb82d3",
+   "proposed_split": "val"
+  },
+  {
+   "id": "31e3a17f664f0bf4fe59db816bdfcfd5a993aafcd19122a28384e0d4c0e86ef7",
+   "sha256": "31e3a17f664f0bf4fe59db816bdfcfd5a993aafcd19122a28384e0d4c0e86ef7",
+   "file": "images/candidates/siberian/31e3a17f664f0bf4fe59db816bdfcfd5a993aafcd19122a28384e0d4c0e86ef7.jpg",
+   "breed_id": "siberian",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:03:00Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Heikki Siltala-catza.net",
+   "photographer": "Heikki Siltala-catza.net",
+   "source": "wikimedia-commons",
+   "title": "File:Abrikos Onix Gloria SIB ny 09 24 young male EX1 BIV NOM.JPG",
+   "license": "CC BY 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Abrikos_Onix_Gloria_SIB_ny_09_24_young_male_EX1_BIV_NOM.JPG",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-84c6101124f1",
+   "proposed_split": "train"
+  },
+  {
+   "id": "341a4d4afe4437fec9a110317b7104dec15cf943e30c861a69d4002a50a0d264",
+   "sha256": "341a4d4afe4437fec9a110317b7104dec15cf943e30c861a69d4002a50a0d264",
+   "file": "images/candidates/siberian/341a4d4afe4437fec9a110317b7104dec15cf943e30c861a69d4002a50a0d264.jpg",
+   "breed_id": "siberian",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:05:13Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Roswitha Budde",
+   "photographer": "Roswitha Budde",
+   "source": "wikimedia-commons",
+   "title": "File:Siberian cat face profil.JPG",
+   "license": "CC BY 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Siberian_cat_face_profil.JPG",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-07a0c6e57730",
    "proposed_split": "train"
   },
   {
@@ -7046,7 +8278,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-5bb1c8c48f61",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "3fa371c3b7951c049b127837c80eac8fed9e8706eea1f842c5c06e429423d5ba",
@@ -7213,7 +8445,49 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-15e64955a076",
-   "proposed_split": "train"
+   "proposed_split": "test"
+  },
+  {
+   "id": "636ff9a955c17a112b6fa7fffc5973cb0922514c03794e5364e747f8bb861072",
+   "sha256": "636ff9a955c17a112b6fa7fffc5973cb0922514c03794e5364e747f8bb861072",
+   "file": "images/candidates/siberian/636ff9a955c17a112b6fa7fffc5973cb0922514c03794e5364e747f8bb861072.jpg",
+   "breed_id": "siberian",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:05:16Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Zbynek.holub",
+   "photographer": "Zbynek.holub",
+   "source": "wikimedia-commons",
+   "title": "File:Nevska maskarada.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Nevska_maskarada.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-6fce29a6c3fc",
+   "proposed_split": "test"
   },
   {
    "id": "63d8599b7414c2eef6a587743a3aff485730f1760677e33b27f85387358d7f36",
@@ -7254,7 +8528,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-f74706eb285b",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "66f1641cf26ccf6e8f92472881915f73310901680d9c134cc17ccf9e56d46388",
@@ -7295,7 +8569,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-0ea925aa0172",
-   "proposed_split": "val"
+   "proposed_split": "test"
   },
   {
    "id": "670e0ecfa036e28d5a3424125b2f219d20ddda886002c486c5fb2a23936d8c0d",
@@ -7337,7 +8611,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-0c8884aacdb6",
-   "proposed_split": "test"
+   "proposed_split": "val"
   },
   {
    "id": "6cc60408ec0cdd86038dcfd0f77ef310d0a02a34148e174eb2b64f1392678f16",
@@ -7379,7 +8653,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-f09605774b8e",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "70d8a4480f5709e3b2ebb3ab2bda1072ef1c4566e84fe1c6e946bd6d0b3d0226",
@@ -7420,6 +8694,47 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-2b507c1a635c",
+   "proposed_split": "train"
+  },
+  {
+   "id": "788ed9669b8e26bf06f8ce58f51e76f347e10d366aeb4aa7888ae6e2ebe0dd5d",
+   "sha256": "788ed9669b8e26bf06f8ce58f51e76f347e10d366aeb4aa7888ae6e2ebe0dd5d",
+   "file": "images/candidates/siberian/788ed9669b8e26bf06f8ce58f51e76f347e10d366aeb4aa7888ae6e2ebe0dd5d.jpg",
+   "breed_id": "siberian",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:03:03Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Tadeáš Bednarz",
+   "photographer": "Tadeáš Bednarz",
+   "source": "wikimedia-commons",
+   "title": "File:Siberian black tabby blotched cat 03.jpg",
+   "license": "CC BY-SA 4.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Siberian_black_tabby_blotched_cat_03.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-9970b4e3cad4",
    "proposed_split": "train"
   },
   {
@@ -7544,6 +8859,89 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-edaf7dc3ab77",
+   "proposed_split": "train"
+  },
+  {
+   "id": "9485e21f7d31ce4664c1bc00294eae20eb3abf179562a6c90a7016952f1c969f",
+   "sha256": "9485e21f7d31ce4664c1bc00294eae20eb3abf179562a6c90a7016952f1c969f",
+   "file": "images/candidates/siberian/9485e21f7d31ce4664c1bc00294eae20eb3abf179562a6c90a7016952f1c969f.jpg",
+   "breed_id": "siberian",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:03:02Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Jan Warner",
+   "photographer": "Jan Warner",
+   "source": "wikimedia-commons",
+   "title": "File:Bugsy outside18.jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Bugsy_outside18.jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-ec51a9e82b6d",
+   "proposed_split": "train"
+  },
+  {
+   "id": "9f66129dc39600335e9ae56e51d0b48de590e7db543f20d32e958c9a1b65d063",
+   "sha256": "9f66129dc39600335e9ae56e51d0b48de590e7db543f20d32e958c9a1b65d063",
+   "file": "images/candidates/siberian/9f66129dc39600335e9ae56e51d0b48de590e7db543f20d32e958c9a1b65d063.jpg",
+   "breed_id": "siberian",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:04:16Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Froth82",
+   "photographer": "Froth82",
+   "source": "wikimedia-commons",
+   "title": "File:Siberian.JPG",
+   "license": "CC0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Siberian.JPG",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-44eff1df5a96",
    "proposed_split": "train"
   },
   {
@@ -7795,6 +9193,48 @@
    "proposed_split": "train"
   },
   {
+   "id": "c6394dc9a5b0f1ec59f2797310b351218d4dd40e565fb1959ef4571ae66f1b50",
+   "sha256": "c6394dc9a5b0f1ec59f2797310b351218d4dd40e565fb1959ef4571ae66f1b50",
+   "file": "images/candidates/siberian/c6394dc9a5b0f1ec59f2797310b351218d4dd40e565fb1959ef4571ae66f1b50.jpg",
+   "breed_id": "siberian",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:05:18Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Reiny79",
+   "photographer": "Reiny79",
+   "source": "wikimedia-commons",
+   "title": "File:Lenny with Da Bird.JPG",
+   "license": "CC BY-SA 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Lenny_with_Da_Bird.JPG",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-1a812340272a",
+   "proposed_split": "train"
+  },
+  {
    "id": "c9e7351ca6f11362fdd89eb59c75e23e97d070f08f1c1f7730c9c369244cd9de",
    "sha256": "c9e7351ca6f11362fdd89eb59c75e23e97d070f08f1c1f7730c9c369244cd9de",
    "file": "images/candidates/siberian/c9e7351ca6f11362fdd89eb59c75e23e97d070f08f1c1f7730c9c369244cd9de.jpg",
@@ -7834,7 +9274,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-a1904eebf19e",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "ccfc3818dc21c8b89046f29d03480cd4c81d6b6fadd0f6bb5aaf5e73ba4867d1",
@@ -7876,6 +9316,48 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-d5c160ce0dee",
+   "proposed_split": "train"
+  },
+  {
+   "id": "d056e2507ac95b6cbe0b2c2ba96b728d5c971215788d23da5252ee5a5017eddf",
+   "sha256": "d056e2507ac95b6cbe0b2c2ba96b728d5c971215788d23da5252ee5a5017eddf",
+   "file": "images/candidates/siberian/d056e2507ac95b6cbe0b2c2ba96b728d5c971215788d23da5252ee5a5017eddf.jpg",
+   "breed_id": "siberian",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "unknown",
+     "timestamp": "2026-12-07T18:05:14Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Johan Simon Seland",
+   "photographer": "Johan Simon Seland",
+   "source": "wikimedia-commons",
+   "title": "File:På muren (3727092473).jpg",
+   "license": "CC BY 2.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:P%C3%A5_muren_(3727092473).jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-3bc5f4a62cb6",
    "proposed_split": "train"
   },
   {
@@ -8041,7 +9523,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-a57921f1d534",
-   "proposed_split": "test"
+   "proposed_split": "val"
   },
   {
    "id": "0efbd0d43c23c31cdbb1bee914c6075ee55a30f8f2b89d715e22c40248db65e2",
@@ -8083,7 +9565,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-afee38207a94",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "0f624c47ab52eeee06c119e76aae2156d91e790d1fd0cf35108d018e3b60a280",
@@ -8123,8 +9605,8 @@
    "contributor_id": null,
    "consent_reference": null,
    "consent_active": true,
-   "group_id": "grp-1f57d819cc0a",
-   "proposed_split": "train"
+   "group_id": "grp-624b446013a4",
+   "proposed_split": "test"
   },
   {
    "id": "12f6c44b5b189bbeca7da7abb24b1067637c012d7398fd78e89a72d6bc62d8db",
@@ -8327,7 +9809,49 @@
    "contributor_id": null,
    "consent_reference": null,
    "consent_active": true,
-   "group_id": "grp-1f57d819cc0a",
+   "group_id": "grp-624b446013a4",
+   "proposed_split": "test"
+  },
+  {
+   "id": "2dc6462f6c086ba73e8d7569982bb4358889b690d7a25420123d23fc5de3fd8e",
+   "sha256": "2dc6462f6c086ba73e8d7569982bb4358889b690d7a25420123d23fc5de3fd8e",
+   "file": "images/candidates/tonkinese/2dc6462f6c086ba73e8d7569982bb4358889b690d7a25420123d23fc5de3fd8e.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "named_specimen_documented",
+    "bucket": "institutional_documented",
+    "reasons": [
+     "named specimen series with evidence-backed individual_id",
+     "individual identity recorded"
+    ],
+    "flags": [
+     "title_does_not_name_breed"
+    ],
+    "insufficient": false
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": "tonkinese-beautyburm-archi-white",
+   "cattery_id": null,
+   "author": "Nickolas Titkov from Moscow, Russian Federation",
+   "photographer": "Nickolas Titkov from Moscow, Russian Federation",
+   "source": "wikimedia-commons",
+   "title": "File:TON Beautyburm's Archi White (11463750076).jpg",
+   "license": "CC BY-SA 2.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:TON_Beautyburm%27s_Archi_White_(11463750076).jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-82fd3aa94b94",
    "proposed_split": "train"
   },
   {
@@ -8410,8 +9934,8 @@
    "contributor_id": null,
    "consent_reference": null,
    "consent_active": true,
-   "group_id": "grp-1f57d819cc0a",
-   "proposed_split": "train"
+   "group_id": "grp-624b446013a4",
+   "proposed_split": "test"
   },
   {
    "id": "3ca7679363b77b1c44f02dd37387c0112c3f14c09103fc5873de1f839acf8239",
@@ -8496,6 +10020,48 @@
    "proposed_split": "val"
   },
   {
+   "id": "4d8b4c8eca5ddb6b04dd40bde79c08997f6dcc56785361e888267d580eb08065",
+   "sha256": "4d8b4c8eca5ddb6b04dd40bde79c08997f6dcc56785361e888267d580eb08065",
+   "file": "images/candidates/tonkinese/4d8b4c8eca5ddb6b04dd40bde79c08997f6dcc56785361e888267d580eb08065.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "named_specimen_documented",
+    "bucket": "institutional_documented",
+    "reasons": [
+     "named specimen series with evidence-backed individual_id",
+     "individual identity recorded"
+    ],
+    "flags": [
+     "title_does_not_name_breed"
+    ],
+    "insufficient": false
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": "tonkinese-beautyburm-archi-white",
+   "cattery_id": null,
+   "author": "Nickolas Titkov from Moscow, Russian Federation",
+   "photographer": "Nickolas Titkov from Moscow, Russian Federation",
+   "source": "wikimedia-commons",
+   "title": "File:TON Beautyburm's Archi White (11463788083).jpg",
+   "license": "CC BY-SA 2.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:TON_Beautyburm%27s_Archi_White_(11463788083).jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-82fd3aa94b94",
+   "proposed_split": "train"
+  },
+  {
    "id": "4f7fff599fae6512f8e4b2e202c898c6acea0315ba1f50fbaa84bf85448b7f1c",
    "sha256": "4f7fff599fae6512f8e4b2e202c898c6acea0315ba1f50fbaa84bf85448b7f1c",
    "file": "images/candidates/tonkinese/4f7fff599fae6512f8e4b2e202c898c6acea0315ba1f50fbaa84bf85448b7f1c.jpg",
@@ -8573,7 +10139,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-7b1cc5cfce4c",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "5f8b6b6e8f0ce1fdae55336b097adf4d64d54ce2013a57f4f7409825bbc8f166",
@@ -8613,7 +10179,49 @@
    "contributor_id": null,
    "consent_reference": null,
    "consent_active": true,
-   "group_id": "grp-1f57d819cc0a",
+   "group_id": "grp-624b446013a4",
+   "proposed_split": "test"
+  },
+  {
+   "id": "61be3f8110f54e6cbebea0dca8214afc57768e388c9c8d1e326500bf0b0614f9",
+   "sha256": "61be3f8110f54e6cbebea0dca8214afc57768e388c9c8d1e326500bf0b0614f9",
+   "file": "images/candidates/tonkinese/61be3f8110f54e6cbebea0dca8214afc57768e388c9c8d1e326500bf0b0614f9.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Silke Lautz",
+   "photographer": "Silke Lautz",
+   "source": "wikimedia-commons",
+   "title": "File:Blue-tabby-mink.JPG",
+   "license": "CC BY-SA 2.0 de",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Blue-tabby-mink.JPG",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-1c910b2bcaaf",
    "proposed_split": "train"
   },
   {
@@ -8740,6 +10348,48 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-365f7080d03e",
+   "proposed_split": "train"
+  },
+  {
+   "id": "71c80b7267b71ae86249d9e46b189219cd6d22fddd132b42ce5b4ae9536c0305",
+   "sha256": "71c80b7267b71ae86249d9e46b189219cd6d22fddd132b42ce5b4ae9536c0305",
+   "file": "images/candidates/tonkinese/71c80b7267b71ae86249d9e46b189219cd6d22fddd132b42ce5b4ae9536c0305.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "named_specimen_documented",
+    "bucket": "institutional_documented",
+    "reasons": [
+     "named specimen series with evidence-backed individual_id",
+     "individual identity recorded"
+    ],
+    "flags": [
+     "title_does_not_name_breed"
+    ],
+    "insufficient": false
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": "tonkinese-beautyburm-archi-white",
+   "cattery_id": null,
+   "author": "Nickolas Titkov",
+   "photographer": "Nickolas Titkov",
+   "source": "openverse",
+   "title": "TON Beautyburm's Archi White",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-82fd3aa94b94",
    "proposed_split": "train"
   },
   {
@@ -8903,8 +10553,8 @@
    "contributor_id": null,
    "consent_reference": null,
    "consent_active": true,
-   "group_id": "grp-1f57d819cc0a",
-   "proposed_split": "train"
+   "group_id": "grp-624b446013a4",
+   "proposed_split": "test"
   },
   {
    "id": "8a65927ba96c54f1cb0df351e234465d313f6e6e1532994f3878580fc9d44b79",
@@ -8987,7 +10637,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-de2c6f0e4124",
-   "proposed_split": "train"
+   "proposed_split": "val"
   },
   {
    "id": "a6905cedef53fbe3f9d648c61e15f8ceba9a6da39148ce0d35ce53f1f3aaccbc",
@@ -9028,7 +10678,46 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-09a7f103b88e",
-   "proposed_split": "val"
+   "proposed_split": "train"
+  },
+  {
+   "id": "b84ff2a5201633165e85c32dca3e80756f687a6026ca80888ba04b0914c2ad94",
+   "sha256": "b84ff2a5201633165e85c32dca3e80756f687a6026ca80888ba04b0914c2ad94",
+   "file": "images/candidates/tonkinese/b84ff2a5201633165e85c32dca3e80756f687a6026ca80888ba04b0914c2ad94.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "cattery_documented",
+    "bucket": "breeder_pedigree",
+    "reasons": [
+     "cattery stated by source (id, author or title)"
+    ],
+    "flags": [],
+    "insufficient": false
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": "edenvane",
+   "author": "Edenvane",
+   "photographer": "Edenvane",
+   "source": "wikimedia-commons",
+   "title": "File:Chat tonkinois lilac mink (chatterie de l'Esprit d'Edenvane).jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Chat_tonkinois_lilac_mink_(chatterie_de_l%27Esprit_d%27Edenvane).jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-624b446013a4",
+   "proposed_split": "test"
   },
   {
    "id": "b8ada6a86b7f79cf5802737857a6aea223a04fb15b0a9ec3a584f2c2a3f10865",
@@ -9073,6 +10762,87 @@
    "proposed_split": "train"
   },
   {
+   "id": "b9462713ae948a0b0f1bd16dd06e17e5bb918206785aec242dbc2c596b0f2f69",
+   "sha256": "b9462713ae948a0b0f1bd16dd06e17e5bb918206785aec242dbc2c596b0f2f69",
+   "file": "images/candidates/tonkinese/b9462713ae948a0b0f1bd16dd06e17e5bb918206785aec242dbc2c596b0f2f69.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "cattery_documented",
+    "bucket": "breeder_pedigree",
+    "reasons": [
+     "cattery stated by source (id, author or title)"
+    ],
+    "flags": [],
+    "insufficient": false
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": "edenvane",
+   "author": "Edenvane",
+   "photographer": "Edenvane",
+   "source": "wikimedia-commons",
+   "title": "File:Chat tonkinois lilac mink (chatterie de l'Esprit d'Edenvane)..jpg",
+   "license": "CC BY-SA 3.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:Chat_tonkinois_lilac_mink_(chatterie_de_l%27Esprit_d%27Edenvane)..jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-624b446013a4",
+   "proposed_split": "test"
+  },
+  {
+   "id": "bac85421fd1a98274f31f03b93399a89841f5d8c085cab4b2c9ba111f82c76a3",
+   "sha256": "bac85421fd1a98274f31f03b93399a89841f5d8c085cab4b2c9ba111f82c76a3",
+   "file": "images/candidates/tonkinese/bac85421fd1a98274f31f03b93399a89841f5d8c085cab4b2c9ba111f82c76a3.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Nickolas Titkov from Moscow, Russian Federation",
+   "photographer": "Nickolas Titkov from Moscow, Russian Federation",
+   "source": "wikimedia-commons",
+   "title": "File:TON Edelweiss Pamela Anderson (8635728085).jpg",
+   "license": "CC BY-SA 2.0",
+   "license_url": "",
+   "description_url": "https://commons.wikimedia.org/wiki/File:TON_Edelweiss_Pamela_Anderson_(8635728085).jpg",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-9a43e380d043",
+   "proposed_split": "test"
+  },
+  {
    "id": "bb412276cdf202f4597aacca04ee0e1bcace435581acd55e066917e404f21c36",
    "sha256": "bb412276cdf202f4597aacca04ee0e1bcace435581acd55e066917e404f21c36",
    "file": "images/candidates/tonkinese/bb412276cdf202f4597aacca04ee0e1bcace435581acd55e066917e404f21c36.jpg",
@@ -9111,7 +10881,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-ee700f4ba9bb",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "c059a7044fb2a59d6af034e9a45c3e353cc8c056edf5522306dd22b23fd84f4f",
@@ -9193,7 +10963,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-51ad0dbf3712",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "c4f1460b1b75c402197e6c5b16907f05f58adca7f60cbdf63fa238564236752b",
@@ -9231,8 +11001,8 @@
    "contributor_id": null,
    "consent_reference": null,
    "consent_active": true,
-   "group_id": "grp-1f57d819cc0a",
-   "proposed_split": "train"
+   "group_id": "grp-624b446013a4",
+   "proposed_split": "test"
   },
   {
    "id": "d21abfeab1edcf0a319c93032b05bd9fd9ef05a20a8e2cf4a1809c1c788fdb25",
@@ -9353,8 +11123,8 @@
    "contributor_id": null,
    "consent_reference": null,
    "consent_active": true,
-   "group_id": "grp-1f57d819cc0a",
-   "proposed_split": "train"
+   "group_id": "grp-624b446013a4",
+   "proposed_split": "test"
   },
   {
    "id": "e1bf867f83634b27fd4439eae1b3812349d78da1927d7a026077e937a5474bab",
@@ -9436,8 +11206,8 @@
    "contributor_id": null,
    "consent_reference": null,
    "consent_active": true,
-   "group_id": "grp-1f57d819cc0a",
-   "proposed_split": "train"
+   "group_id": "grp-624b446013a4",
+   "proposed_split": "test"
   },
   {
    "id": "fe4d0c6db2584e334bc3166f1f93adb77e600e7a4e37738d5aa20ec9a1097041",

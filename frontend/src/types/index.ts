@@ -378,6 +378,7 @@ export interface CollectionDashboardBreed {
   identified_images?: number;
   unknown_identity_images?: number;
   eligible_specimens?: number;
+  unique_specimens?: number;
   images_per_specimen_max?: number;
   unique_breeders?: number;
   unique_photographers?: number;
@@ -398,6 +399,16 @@ export interface CollectionDashboardBreed {
   independent_test_remaining_to_minimum?: number;
   independent_test_remaining_to_target?: number;
   independent_test_independent?: boolean | null;
+  specimen_target_minimum?: number;
+  specimen_target_goal?: number;
+  remaining_specimens_to_minimum?: number;
+  remaining_specimens_to_target?: number;
+  evidence_tiers?: Record<string, number>;
+  insufficient_evidence_images?: number;
+  title_does_not_name_breed?: number;
+  weak_top_authors?: [string, number][];
+  test_sources?: Record<string, number>;
+  test_source_js_divergence?: number | null;
 }
 
 export interface CollectionDatasetSummary {
@@ -437,7 +448,10 @@ export interface CollectionDashboard {
     priority: string[];
   };
   dataset?: CollectionDatasetSummary;
+  evidence?: Record<string, unknown>;
   test_coverage?: CollectionTestCoverage | null;
+  validation_test_source_shift?: Record<string, unknown> | null;
+  specimen_targets?: { minimum: number; goal: number };
   per_breed: Record<string, CollectionDashboardBreed>;
 }
 

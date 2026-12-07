@@ -16,10 +16,14 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
 from .breed_dataset import dhash64, hamming, sha256_bytes, validate_image_bytes
+from .breed_evidence import evidence_summary
 from .breed_review import (
     image_status, load_asset_type_overrides, load_reviews, training_eligibility,
 )
-from .breed_v3 import independent_test_coverage, specimen_diversity
+from .breed_v3 import (
+    MIN_INDEPENDENT_TEST_GROUPS, TARGET_INDEPENDENT_TEST_GROUPS,
+    independent_test_coverage, source_shift, specimen_diversity,
+)
 
 CONTRIBUTORS_LOG = "contributors.jsonl"
 CONSENTS_LOG = "consents.jsonl"
@@ -449,6 +453,13 @@ def collection_dashboard(
         independent_test_coverage(training_eligible, test_eligible)
         if test_root is not None else None
     )
+    evidence = evidence_summary(training_eligible)
+    validation_eligible = [
+        row for row in training_eligible if row.get("partition") == "val"
+    ]
+    source_shift_report = (
+        source_shift(validation_eligible, test_eligible) if test_eligible else None
+    )
     by_breed: Dict[str, Dict[str, Any]] = {}
     training_eligible_ids = {row["id"] for row in training_eligible}
     for breed, target in target_by_breed.items():
@@ -467,6 +478,13 @@ def collection_dashboard(
         identified_images = sum(per_specimen.values())
         diversity = specimen_diversity(tracked_rows)
         coverage = (test_coverage or {}).get("per_breed", {}).get(breed)
+        evidence_row = (evidence.get("per_breed") or {}).get(breed, {})
+        shift_row = (source_shift_report or {}).get("per_breed", {}).get(breed, {})
+        test_sources: Dict[str, int] = {}
+        for row in test_eligible:
+            if row.get("breed_id") == breed:
+                key = str(row.get("provider") or row.get("source") or "unknown")
+                test_sources[key] = test_sources.get(key, 0) + 1
         by_breed[breed] = {
             "breed_id": breed,
             "priority": (
@@ -483,6 +501,7 @@ def collection_dashboard(
             "identified_images": identified_images,
             "unknown_identity_images": len(eligible_rows) - identified_images,
             "eligible_specimens": len(per_specimen),
+            "unique_specimens": len(per_specimen),
             "images_per_specimen_max": max(per_specimen.values(), default=0),
             # Breeder-side diversity (all consented rows, not just eligible ones).
             "unique_breeders": diversity["unique_breeders"],
@@ -507,6 +526,21 @@ def collection_dashboard(
             "independent_test_remaining_to_target": (
                 (coverage or {}).get("remaining_to_target", 0)),
             "independent_test_independent": (coverage or {}).get("independent"),
+            # Explicit specimen targets: 5 is the measurement floor, 10 the goal.
+            "specimen_target_minimum": MIN_INDEPENDENT_TEST_GROUPS,
+            "specimen_target_goal": TARGET_INDEPENDENT_TEST_GROUPS,
+            "remaining_specimens_to_minimum": (
+                (coverage or {}).get("remaining_to_minimum", 0)),
+            "remaining_specimens_to_target": (
+                (coverage or {}).get("remaining_to_target", 0)),
+            # Breed-label evidence tiers (never upgraded by this report).
+            "evidence_tiers": evidence_row.get("tiers", {}),
+            "insufficient_evidence_images": evidence_row.get("insufficient_evidence_images", 0),
+            "title_does_not_name_breed": evidence_row.get("title_does_not_name_breed", 0),
+            "weak_top_authors": evidence_row.get("weak_top_authors", []),
+            # Source mix of the independent test rows for this breed.
+            "test_sources": dict(sorted(test_sources.items())),
+            "test_source_js_divergence": shift_row.get("source_js_divergence"),
         }
     consent_complete = sum(1 for row in contributors_list if row["consent_active"])
     return {
@@ -522,6 +556,12 @@ def collection_dashboard(
             "priority": list(BREEDER_PRIORITY_BREEDS),
         },
         "dataset": specimen_diversity(training_eligible),
+        "evidence": evidence,
         "test_coverage": test_coverage,
+        "validation_test_source_shift": source_shift_report,
+        "specimen_targets": {
+            "minimum": MIN_INDEPENDENT_TEST_GROUPS,
+            "goal": TARGET_INDEPENDENT_TEST_GROUPS,
+        },
         "per_breed": by_breed,
     }
