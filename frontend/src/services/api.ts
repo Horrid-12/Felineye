@@ -206,6 +206,7 @@ export const api = {
     consent_reference: string;
     consent_scope: string[];
     cattery_id?: string;
+    breeder_reference?: string;
   }): Promise<DatasetContributor> {
     const res = await fetch(`${API_BASE}/dataset-review/contributors`, {
       method: 'POST',
@@ -235,6 +236,8 @@ export const api = {
     coat_pattern?: string;
     coat_color?: string;
     age_class?: string;
+    breeder_reference?: string;
+    breed_identification_status?: 'confirmed' | 'unverified' | 'ambiguous';
   }): Promise<DatasetAnimal> {
     const res = await fetch(`${API_BASE}/dataset-review/animals`, {
       method: 'POST',

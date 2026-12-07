@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Mapping, Sequence
 
 from .breed_dataset import load_manifest
 from .breed_training_audit import build_image_groups
+from .breed_v3 import assert_rows_not_test
 
 PARTITION_LOG = "v2_partition_assignments.jsonl"
 PARTITION_SEED = 20261207
@@ -52,6 +53,9 @@ def plan_partitions(
     val_fraction: float = DEFAULT_VAL_FRACTION,
 ) -> Dict[str, Any]:
     """Assign eligible rows to train/val whole author-groups at a time."""
+    # The independent test lockbox is immutable: a test row that leaked into
+    # this pool must stop the partition instead of being assigned train/val.
+    assert_rows_not_test(rows, context="the train/val partition")
     locked = dict(locked or {})
     eligible = [r for r in rows if r.get("training_eligible")]
     eligible_ids = {str(r["id"]) for r in eligible}

@@ -34,6 +34,7 @@ from backend.app.services.breed_training_audit import (  # noqa: E402
     read_jsonl,
     verify_freeze,
 )
+from backend.app.services.breed_v3 import is_test_protected  # noqa: E402
 
 DEFAULT_SOURCE = REPO / "backend" / "datasets" / "breed-v1"
 DEFAULT_FROZEN_ROOT = REPO / "backend" / "datasets" / "frozen"
@@ -49,9 +50,28 @@ def freeze(source_root: Path, destination_root: Path, version: str,
     if quality_path.exists():
         quality_audit = json.loads(quality_path.read_text(encoding="utf-8"))
 
+    protected = [row for row in manifest if is_test_protected(row)]
+    if partition in (None, "train", "val") and protected:
+        raise ValueError(
+            f"{len(protected)} independent-test row(s) are present; refusing to "
+            "freeze them into a training snapshot. Freeze the lockbox with "
+            "--partition test."
+        )
+    if partition == "test":
+        unmarked = [row for row in manifest if row.get("partition") == "test"
+                    and not is_test_protected(row)]
+        if unmarked:
+            raise ValueError(
+                f"{len(unmarked)} partition=test row(s) lack lockbox markers: "
+                f"{[row['id'] for row in unmarked[:5]]}"
+            )
+
     eligible = []
     excluded = []
     for row in manifest:
+        if str(row.get("breed_identification_status") or "").lower() == "ambiguous":
+            excluded.append({"id": row["id"], "reason": "ambiguous_breed_identification"})
+            continue
         status = image_status(reviews, row["id"])
         allowed, reason = training_eligibility(row.get("asset_type", "unknown"), status)
         if not allowed:

@@ -1,10 +1,12 @@
 """Breeder-consented intake tests (offline, temporary dataset only)."""
 import io
+import random
 
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from backend.app.services.breed_review import append_review, sync_manifest
+from backend.app.services.breed_dataset import append_manifest, load_manifest
 from backend.app.services.breeder_collection import (
     collection_dashboard,
     create_contributor,
@@ -14,9 +16,18 @@ from backend.app.services.breeder_collection import (
 )
 
 
-def _jpeg() -> bytes:
+def _jpeg(seed: int = 0, quality: int = 90) -> bytes:
+    rnd = random.Random(seed)
+    image = Image.new("RGB", (640, 480), (160, 120, 90))
+    draw = ImageDraw.Draw(image)
+    for _ in range(30):
+        x, y = rnd.randrange(640), rnd.randrange(480)
+        draw.rectangle(
+            [x, y, x + rnd.randrange(20, 180), y + rnd.randrange(20, 180)],
+            fill=(rnd.randrange(256), rnd.randrange(256), rnd.randrange(256)),
+        )
     buffer = io.BytesIO()
-    Image.new("RGB", (640, 480), (160, 120, 90)).save(buffer, format="JPEG")
+    image.save(buffer, format="JPEG", quality=quality)
     return buffer.getvalue()
 
 
@@ -160,3 +171,164 @@ def test_tonkinese_is_supported_by_breeder_intake(tmp_path):
         recorded_by="Howwid",
     )
     assert animal["breed_id"] == "tonkinese"
+
+
+def test_dashboard_reports_breeder_photographer_and_attribute_diversity(tmp_path):
+    contributor = create_contributor(
+        tmp_path,
+        display_name="Example Cattery",
+        breeder_reference="breeder-a",
+        contact_reference="cattery@example.test",
+        consent_reference="consent-2026-003",
+        consent_scope=["machine_learning"],
+        cattery_id="cattery-a",
+        recorded_by="Howwid",
+    )
+    first = register_animal(
+        tmp_path, breed_id="tonkinese", cattery_id="cattery-a",
+        identification_evidence="pedigree", animal_id="animal-1",
+        recorded_by="Howwid", coat_pattern="mink", age_class="adult",
+    )
+    second = register_animal(
+        tmp_path, breed_id="tonkinese", cattery_id="cattery-a",
+        identification_evidence="pedigree", animal_id="animal-2",
+        recorded_by="Howwid", coat_pattern="solid", age_class="kitten",
+    )
+    for seed, animal, photographer in ((1, first, "Alice"), (2, second, "Bob")):
+        record_contribution(
+            tmp_path, data=_jpeg(seed), original_filename=f"cat-{seed}.jpg",
+            photographer=photographer, contributor_id=contributor["contributor_id"],
+            animal_id=animal["animal_id"], cattery_id="cattery-a",
+            collection_date="2026-12-07", consent_reference="consent-2026-003",
+            recorded_by="Howwid",
+        )
+    dashboard = collection_dashboard(tmp_path, {"tonkinese": 30})
+    row = dashboard["per_breed"]["tonkinese"]
+    assert row["priority"] == 2
+    assert row["unique_individuals"] == 2
+    assert row["unique_breeders"] == 1
+    assert row["unique_photographers"] == 2
+    assert row["coat_patterns"] == {"mink": 1, "solid": 1}
+    assert row["age_classes"] == {"adult": 1, "kitten": 1}
+    assert row["images_per_individual"] == {"animal-1": 1, "animal-2": 1}
+
+
+def test_dashboard_reports_training_vs_independent_test_coverage(tmp_path):
+    train_root = tmp_path / "train"
+    test_root = tmp_path / "test"
+    for index in range(2):
+        image_id = f"{index + 1:064x}"
+        append_manifest(test_root / "manifest.jsonl", {
+            "id": image_id, "breed_id": "manx", "asset_type": "animal_photograph",
+            "sha256": image_id, "phash": f"{index + 1:016x}",
+            "split": "test_lockbox", "partition": "test",
+            "lockbox_protocol": "breed-v2-test-lockbox-2026-12-07",
+            "author": ("Alice" if index == 0 else "Bob") + " Author",
+            "title": f"File:manx {index}.jpg",
+            "file": f"images/{image_id}.jpg", "training_eligible": True,
+        })
+        append_review(
+            test_root / "reviews.jsonl", image_id, "manx", "Howwid", "approved",
+            asset_type="animal_photograph",
+        )
+    dashboard = collection_dashboard(train_root, {"manx": 30}, test_root=test_root)
+    row = dashboard["per_breed"]["manx"]
+    assert row["independent_test_images"] == 2
+    assert row["independent_test_groups"] == 2
+    assert row["independent_test_sufficient"] is False
+    assert row["independent_test_remaining_to_minimum"] == 3
+    assert row["independent_test_independent"] is True
+
+
+def test_ambiguous_breed_identification_blocks_contribution(tmp_path):
+    contributor = create_contributor(
+        tmp_path, display_name="Example", contact_reference="x@example.test",
+        consent_reference="consent-2026-004", consent_scope=["machine_learning"],
+        cattery_id="cattery-a", recorded_by="Howwid",
+    )
+    animal = register_animal(
+        tmp_path, breed_id="manx", cattery_id="cattery-a",
+        identification_evidence="unclear tail photo", animal_id="animal-ambiguous",
+        recorded_by="Howwid", breed_identification_status="ambiguous",
+    )
+    with pytest.raises(ValueError, match="ambiguous"):
+        record_contribution(
+            tmp_path, data=_jpeg(3), original_filename="ambiguous.jpg",
+            photographer="Example", contributor_id=contributor["contributor_id"],
+            animal_id=animal["animal_id"], cattery_id="cattery-a",
+            collection_date="2026-12-07", consent_reference="consent-2026-004",
+            recorded_by="Howwid",
+        )
+
+
+def test_ambiguous_breed_stays_ineligible_even_after_photo_approval(tmp_path):
+    image_id = "a" * 64
+    append_manifest(tmp_path / "manifest.jsonl", {
+        "id": image_id, "breed_id": "manx", "asset_type": "animal_photograph",
+        "breed_identification_status": "ambiguous", "sha256": image_id,
+        "split": "candidates", "file": "images/x.jpg", "training_eligible": False,
+    })
+    append_review(
+        tmp_path / "reviews.jsonl", image_id, "manx", "Howwid", "approved",
+        asset_type="animal_photograph",
+    )
+    sync_manifest(tmp_path)
+    row = load_manifest(tmp_path / "manifest.jsonl")[0]
+    assert row["review_status"] == "verified"
+    assert row["training_eligible"] is False
+    assert row["exclusion_reason"] == "ambiguous_breed_identification"
+
+
+def test_series_cap_limits_repeated_photos_of_one_individual(tmp_path, monkeypatch):
+    monkeypatch.setenv("BREEDER_MAX_IMAGES_PER_INDIVIDUAL", "1")
+    contributor = create_contributor(
+        tmp_path, display_name="Example", contact_reference="x@example.test",
+        consent_reference="consent-2026-005", consent_scope=["machine_learning"],
+        cattery_id="cattery-a", recorded_by="Howwid",
+    )
+    animal = register_animal(
+        tmp_path, breed_id="siamese", cattery_id="cattery-a",
+        identification_evidence="pedigree", animal_id="animal-series",
+        recorded_by="Howwid",
+    )
+    record_contribution(
+        tmp_path, data=_jpeg(4), original_filename="one.jpg", photographer="Example",
+        contributor_id=contributor["contributor_id"], animal_id=animal["animal_id"],
+        cattery_id="cattery-a", collection_date="2026-12-07",
+        consent_reference="consent-2026-005", recorded_by="Howwid",
+    )
+    with pytest.raises(ValueError, match="image cap"):
+        record_contribution(
+            tmp_path, data=_jpeg(5), original_filename="two.jpg", photographer="Example",
+            contributor_id=contributor["contributor_id"], animal_id=animal["animal_id"],
+            cattery_id="cattery-a", collection_date="2026-12-07",
+            consent_reference="consent-2026-005", recorded_by="Howwid",
+        )
+
+
+def test_near_duplicate_upload_is_rejected_even_with_new_hash(tmp_path):
+    contributor = create_contributor(
+        tmp_path, display_name="Example", contact_reference="x@example.test",
+        consent_reference="consent-2026-006", consent_scope=["machine_learning"],
+        cattery_id="cattery-a", recorded_by="Howwid",
+    )
+    animal = register_animal(
+        tmp_path, breed_id="norwegian-forest-cat", cattery_id="cattery-a",
+        identification_evidence="pedigree", animal_id="animal-dup",
+        recorded_by="Howwid",
+    )
+    record_contribution(
+        tmp_path, data=_jpeg(6, quality=90), original_filename="one.jpg",
+        photographer="Example", contributor_id=contributor["contributor_id"],
+        animal_id=animal["animal_id"], cattery_id="cattery-a",
+        collection_date="2026-12-07", consent_reference="consent-2026-006",
+        recorded_by="Howwid",
+    )
+    with pytest.raises(ValueError, match="near-duplicate"):
+        record_contribution(
+            tmp_path, data=_jpeg(6, quality=70), original_filename="one-again.jpg",
+            photographer="Example", contributor_id=contributor["contributor_id"],
+            animal_id=animal["animal_id"], cattery_id="cattery-a",
+            collection_date="2026-12-07", consent_reference="consent-2026-006",
+            recorded_by="Howwid",
+        )

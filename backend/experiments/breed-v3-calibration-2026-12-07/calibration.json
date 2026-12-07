@@ -1,0 +1,1356 @@
+{
+  "generated": "2026-12-07",
+  "experiment": "backend/experiments/breed-v2-comparison-2026-12-07",
+  "threshold_selection_split": "validation only",
+  "test_used_for_selection": false,
+  "classes": [
+    "manx",
+    "norwegian-forest-cat",
+    "siamese",
+    "siberian",
+    "tonkinese"
+  ],
+  "splits": {
+    "val": "backend/datasets/frozen/breed-v2-val-freeze-2026-12-07",
+    "test": "backend/datasets/frozen/breed-v2-test-freeze-2026-12-07"
+  },
+  "models": {
+    "fine_tuned_bioclip": {
+      "validation": {
+        "n": 57,
+        "top1_accuracy": 0.7193,
+        "ece": 0.1266,
+        "confidence_table": [
+          {
+            "low": 0.0,
+            "high": 0.2,
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.0,
+            "mean_margin": 0.0,
+            "gap": 0.0
+          },
+          {
+            "low": 0.2,
+            "high": 0.4,
+            "n": 5,
+            "correct": 1,
+            "accuracy": 0.2,
+            "mean_confidence": 0.3406,
+            "mean_margin": 0.0408,
+            "gap": -0.1406
+          },
+          {
+            "low": 0.4,
+            "high": 0.6,
+            "n": 14,
+            "correct": 8,
+            "accuracy": 0.5714,
+            "mean_confidence": 0.4855,
+            "mean_margin": 0.2059,
+            "gap": 0.0859
+          },
+          {
+            "low": 0.6,
+            "high": 0.8,
+            "n": 22,
+            "correct": 19,
+            "accuracy": 0.8636,
+            "mean_confidence": 0.6872,
+            "mean_margin": 0.5076,
+            "gap": 0.1764
+          },
+          {
+            "low": 0.8,
+            "high": 1.0,
+            "n": 16,
+            "correct": 13,
+            "accuracy": 0.8125,
+            "mean_confidence": 0.9017,
+            "mean_margin": 0.8491,
+            "gap": -0.0892
+          }
+        ],
+        "per_breed": {
+          "manx": {
+            "n": 8,
+            "correct": 6,
+            "accuracy": 0.75,
+            "mean_confidence": 0.588,
+            "mean_margin": 0.3473,
+            "overconfidence": -0.162,
+            "ece": 0.4394
+          },
+          "norwegian-forest-cat": {
+            "n": 12,
+            "correct": 7,
+            "accuracy": 0.5833,
+            "mean_confidence": 0.6014,
+            "mean_margin": 0.3887,
+            "overconfidence": 0.018,
+            "ece": 0.2888
+          },
+          "siamese": {
+            "n": 18,
+            "correct": 13,
+            "accuracy": 0.7222,
+            "mean_confidence": 0.6956,
+            "mean_margin": 0.5505,
+            "overconfidence": -0.0267,
+            "ece": 0.178
+          },
+          "siberian": {
+            "n": 9,
+            "correct": 8,
+            "accuracy": 0.8889,
+            "mean_confidence": 0.8058,
+            "mean_margin": 0.6632,
+            "overconfidence": -0.0831,
+            "ece": 0.083
+          },
+          "tonkinese": {
+            "n": 10,
+            "correct": 7,
+            "accuracy": 0.7,
+            "mean_confidence": 0.6354,
+            "mean_margin": 0.4518,
+            "overconfidence": -0.0646,
+            "ece": 0.2135
+          }
+        }
+      },
+      "test": {
+        "n": 35,
+        "top1_accuracy": 0.5143,
+        "ece": 0.1587,
+        "confidence_table": [
+          {
+            "low": 0.0,
+            "high": 0.2,
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.0,
+            "mean_margin": 0.0,
+            "gap": 0.0
+          },
+          {
+            "low": 0.2,
+            "high": 0.4,
+            "n": 5,
+            "correct": 2,
+            "accuracy": 0.4,
+            "mean_confidence": 0.3517,
+            "mean_margin": 0.0561,
+            "gap": 0.0483
+          },
+          {
+            "low": 0.4,
+            "high": 0.6,
+            "n": 9,
+            "correct": 4,
+            "accuracy": 0.4444,
+            "mean_confidence": 0.5097,
+            "mean_margin": 0.262,
+            "gap": -0.0653
+          },
+          {
+            "low": 0.6,
+            "high": 0.8,
+            "n": 12,
+            "correct": 7,
+            "accuracy": 0.5833,
+            "mean_confidence": 0.6934,
+            "mean_margin": 0.4984,
+            "gap": -0.1101
+          },
+          {
+            "low": 0.8,
+            "high": 1.0,
+            "n": 9,
+            "correct": 5,
+            "accuracy": 0.5556,
+            "mean_confidence": 0.934,
+            "mean_margin": 0.898,
+            "gap": -0.3784
+          }
+        ],
+        "per_breed": {
+          "manx": {
+            "n": 2,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.5041,
+            "mean_margin": 0.2671,
+            "overconfidence": 0.5041,
+            "ece": 0.5041
+          },
+          "norwegian-forest-cat": {
+            "n": 11,
+            "correct": 4,
+            "accuracy": 0.3636,
+            "mean_confidence": 0.6812,
+            "mean_margin": 0.5097,
+            "overconfidence": 0.3176,
+            "ece": 0.3712
+          },
+          "siamese": {
+            "n": 12,
+            "correct": 7,
+            "accuracy": 0.5833,
+            "mean_confidence": 0.6197,
+            "mean_margin": 0.429,
+            "overconfidence": 0.0363,
+            "ece": 0.0551
+          },
+          "siberian": {
+            "n": 7,
+            "correct": 6,
+            "accuracy": 0.8571,
+            "mean_confidence": 0.7285,
+            "mean_margin": 0.5705,
+            "overconfidence": -0.1286,
+            "ece": 0.155
+          },
+          "tonkinese": {
+            "n": 3,
+            "correct": 1,
+            "accuracy": 0.3333,
+            "mean_confidence": 0.6786,
+            "mean_margin": 0.4728,
+            "overconfidence": 0.3453,
+            "ece": 0.3453
+          }
+        }
+      },
+      "confidence_ks": 0.095238,
+      "mean_confidence_validation": 0.6675,
+      "mean_confidence_test": 0.6592,
+      "test_used_for_selection": false,
+      "calibration": {
+        "global": {
+          "confidence": 0.651175,
+          "margin": 0.010935,
+          "precision_target_met": true,
+          "min_precision": 0.9,
+          "min_asserted": 1
+        },
+        "per_breed": {
+          "manx": {
+            "confidence": 0.45793,
+            "margin": 0.165895,
+            "source": "per_breed",
+            "candidate_records": 8,
+            "validation_asserted": 5,
+            "validation_correct": 5,
+            "validation_precision": 1.0,
+            "thin_support": false
+          },
+          "norwegian-forest-cat": {
+            "confidence": 0.651175,
+            "margin": 0.010935,
+            "source": "global_fallback",
+            "candidate_records": 11
+          },
+          "siamese": {
+            "confidence": 0.356975,
+            "margin": 0.310396,
+            "source": "per_breed",
+            "candidate_records": 16,
+            "validation_asserted": 14,
+            "validation_correct": 13,
+            "validation_precision": 0.9286,
+            "thin_support": false
+          },
+          "siberian": {
+            "confidence": 0.651175,
+            "margin": 0.010935,
+            "source": "global_fallback",
+            "candidate_records": 13
+          },
+          "tonkinese": {
+            "confidence": 0.636663,
+            "margin": 0.117355,
+            "source": "per_breed",
+            "candidate_records": 9,
+            "validation_asserted": 5,
+            "validation_correct": 5,
+            "validation_precision": 1.0,
+            "thin_support": false
+          }
+        }
+      },
+      "validation_calibrated": {
+        "accuracy": 0.5789,
+        "macro_f1": 0.6802,
+        "asserted": 37,
+        "asserted_correct": 33,
+        "coverage": 0.6491,
+        "asserted_precision": 0.8919,
+        "by_source": {
+          "openverse": {
+            "n": 5,
+            "top1_correct": 4,
+            "top1_accuracy": 0.8,
+            "mean_confidence": 0.6073
+          },
+          "wikimedia-commons": {
+            "n": 52,
+            "top1_correct": 37,
+            "top1_accuracy": 0.7115,
+            "mean_confidence": 0.6733
+          }
+        }
+      },
+      "test_calibrated": {
+        "accuracy": 0.3429,
+        "macro_f1": 0.3435,
+        "asserted": 21,
+        "asserted_correct": 12,
+        "coverage": 0.6,
+        "asserted_precision": 0.5714,
+        "by_source": {
+          "openverse": {
+            "n": 16,
+            "top1_correct": 4,
+            "top1_accuracy": 0.25,
+            "mean_confidence": 0.6319
+          },
+          "wikimedia-commons": {
+            "n": 19,
+            "top1_correct": 14,
+            "top1_accuracy": 0.7368,
+            "mean_confidence": 0.6822
+          }
+        },
+        "per_label": {
+          "manx": {
+            "support": 2,
+            "predicted": 1,
+            "true_positive": 0,
+            "false_positive": 1,
+            "false_negative": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "norwegian-forest-cat": {
+            "support": 11,
+            "predicted": 3,
+            "true_positive": 2,
+            "false_positive": 1,
+            "false_negative": 9,
+            "precision": 0.6667,
+            "recall": 0.1818,
+            "f1": 0.2857
+          },
+          "siamese": {
+            "support": 12,
+            "predicted": 7,
+            "true_positive": 6,
+            "false_positive": 1,
+            "false_negative": 6,
+            "precision": 0.8571,
+            "recall": 0.5,
+            "f1": 0.6316
+          },
+          "siberian": {
+            "support": 7,
+            "predicted": 8,
+            "true_positive": 3,
+            "false_positive": 5,
+            "false_negative": 4,
+            "precision": 0.375,
+            "recall": 0.4286,
+            "f1": 0.4
+          },
+          "tonkinese": {
+            "support": 3,
+            "predicted": 2,
+            "true_positive": 1,
+            "false_positive": 1,
+            "false_negative": 2,
+            "precision": 0.5,
+            "recall": 0.3333,
+            "f1": 0.4
+          }
+        }
+      },
+      "precision_transfer": {
+        "validation": 0.8919,
+        "test": 0.5714,
+        "drop": 0.3205
+      }
+    },
+    "frozen_bioclip_head": {
+      "validation": {
+        "n": 57,
+        "top1_accuracy": 0.614,
+        "ece": 0.2955,
+        "confidence_table": [
+          {
+            "low": 0.0,
+            "high": 0.2,
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.0,
+            "mean_margin": 0.0,
+            "gap": 0.0
+          },
+          {
+            "low": 0.2,
+            "high": 0.4,
+            "n": 47,
+            "correct": 26,
+            "accuracy": 0.5532,
+            "mean_confidence": 0.2933,
+            "mean_margin": 0.0616,
+            "gap": 0.2599
+          },
+          {
+            "low": 0.4,
+            "high": 0.6,
+            "n": 10,
+            "correct": 9,
+            "accuracy": 0.9,
+            "mean_confidence": 0.4373,
+            "mean_margin": 0.2196,
+            "gap": 0.4627
+          },
+          {
+            "low": 0.6,
+            "high": 0.8,
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.0,
+            "mean_margin": 0.0,
+            "gap": 0.0
+          },
+          {
+            "low": 0.8,
+            "high": 1.0,
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.0,
+            "mean_margin": 0.0,
+            "gap": 0.0
+          }
+        ],
+        "per_breed": {
+          "manx": {
+            "n": 8,
+            "correct": 6,
+            "accuracy": 0.75,
+            "mean_confidence": 0.2817,
+            "mean_margin": 0.048,
+            "overconfidence": -0.4683,
+            "ece": 0.4683
+          },
+          "norwegian-forest-cat": {
+            "n": 12,
+            "correct": 4,
+            "accuracy": 0.3333,
+            "mean_confidence": 0.2973,
+            "mean_margin": 0.0564,
+            "overconfidence": -0.036,
+            "ece": 0.1094
+          },
+          "siamese": {
+            "n": 18,
+            "correct": 11,
+            "accuracy": 0.6111,
+            "mean_confidence": 0.3369,
+            "mean_margin": 0.1161,
+            "overconfidence": -0.2742,
+            "ece": 0.2742
+          },
+          "siberian": {
+            "n": 9,
+            "correct": 9,
+            "accuracy": 1.0,
+            "mean_confidence": 0.3635,
+            "mean_margin": 0.1368,
+            "overconfidence": -0.6365,
+            "ece": 0.6365
+          },
+          "tonkinese": {
+            "n": 10,
+            "correct": 5,
+            "accuracy": 0.5,
+            "mean_confidence": 0.2998,
+            "mean_margin": 0.0711,
+            "overconfidence": -0.2002,
+            "ece": 0.2002
+          }
+        }
+      },
+      "test": {
+        "n": 35,
+        "top1_accuracy": 0.5143,
+        "ece": 0.1944,
+        "confidence_table": [
+          {
+            "low": 0.0,
+            "high": 0.2,
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.0,
+            "mean_margin": 0.0,
+            "gap": 0.0
+          },
+          {
+            "low": 0.2,
+            "high": 0.4,
+            "n": 29,
+            "correct": 14,
+            "accuracy": 0.4828,
+            "mean_confidence": 0.2894,
+            "mean_margin": 0.056,
+            "gap": 0.1933
+          },
+          {
+            "low": 0.4,
+            "high": 0.6,
+            "n": 6,
+            "correct": 4,
+            "accuracy": 0.6667,
+            "mean_confidence": 0.4667,
+            "mean_margin": 0.2606,
+            "gap": 0.2
+          },
+          {
+            "low": 0.6,
+            "high": 0.8,
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.0,
+            "mean_margin": 0.0,
+            "gap": 0.0
+          },
+          {
+            "low": 0.8,
+            "high": 1.0,
+            "n": 0,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.0,
+            "mean_margin": 0.0,
+            "gap": 0.0
+          }
+        ],
+        "per_breed": {
+          "manx": {
+            "n": 2,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.2697,
+            "mean_margin": 0.041,
+            "overconfidence": 0.2697,
+            "ece": 0.2697
+          },
+          "norwegian-forest-cat": {
+            "n": 11,
+            "correct": 3,
+            "accuracy": 0.2727,
+            "mean_confidence": 0.3156,
+            "mean_margin": 0.0905,
+            "overconfidence": 0.0429,
+            "ece": 0.1101
+          },
+          "siamese": {
+            "n": 12,
+            "correct": 10,
+            "accuracy": 0.8333,
+            "mean_confidence": 0.3384,
+            "mean_margin": 0.1141,
+            "overconfidence": -0.4949,
+            "ece": 0.4949
+          },
+          "siberian": {
+            "n": 7,
+            "correct": 4,
+            "accuracy": 0.5714,
+            "mean_confidence": 0.3143,
+            "mean_margin": 0.0716,
+            "overconfidence": -0.2571,
+            "ece": 0.2571
+          },
+          "tonkinese": {
+            "n": 3,
+            "correct": 1,
+            "accuracy": 0.3333,
+            "mean_confidence": 0.3071,
+            "mean_margin": 0.0793,
+            "overconfidence": -0.0262,
+            "ece": 0.0262
+          }
+        }
+      },
+      "confidence_ks": 0.130326,
+      "mean_confidence_validation": 0.3185,
+      "mean_confidence_test": 0.3198,
+      "test_used_for_selection": false,
+      "calibration": {
+        "global": {
+          "confidence": 0.297908,
+          "margin": 0.072593,
+          "precision_target_met": true,
+          "min_precision": 0.9,
+          "min_asserted": 1
+        },
+        "per_breed": {
+          "manx": {
+            "confidence": 0.296364,
+            "margin": 0.026209,
+            "source": "per_breed",
+            "candidate_records": 12,
+            "validation_asserted": 3,
+            "validation_correct": 3,
+            "validation_precision": 1.0,
+            "thin_support": true
+          },
+          "norwegian-forest-cat": {
+            "confidence": 0.297908,
+            "margin": 0.072593,
+            "source": "global_fallback",
+            "candidate_records": 9
+          },
+          "siamese": {
+            "confidence": 0.281508,
+            "margin": 0.089498,
+            "source": "per_breed",
+            "candidate_records": 14,
+            "validation_asserted": 11,
+            "validation_correct": 11,
+            "validation_precision": 1.0,
+            "thin_support": false
+          },
+          "siberian": {
+            "confidence": 0.297908,
+            "margin": 0.072593,
+            "source": "global_fallback",
+            "candidate_records": 12
+          },
+          "tonkinese": {
+            "confidence": 0.22705,
+            "margin": 0.043508,
+            "source": "per_breed",
+            "candidate_records": 10,
+            "validation_asserted": 5,
+            "validation_correct": 5,
+            "validation_precision": 1.0,
+            "thin_support": false
+          }
+        }
+      },
+      "validation_calibrated": {
+        "accuracy": 0.4561,
+        "macro_f1": 0.5497,
+        "asserted": 28,
+        "asserted_correct": 26,
+        "coverage": 0.4912,
+        "asserted_precision": 0.9286,
+        "by_source": {
+          "openverse": {
+            "n": 5,
+            "top1_correct": 2,
+            "top1_accuracy": 0.4,
+            "mean_confidence": 0.2805
+          },
+          "wikimedia-commons": {
+            "n": 52,
+            "top1_correct": 33,
+            "top1_accuracy": 0.6346,
+            "mean_confidence": 0.3222
+          }
+        }
+      },
+      "test_calibrated": {
+        "accuracy": 0.2286,
+        "macro_f1": 0.2726,
+        "asserted": 13,
+        "asserted_correct": 8,
+        "coverage": 0.3714,
+        "asserted_precision": 0.6154,
+        "by_source": {
+          "openverse": {
+            "n": 16,
+            "top1_correct": 5,
+            "top1_accuracy": 0.3125,
+            "mean_confidence": 0.3138
+          },
+          "wikimedia-commons": {
+            "n": 19,
+            "top1_correct": 13,
+            "top1_accuracy": 0.6842,
+            "mean_confidence": 0.3249
+          }
+        },
+        "per_label": {
+          "manx": {
+            "support": 2,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "norwegian-forest-cat": {
+            "support": 11,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 11,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "siamese": {
+            "support": 12,
+            "predicted": 6,
+            "true_positive": 5,
+            "false_positive": 1,
+            "false_negative": 7,
+            "precision": 0.8333,
+            "recall": 0.4167,
+            "f1": 0.5556
+          },
+          "siberian": {
+            "support": 7,
+            "predicted": 6,
+            "true_positive": 2,
+            "false_positive": 4,
+            "false_negative": 5,
+            "precision": 0.3333,
+            "recall": 0.2857,
+            "f1": 0.3077
+          },
+          "tonkinese": {
+            "support": 3,
+            "predicted": 1,
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": 1.0,
+            "recall": 0.3333,
+            "f1": 0.5
+          }
+        }
+      },
+      "precision_transfer": {
+        "validation": 0.9286,
+        "test": 0.6154,
+        "drop": 0.3132
+      }
+    },
+    "shipped_classifier": {
+      "validation": {
+        "n": 57,
+        "top1_accuracy": 0.3333,
+        "ece": 0.2208,
+        "confidence_table": [
+          {
+            "low": 0.0,
+            "high": 0.2,
+            "n": 10,
+            "correct": 2,
+            "accuracy": 0.2,
+            "mean_confidence": 0.1286,
+            "mean_margin": 0.0428,
+            "gap": 0.0714
+          },
+          {
+            "low": 0.2,
+            "high": 0.4,
+            "n": 16,
+            "correct": 7,
+            "accuracy": 0.4375,
+            "mean_confidence": 0.2773,
+            "mean_margin": 0.1499,
+            "gap": 0.1602
+          },
+          {
+            "low": 0.4,
+            "high": 0.6,
+            "n": 16,
+            "correct": 4,
+            "accuracy": 0.25,
+            "mean_confidence": 0.4959,
+            "mean_margin": 0.3075,
+            "gap": -0.2459
+          },
+          {
+            "low": 0.6,
+            "high": 0.8,
+            "n": 10,
+            "correct": 4,
+            "accuracy": 0.4,
+            "mean_confidence": 0.6892,
+            "mean_margin": 0.6266,
+            "gap": -0.2892
+          },
+          {
+            "low": 0.8,
+            "high": 1.0,
+            "n": 5,
+            "correct": 2,
+            "accuracy": 0.4,
+            "mean_confidence": 0.896,
+            "mean_margin": 0.8809,
+            "gap": -0.496
+          }
+        ],
+        "per_breed": {
+          "manx": {
+            "n": 8,
+            "correct": 4,
+            "accuracy": 0.5,
+            "mean_confidence": 0.2187,
+            "mean_margin": 0.1263,
+            "overconfidence": -0.2813,
+            "ece": 0.2813
+          },
+          "norwegian-forest-cat": {
+            "n": 12,
+            "correct": 4,
+            "accuracy": 0.3333,
+            "mean_confidence": 0.4475,
+            "mean_margin": 0.3162,
+            "overconfidence": 0.1142,
+            "ece": 0.3036
+          },
+          "siamese": {
+            "n": 18,
+            "correct": 9,
+            "accuracy": 0.5,
+            "mean_confidence": 0.4986,
+            "mean_margin": 0.4144,
+            "overconfidence": -0.0014,
+            "ece": 0.2178
+          },
+          "siberian": {
+            "n": 9,
+            "correct": 1,
+            "accuracy": 0.1111,
+            "mean_confidence": 0.4728,
+            "mean_margin": 0.3396,
+            "overconfidence": 0.3617,
+            "ece": 0.3617
+          },
+          "tonkinese": {
+            "n": 10,
+            "correct": 1,
+            "accuracy": 0.1,
+            "mean_confidence": 0.4679,
+            "mean_margin": 0.3096,
+            "overconfidence": 0.3679,
+            "ece": 0.3679
+          }
+        }
+      },
+      "test": {
+        "n": 35,
+        "top1_accuracy": 0.4571,
+        "ece": 0.2276,
+        "confidence_table": [
+          {
+            "low": 0.0,
+            "high": 0.2,
+            "n": 5,
+            "correct": 2,
+            "accuracy": 0.4,
+            "mean_confidence": 0.0705,
+            "mean_margin": 0.0148,
+            "gap": 0.3295
+          },
+          {
+            "low": 0.2,
+            "high": 0.4,
+            "n": 5,
+            "correct": 3,
+            "accuracy": 0.6,
+            "mean_confidence": 0.3293,
+            "mean_margin": 0.1626,
+            "gap": 0.2707
+          },
+          {
+            "low": 0.4,
+            "high": 0.6,
+            "n": 13,
+            "correct": 4,
+            "accuracy": 0.3077,
+            "mean_confidence": 0.4757,
+            "mean_margin": 0.3127,
+            "gap": -0.168
+          },
+          {
+            "low": 0.6,
+            "high": 0.8,
+            "n": 5,
+            "correct": 1,
+            "accuracy": 0.2,
+            "mean_confidence": 0.743,
+            "mean_margin": 0.6945,
+            "gap": -0.543
+          },
+          {
+            "low": 0.8,
+            "high": 1.0,
+            "n": 7,
+            "correct": 6,
+            "accuracy": 0.8571,
+            "mean_confidence": 0.8663,
+            "mean_margin": 0.8507,
+            "gap": -0.0092
+          }
+        ],
+        "per_breed": {
+          "manx": {
+            "n": 2,
+            "correct": 1,
+            "accuracy": 0.5,
+            "mean_confidence": 0.4177,
+            "mean_margin": 0.3559,
+            "overconfidence": -0.0823,
+            "ece": 0.8809
+          },
+          "norwegian-forest-cat": {
+            "n": 11,
+            "correct": 3,
+            "accuracy": 0.2727,
+            "mean_confidence": 0.4814,
+            "mean_margin": 0.3679,
+            "overconfidence": 0.2087,
+            "ece": 0.501
+          },
+          "siamese": {
+            "n": 12,
+            "correct": 11,
+            "accuracy": 0.9167,
+            "mean_confidence": 0.6639,
+            "mean_margin": 0.616,
+            "overconfidence": -0.2528,
+            "ece": 0.2528
+          },
+          "siberian": {
+            "n": 7,
+            "correct": 1,
+            "accuracy": 0.1429,
+            "mean_confidence": 0.3769,
+            "mean_margin": 0.2324,
+            "overconfidence": 0.234,
+            "ece": 0.3523
+          },
+          "tonkinese": {
+            "n": 3,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.4086,
+            "mean_margin": 0.2004,
+            "overconfidence": 0.4086,
+            "ece": 0.4086
+          }
+        }
+      },
+      "confidence_ks": 0.23208,
+      "mean_confidence_validation": 0.4391,
+      "mean_confidence_test": 0.5132,
+      "test_used_for_selection": false,
+      "calibration": {
+        "global": {
+          "confidence": 0.142732,
+          "margin": 0.010578,
+          "precision_target_met": false,
+          "min_precision": 0.9,
+          "min_asserted": 1
+        },
+        "per_breed": {
+          "manx": {
+            "confidence": 0.12727,
+            "margin": 0.090352,
+            "source": "per_breed",
+            "candidate_records": 6,
+            "validation_asserted": 4,
+            "validation_correct": 4,
+            "validation_precision": 1.0,
+            "thin_support": true
+          },
+          "norwegian-forest-cat": {
+            "confidence": 0.053375,
+            "margin": 0.144281,
+            "source": "per_breed",
+            "candidate_records": 5,
+            "validation_asserted": 4,
+            "validation_correct": 4,
+            "validation_precision": 1.0,
+            "thin_support": true
+          },
+          "siamese": {
+            "confidence": 0.142732,
+            "margin": 0.010578,
+            "source": "global_fallback",
+            "candidate_records": 15
+          },
+          "siberian": {
+            "confidence": 0.142732,
+            "margin": 0.010578,
+            "source": "global_fallback",
+            "candidate_records": 1
+          },
+          "tonkinese": {
+            "confidence": 0.142732,
+            "margin": 0.010578,
+            "source": "global_fallback",
+            "candidate_records": 2
+          }
+        }
+      },
+      "validation_calibrated": {
+        "accuracy": 0.3333,
+        "macro_f1": 0.4158,
+        "asserted": 51,
+        "asserted_correct": 19,
+        "coverage": 0.8947,
+        "asserted_precision": 0.3725,
+        "by_source": {
+          "openverse": {
+            "n": 5,
+            "top1_correct": 2,
+            "top1_accuracy": 0.4,
+            "mean_confidence": 0.3771
+          },
+          "wikimedia-commons": {
+            "n": 52,
+            "top1_correct": 17,
+            "top1_accuracy": 0.3269,
+            "mean_confidence": 0.4451
+          }
+        }
+      },
+      "test_calibrated": {
+        "accuracy": 0.4,
+        "macro_f1": 0.2793,
+        "asserted": 30,
+        "asserted_correct": 14,
+        "coverage": 0.8571,
+        "asserted_precision": 0.4667,
+        "by_source": {
+          "openverse": {
+            "n": 16,
+            "top1_correct": 6,
+            "top1_accuracy": 0.375,
+            "mean_confidence": 0.4638
+          },
+          "wikimedia-commons": {
+            "n": 19,
+            "top1_correct": 10,
+            "top1_accuracy": 0.5263,
+            "mean_confidence": 0.5548
+          }
+        },
+        "per_label": {
+          "manx": {
+            "support": 2,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "norwegian-forest-cat": {
+            "support": 11,
+            "predicted": 4,
+            "true_positive": 2,
+            "false_positive": 2,
+            "false_negative": 9,
+            "precision": 0.5,
+            "recall": 0.1818,
+            "f1": 0.2667
+          },
+          "siamese": {
+            "support": 12,
+            "predicted": 13,
+            "true_positive": 11,
+            "false_positive": 2,
+            "false_negative": 1,
+            "precision": 0.8462,
+            "recall": 0.9167,
+            "f1": 0.88
+          },
+          "siberian": {
+            "support": 7,
+            "predicted": 1,
+            "true_positive": 1,
+            "false_positive": 0,
+            "false_negative": 6,
+            "precision": 1.0,
+            "recall": 0.1429,
+            "f1": 0.25
+          },
+          "tonkinese": {
+            "support": 3,
+            "predicted": 0,
+            "true_positive": 0,
+            "false_positive": 0,
+            "false_negative": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "precision_transfer": {
+        "validation": 0.3725,
+        "test": 0.4667,
+        "drop": -0.0942
+      }
+    }
+  },
+  "source_shift": {
+    "validation": {
+      "images": 57,
+      "sources": {
+        "wikimedia": 5,
+        "wikimedia-commons": 52
+      },
+      "source_shares": {
+        "wikimedia": 0.08771929824561403,
+        "wikimedia-commons": 0.9122807017543859
+      },
+      "unique_author_groups": 43,
+      "largest_author_group": 4,
+      "largest_author_group_share": 0.0702,
+      "unique_catteries": 0,
+      "breed_counts": {
+        "manx": 8,
+        "norwegian-forest-cat": 12,
+        "siamese": 18,
+        "siberian": 9,
+        "tonkinese": 10
+      }
+    },
+    "test": {
+      "images": 35,
+      "sources": {
+        "flickr": 10,
+        "wikimedia": 6,
+        "wikimedia-commons": 19
+      },
+      "source_shares": {
+        "flickr": 0.2857142857142857,
+        "wikimedia": 0.17142857142857143,
+        "wikimedia-commons": 0.5428571428571428
+      },
+      "unique_author_groups": 34,
+      "largest_author_group": 1,
+      "largest_author_group_share": 0.0286,
+      "unique_catteries": 0,
+      "breed_counts": {
+        "manx": 2,
+        "norwegian-forest-cat": 11,
+        "siamese": 12,
+        "siberian": 7,
+        "tonkinese": 3
+      }
+    },
+    "source_js_divergence": 0.186986,
+    "breed_js_divergence": 0.034036,
+    "per_breed": {
+      "manx": {
+        "validation": {
+          "images": 8,
+          "sources": {
+            "wikimedia": 1,
+            "wikimedia-commons": 7
+          },
+          "source_shares": {
+            "wikimedia": 0.125,
+            "wikimedia-commons": 0.875
+          },
+          "unique_author_groups": 6,
+          "largest_author_group": 2,
+          "largest_author_group_share": 0.25,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "manx": 8
+          }
+        },
+        "test": {
+          "images": 2,
+          "sources": {
+            "flickr": 2
+          },
+          "source_shares": {
+            "flickr": 1.0
+          },
+          "unique_author_groups": 2,
+          "largest_author_group": 1,
+          "largest_author_group_share": 0.5,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "manx": 2
+          }
+        },
+        "source_js_divergence": 1.0
+      },
+      "norwegian-forest-cat": {
+        "validation": {
+          "images": 12,
+          "sources": {
+            "wikimedia": 4,
+            "wikimedia-commons": 8
+          },
+          "source_shares": {
+            "wikimedia": 0.3333333333333333,
+            "wikimedia-commons": 0.6666666666666666
+          },
+          "unique_author_groups": 9,
+          "largest_author_group": 4,
+          "largest_author_group_share": 0.3333,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "norwegian-forest-cat": 12
+          }
+        },
+        "test": {
+          "images": 11,
+          "sources": {
+            "flickr": 5,
+            "wikimedia": 6
+          },
+          "source_shares": {
+            "flickr": 0.45454545454545453,
+            "wikimedia": 0.5454545454545454
+          },
+          "unique_author_groups": 11,
+          "largest_author_group": 1,
+          "largest_author_group_share": 0.0909,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "norwegian-forest-cat": 11
+          }
+        },
+        "source_js_divergence": 0.579257
+      },
+      "siamese": {
+        "validation": {
+          "images": 18,
+          "sources": {
+            "wikimedia-commons": 18
+          },
+          "source_shares": {
+            "wikimedia-commons": 1.0
+          },
+          "unique_author_groups": 14,
+          "largest_author_group": 3,
+          "largest_author_group_share": 0.1667,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "siamese": 18
+          }
+        },
+        "test": {
+          "images": 12,
+          "sources": {
+            "flickr": 2,
+            "wikimedia-commons": 10
+          },
+          "source_shares": {
+            "flickr": 0.16666666666666666,
+            "wikimedia-commons": 0.8333333333333334
+          },
+          "unique_author_groups": 11,
+          "largest_author_group": 1,
+          "largest_author_group_share": 0.0833,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "siamese": 12
+          }
+        },
+        "source_js_divergence": 0.088806
+      },
+      "siberian": {
+        "validation": {
+          "images": 9,
+          "sources": {
+            "wikimedia-commons": 9
+          },
+          "source_shares": {
+            "wikimedia-commons": 1.0
+          },
+          "unique_author_groups": 8,
+          "largest_author_group": 2,
+          "largest_author_group_share": 0.2222,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "siberian": 9
+          }
+        },
+        "test": {
+          "images": 7,
+          "sources": {
+            "wikimedia-commons": 7
+          },
+          "source_shares": {
+            "wikimedia-commons": 1.0
+          },
+          "unique_author_groups": 7,
+          "largest_author_group": 1,
+          "largest_author_group_share": 0.1429,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "siberian": 7
+          }
+        },
+        "source_js_divergence": 0.0
+      },
+      "tonkinese": {
+        "validation": {
+          "images": 10,
+          "sources": {
+            "wikimedia-commons": 10
+          },
+          "source_shares": {
+            "wikimedia-commons": 1.0
+          },
+          "unique_author_groups": 6,
+          "largest_author_group": 4,
+          "largest_author_group_share": 0.4,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "tonkinese": 10
+          }
+        },
+        "test": {
+          "images": 3,
+          "sources": {
+            "flickr": 1,
+            "wikimedia-commons": 2
+          },
+          "source_shares": {
+            "flickr": 0.3333333333333333,
+            "wikimedia-commons": 0.6666666666666666
+          },
+          "unique_author_groups": 3,
+          "largest_author_group": 1,
+          "largest_author_group_share": 0.3333,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "tonkinese": 3
+          }
+        },
+        "source_js_divergence": 0.190875
+      }
+    }
+  }
+}

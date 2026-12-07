@@ -1,0 +1,827 @@
+{
+  "breeds": [
+    "manx",
+    "norwegian-forest-cat",
+    "siamese",
+    "siberian",
+    "tonkinese"
+  ],
+  "splits": {
+    "train": 242,
+    "validation": 57,
+    "test": 35
+  },
+  "test_coverage": {
+    "minimum_groups_per_breed": 5,
+    "target_groups_per_breed": 10,
+    "breeds_below_minimum": [
+      "manx",
+      "tonkinese"
+    ],
+    "breeds_below_target": [
+      "manx",
+      "siberian",
+      "tonkinese"
+    ],
+    "all_independent": true,
+    "per_breed": {
+      "manx": {
+        "breed_id": "manx",
+        "test_images": 2,
+        "test_author_groups": 2,
+        "test_specimen_groups": 2,
+        "training_images": 40,
+        "training_author_groups": 20,
+        "minimum_groups": 5,
+        "target_groups": 10,
+        "sufficient": false,
+        "status": "insufficient",
+        "remaining_to_minimum": 3,
+        "remaining_to_target": 8,
+        "independent": true,
+        "overlaps": {
+          "id": [],
+          "sha256": [],
+          "title": [],
+          "author": [],
+          "individual_id": [],
+          "cattery_id": [],
+          "near_duplicate": []
+        }
+      },
+      "norwegian-forest-cat": {
+        "breed_id": "norwegian-forest-cat",
+        "test_images": 11,
+        "test_author_groups": 11,
+        "test_specimen_groups": 11,
+        "training_images": 65,
+        "training_author_groups": 17,
+        "minimum_groups": 5,
+        "target_groups": 10,
+        "sufficient": true,
+        "status": "target_met",
+        "remaining_to_minimum": 0,
+        "remaining_to_target": 0,
+        "independent": true,
+        "overlaps": {
+          "id": [],
+          "sha256": [],
+          "title": [],
+          "author": [],
+          "individual_id": [],
+          "cattery_id": [],
+          "near_duplicate": []
+        }
+      },
+      "siamese": {
+        "breed_id": "siamese",
+        "test_images": 12,
+        "test_author_groups": 11,
+        "test_specimen_groups": 12,
+        "training_images": 96,
+        "training_author_groups": 44,
+        "minimum_groups": 5,
+        "target_groups": 10,
+        "sufficient": true,
+        "status": "target_met",
+        "remaining_to_minimum": 0,
+        "remaining_to_target": 0,
+        "independent": true,
+        "overlaps": {
+          "id": [],
+          "sha256": [],
+          "title": [],
+          "author": [],
+          "individual_id": [],
+          "cattery_id": [],
+          "near_duplicate": []
+        }
+      },
+      "siberian": {
+        "breed_id": "siberian",
+        "test_images": 7,
+        "test_author_groups": 7,
+        "test_specimen_groups": 7,
+        "training_images": 43,
+        "training_author_groups": 15,
+        "minimum_groups": 5,
+        "target_groups": 10,
+        "sufficient": true,
+        "status": "provisional",
+        "remaining_to_minimum": 0,
+        "remaining_to_target": 3,
+        "independent": true,
+        "overlaps": {
+          "id": [],
+          "sha256": [],
+          "title": [],
+          "author": [],
+          "individual_id": [],
+          "cattery_id": [],
+          "near_duplicate": []
+        }
+      },
+      "tonkinese": {
+        "breed_id": "tonkinese",
+        "test_images": 3,
+        "test_author_groups": 3,
+        "test_specimen_groups": 3,
+        "training_images": 55,
+        "training_author_groups": 14,
+        "minimum_groups": 5,
+        "target_groups": 10,
+        "sufficient": false,
+        "status": "insufficient",
+        "remaining_to_minimum": 2,
+        "remaining_to_target": 7,
+        "independent": true,
+        "overlaps": {
+          "id": [],
+          "sha256": [],
+          "title": [],
+          "author": [],
+          "individual_id": [],
+          "cattery_id": [],
+          "near_duplicate": []
+        }
+      }
+    }
+  },
+  "source_shift": {
+    "validation": {
+      "images": 57,
+      "sources": {
+        "wikimedia": 5,
+        "wikimedia-commons": 52
+      },
+      "source_shares": {
+        "wikimedia": 0.08771929824561403,
+        "wikimedia-commons": 0.9122807017543859
+      },
+      "unique_author_groups": 43,
+      "largest_author_group": 4,
+      "largest_author_group_share": 0.0702,
+      "unique_catteries": 0,
+      "breed_counts": {
+        "manx": 8,
+        "norwegian-forest-cat": 12,
+        "siamese": 18,
+        "siberian": 9,
+        "tonkinese": 10
+      }
+    },
+    "test": {
+      "images": 35,
+      "sources": {
+        "flickr": 10,
+        "wikimedia": 6,
+        "wikimedia-commons": 19
+      },
+      "source_shares": {
+        "flickr": 0.2857142857142857,
+        "wikimedia": 0.17142857142857143,
+        "wikimedia-commons": 0.5428571428571428
+      },
+      "unique_author_groups": 34,
+      "largest_author_group": 1,
+      "largest_author_group_share": 0.0286,
+      "unique_catteries": 0,
+      "breed_counts": {
+        "manx": 2,
+        "norwegian-forest-cat": 11,
+        "siamese": 12,
+        "siberian": 7,
+        "tonkinese": 3
+      }
+    },
+    "source_js_divergence": 0.186986,
+    "breed_js_divergence": 0.034036,
+    "per_breed": {
+      "manx": {
+        "validation": {
+          "images": 8,
+          "sources": {
+            "wikimedia": 1,
+            "wikimedia-commons": 7
+          },
+          "source_shares": {
+            "wikimedia": 0.125,
+            "wikimedia-commons": 0.875
+          },
+          "unique_author_groups": 6,
+          "largest_author_group": 2,
+          "largest_author_group_share": 0.25,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "manx": 8
+          }
+        },
+        "test": {
+          "images": 2,
+          "sources": {
+            "flickr": 2
+          },
+          "source_shares": {
+            "flickr": 1.0
+          },
+          "unique_author_groups": 2,
+          "largest_author_group": 1,
+          "largest_author_group_share": 0.5,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "manx": 2
+          }
+        },
+        "source_js_divergence": 1.0
+      },
+      "norwegian-forest-cat": {
+        "validation": {
+          "images": 12,
+          "sources": {
+            "wikimedia": 4,
+            "wikimedia-commons": 8
+          },
+          "source_shares": {
+            "wikimedia": 0.3333333333333333,
+            "wikimedia-commons": 0.6666666666666666
+          },
+          "unique_author_groups": 9,
+          "largest_author_group": 4,
+          "largest_author_group_share": 0.3333,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "norwegian-forest-cat": 12
+          }
+        },
+        "test": {
+          "images": 11,
+          "sources": {
+            "flickr": 5,
+            "wikimedia": 6
+          },
+          "source_shares": {
+            "flickr": 0.45454545454545453,
+            "wikimedia": 0.5454545454545454
+          },
+          "unique_author_groups": 11,
+          "largest_author_group": 1,
+          "largest_author_group_share": 0.0909,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "norwegian-forest-cat": 11
+          }
+        },
+        "source_js_divergence": 0.579257
+      },
+      "siamese": {
+        "validation": {
+          "images": 18,
+          "sources": {
+            "wikimedia-commons": 18
+          },
+          "source_shares": {
+            "wikimedia-commons": 1.0
+          },
+          "unique_author_groups": 14,
+          "largest_author_group": 3,
+          "largest_author_group_share": 0.1667,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "siamese": 18
+          }
+        },
+        "test": {
+          "images": 12,
+          "sources": {
+            "flickr": 2,
+            "wikimedia-commons": 10
+          },
+          "source_shares": {
+            "flickr": 0.16666666666666666,
+            "wikimedia-commons": 0.8333333333333334
+          },
+          "unique_author_groups": 11,
+          "largest_author_group": 1,
+          "largest_author_group_share": 0.0833,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "siamese": 12
+          }
+        },
+        "source_js_divergence": 0.088806
+      },
+      "siberian": {
+        "validation": {
+          "images": 9,
+          "sources": {
+            "wikimedia-commons": 9
+          },
+          "source_shares": {
+            "wikimedia-commons": 1.0
+          },
+          "unique_author_groups": 8,
+          "largest_author_group": 2,
+          "largest_author_group_share": 0.2222,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "siberian": 9
+          }
+        },
+        "test": {
+          "images": 7,
+          "sources": {
+            "wikimedia-commons": 7
+          },
+          "source_shares": {
+            "wikimedia-commons": 1.0
+          },
+          "unique_author_groups": 7,
+          "largest_author_group": 1,
+          "largest_author_group_share": 0.1429,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "siberian": 7
+          }
+        },
+        "source_js_divergence": 0.0
+      },
+      "tonkinese": {
+        "validation": {
+          "images": 10,
+          "sources": {
+            "wikimedia-commons": 10
+          },
+          "source_shares": {
+            "wikimedia-commons": 1.0
+          },
+          "unique_author_groups": 6,
+          "largest_author_group": 4,
+          "largest_author_group_share": 0.4,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "tonkinese": 10
+          }
+        },
+        "test": {
+          "images": 3,
+          "sources": {
+            "flickr": 1,
+            "wikimedia-commons": 2
+          },
+          "source_shares": {
+            "flickr": 0.3333333333333333,
+            "wikimedia-commons": 0.6666666666666666
+          },
+          "unique_author_groups": 3,
+          "largest_author_group": 1,
+          "largest_author_group_share": 0.3333,
+          "unique_catteries": 0,
+          "breed_counts": {
+            "tonkinese": 3
+          }
+        },
+        "source_js_divergence": 0.190875
+      }
+    }
+  },
+  "per_breed": {
+    "manx": {
+      "breed_id": "manx",
+      "training": {
+        "images": 32,
+        "unique_individuals": 2,
+        "identified_images": 6,
+        "unknown_identity_images": 26,
+        "images_per_individual": {
+          "manx-ballaugh-white": 2,
+          "manx-linus": 4
+        },
+        "images_per_individual_max": 4,
+        "individuals_with_multiple_images": 2,
+        "unique_authors": 20,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "validation": {
+        "images": 8,
+        "unique_individuals": 0,
+        "identified_images": 0,
+        "unknown_identity_images": 8,
+        "images_per_individual": {},
+        "images_per_individual_max": 0,
+        "individuals_with_multiple_images": 0,
+        "unique_authors": 6,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "test": {
+        "images": 2,
+        "unique_individuals": 0,
+        "identified_images": 0,
+        "unknown_identity_images": 2,
+        "images_per_individual": {},
+        "images_per_individual_max": 0,
+        "individuals_with_multiple_images": 0,
+        "unique_authors": 2,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "test_coverage": {
+        "breed_id": "manx",
+        "test_images": 2,
+        "test_author_groups": 2,
+        "test_specimen_groups": 2,
+        "training_images": 40,
+        "training_author_groups": 20,
+        "minimum_groups": 5,
+        "target_groups": 10,
+        "sufficient": false,
+        "status": "insufficient",
+        "remaining_to_minimum": 3,
+        "remaining_to_target": 8,
+        "independent": true,
+        "overlaps": {
+          "id": [],
+          "sha256": [],
+          "title": [],
+          "author": [],
+          "individual_id": [],
+          "cattery_id": [],
+          "near_duplicate": []
+        }
+      },
+      "breeder_target": 30,
+      "breeder_images": 0,
+      "breeder_remaining": 30
+    },
+    "norwegian-forest-cat": {
+      "breed_id": "norwegian-forest-cat",
+      "training": {
+        "images": 53,
+        "unique_individuals": 1,
+        "identified_images": 2,
+        "unknown_identity_images": 51,
+        "images_per_individual": {
+          "norwegian-forest-cat-black-winter": 2
+        },
+        "images_per_individual_max": 2,
+        "individuals_with_multiple_images": 1,
+        "unique_authors": 17,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "validation": {
+        "images": 12,
+        "unique_individuals": 0,
+        "identified_images": 0,
+        "unknown_identity_images": 12,
+        "images_per_individual": {},
+        "images_per_individual_max": 0,
+        "individuals_with_multiple_images": 0,
+        "unique_authors": 9,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "test": {
+        "images": 11,
+        "unique_individuals": 0,
+        "identified_images": 0,
+        "unknown_identity_images": 11,
+        "images_per_individual": {},
+        "images_per_individual_max": 0,
+        "individuals_with_multiple_images": 0,
+        "unique_authors": 11,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "test_coverage": {
+        "breed_id": "norwegian-forest-cat",
+        "test_images": 11,
+        "test_author_groups": 11,
+        "test_specimen_groups": 11,
+        "training_images": 65,
+        "training_author_groups": 17,
+        "minimum_groups": 5,
+        "target_groups": 10,
+        "sufficient": true,
+        "status": "target_met",
+        "remaining_to_minimum": 0,
+        "remaining_to_target": 0,
+        "independent": true,
+        "overlaps": {
+          "id": [],
+          "sha256": [],
+          "title": [],
+          "author": [],
+          "individual_id": [],
+          "cattery_id": [],
+          "near_duplicate": []
+        }
+      },
+      "breeder_target": 30,
+      "breeder_images": 0,
+      "breeder_remaining": 30
+    },
+    "siamese": {
+      "breed_id": "siamese",
+      "training": {
+        "images": 78,
+        "unique_individuals": 7,
+        "identified_images": 25,
+        "unknown_identity_images": 53,
+        "images_per_individual": {
+          "siamese-alexy-an-angel-sighs-of-americano": 8,
+          "siamese-friendly-cat-2016-09-13": 4,
+          "siamese-i-am-siamese-424131646": 2,
+          "siamese-salvador": 2,
+          "siamese-siam-lilac-point-2007": 2,
+          "siamese-sid": 5,
+          "siamese-taschina": 2
+        },
+        "images_per_individual_max": 8,
+        "individuals_with_multiple_images": 7,
+        "unique_authors": 44,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "validation": {
+        "images": 18,
+        "unique_individuals": 0,
+        "identified_images": 0,
+        "unknown_identity_images": 18,
+        "images_per_individual": {},
+        "images_per_individual_max": 0,
+        "individuals_with_multiple_images": 0,
+        "unique_authors": 14,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "test": {
+        "images": 12,
+        "unique_individuals": 0,
+        "identified_images": 0,
+        "unknown_identity_images": 12,
+        "images_per_individual": {},
+        "images_per_individual_max": 0,
+        "individuals_with_multiple_images": 0,
+        "unique_authors": 11,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "test_coverage": {
+        "breed_id": "siamese",
+        "test_images": 12,
+        "test_author_groups": 11,
+        "test_specimen_groups": 12,
+        "training_images": 96,
+        "training_author_groups": 44,
+        "minimum_groups": 5,
+        "target_groups": 10,
+        "sufficient": true,
+        "status": "target_met",
+        "remaining_to_minimum": 0,
+        "remaining_to_target": 0,
+        "independent": true,
+        "overlaps": {
+          "id": [],
+          "sha256": [],
+          "title": [],
+          "author": [],
+          "individual_id": [],
+          "cattery_id": [],
+          "near_duplicate": []
+        }
+      },
+      "breeder_target": 30,
+      "breeder_images": 0,
+      "breeder_remaining": 30
+    },
+    "siberian": {
+      "breed_id": "siberian",
+      "training": {
+        "images": 34,
+        "unique_individuals": 3,
+        "identified_images": 7,
+        "unknown_identity_images": 27,
+        "images_per_individual": {
+          "siberian-centavr-danvel": 3,
+          "siberian-eos-iz-odissei": 2,
+          "siberian-ermes": 2
+        },
+        "images_per_individual_max": 3,
+        "individuals_with_multiple_images": 3,
+        "unique_authors": 15,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "validation": {
+        "images": 9,
+        "unique_individuals": 0,
+        "identified_images": 0,
+        "unknown_identity_images": 9,
+        "images_per_individual": {},
+        "images_per_individual_max": 0,
+        "individuals_with_multiple_images": 0,
+        "unique_authors": 8,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "test": {
+        "images": 7,
+        "unique_individuals": 0,
+        "identified_images": 0,
+        "unknown_identity_images": 7,
+        "images_per_individual": {},
+        "images_per_individual_max": 0,
+        "individuals_with_multiple_images": 0,
+        "unique_authors": 7,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "test_coverage": {
+        "breed_id": "siberian",
+        "test_images": 7,
+        "test_author_groups": 7,
+        "test_specimen_groups": 7,
+        "training_images": 43,
+        "training_author_groups": 15,
+        "minimum_groups": 5,
+        "target_groups": 10,
+        "sufficient": true,
+        "status": "provisional",
+        "remaining_to_minimum": 0,
+        "remaining_to_target": 3,
+        "independent": true,
+        "overlaps": {
+          "id": [],
+          "sha256": [],
+          "title": [],
+          "author": [],
+          "individual_id": [],
+          "cattery_id": [],
+          "near_duplicate": []
+        }
+      },
+      "breeder_target": 30,
+      "breeder_images": 0,
+      "breeder_remaining": 30
+    },
+    "tonkinese": {
+      "breed_id": "tonkinese",
+      "training": {
+        "images": 45,
+        "unique_individuals": 6,
+        "identified_images": 20,
+        "unknown_identity_images": 25,
+        "images_per_individual": {
+          "tonkinese-approval-129813794": 2,
+          "tonkinese-beautyburm-archi-white": 3,
+          "tonkinese-edelweiss-ashana-magical": 7,
+          "tonkinese-eoleet-arcadia": 4,
+          "tonkinese-java": 2,
+          "tonkinese-talli": 2
+        },
+        "images_per_individual_max": 7,
+        "individuals_with_multiple_images": 6,
+        "unique_authors": 14,
+        "unique_breeders": 0,
+        "unique_catteries": 2,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "validation": {
+        "images": 10,
+        "unique_individuals": 0,
+        "identified_images": 0,
+        "unknown_identity_images": 10,
+        "images_per_individual": {},
+        "images_per_individual_max": 0,
+        "individuals_with_multiple_images": 0,
+        "unique_authors": 6,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "test": {
+        "images": 3,
+        "unique_individuals": 0,
+        "identified_images": 0,
+        "unknown_identity_images": 3,
+        "images_per_individual": {},
+        "images_per_individual_max": 0,
+        "individuals_with_multiple_images": 0,
+        "unique_authors": 3,
+        "unique_breeders": 0,
+        "unique_catteries": 0,
+        "unique_photographers": 0,
+        "coat_patterns": {},
+        "coat_colors": {},
+        "age_classes": {}
+      },
+      "test_coverage": {
+        "breed_id": "tonkinese",
+        "test_images": 3,
+        "test_author_groups": 3,
+        "test_specimen_groups": 3,
+        "training_images": 55,
+        "training_author_groups": 14,
+        "minimum_groups": 5,
+        "target_groups": 10,
+        "sufficient": false,
+        "status": "insufficient",
+        "remaining_to_minimum": 2,
+        "remaining_to_target": 7,
+        "independent": true,
+        "overlaps": {
+          "id": [],
+          "sha256": [],
+          "title": [],
+          "author": [],
+          "individual_id": [],
+          "cattery_id": [],
+          "near_duplicate": []
+        }
+      },
+      "breeder_target": 30,
+      "breeder_images": 0,
+      "breeder_remaining": 30
+    }
+  },
+  "test_used_for_selection": false,
+  "all_test_rows_vs_pool": {
+    "clean": true,
+    "overlaps": {
+      "id": [],
+      "sha256": [],
+      "title": [],
+      "author": [],
+      "individual_id": [],
+      "cattery_id": [],
+      "near_duplicate": []
+    }
+  },
+  "roots": {
+    "train": "backend/datasets/breed-v1",
+    "validation": "backend/datasets/frozen/breed-v2-val-freeze-2026-12-07",
+    "test": "backend/datasets/frozen/breed-v2-test-freeze-2026-12-07"
+  },
+  "eligible": {
+    "train": 242,
+    "validation": 57,
+    "test": 35,
+    "test_all_rows": 35
+  }
+}

@@ -69,7 +69,13 @@ interface StatsProps {
   stats: DatasetStats | null;
   session: string;
   onStats: (s: DatasetStats) => void;
+  onVerify?: (breed?: string) => void;
 }
+
+const summariseCounts = (counts?: Record<string, number>) => {
+  const entries = Object.entries(counts || {}).filter(([, value]) => value > 0);
+  return entries.length ? entries.map(([key, value]) => `${key} ${value}`).join(', ') : 'none recorded';
+};
 
 const BreederCollectionPanel: React.FC<{
   session: string;
@@ -84,12 +90,15 @@ const BreederCollectionPanel: React.FC<{
     contact_reference: '',
     consent_reference: '',
     cattery_id: '',
+    breeder_reference: '',
   });
   const [animalForm, setAnimalForm] = useState({
     breed_id: 'manx' as 'manx' | 'norwegian-forest-cat' | 'siamese' | 'siberian' | 'tonkinese',
     cattery_id: '',
     identification_evidence: '',
     animal_id: '',
+    breeder_reference: '',
+    breed_identification_status: 'unverified' as 'confirmed' | 'unverified' | 'ambiguous',
     coat_pattern: '',
     coat_color: '',
     age_class: '',
@@ -134,7 +143,7 @@ const BreederCollectionPanel: React.FC<{
         consent_scope: ['collection', 'machine_learning'],
       });
       setMessage(`Contributor created: ${contributor.contributor_id}`);
-      setContributorForm({ display_name: '', contact_reference: '', consent_reference: '', cattery_id: '' });
+      setContributorForm({ display_name: '', contact_reference: '', consent_reference: '', cattery_id: '', breeder_reference: '' });
       refresh();
     } catch (error: any) {
       setMessage(error?.message || 'Contributor creation failed.');
@@ -148,6 +157,7 @@ const BreederCollectionPanel: React.FC<{
       setMessage(`Animal registered: ${animal.animal_id}`);
       setAnimalForm({
         ...animalForm, identification_evidence: '', animal_id: '',
+        breeder_reference: '', breed_identification_status: 'unverified',
         coat_pattern: '', coat_color: '', age_class: '',
       });
       refresh();
@@ -218,7 +228,10 @@ const BreederCollectionPanel: React.FC<{
           {Object.values(dashboard.per_breed).map((breed) => (
             <div key={breed.breed_id} className="bg-felid-elevated/60 border border-felid-border rounded-sm p-3 text-xs font-mono">
               <div className="flex justify-between gap-2">
-                <b className="uppercase">{breed.breed_id.replace(/-/g, ' ')}</b>
+                <b className="uppercase">
+                  {breed.breed_id.replace(/-/g, ' ')}
+                  {breed.priority ? ` · P${breed.priority}` : ''}
+                </b>
                 <span>{breed.remaining} remaining</span>
               </div>
               <div className="text-felid-muted-ink mt-1">
@@ -227,7 +240,22 @@ const BreederCollectionPanel: React.FC<{
               </div>
               <div className="text-felid-muted-ink mt-0.5">
                 {breed.identified_images ?? 0} identified · {breed.unknown_identity_images ?? 0} unknown ID ·{' '}
-                max {breed.images_per_specimen_max ?? 0}/specimen
+                max {breed.images_per_specimen_max ?? 0}/specimen ·{' '}
+                {breed.individuals_with_multiple_images ?? 0} multi-image individuals
+              </div>
+              <div className="text-felid-muted-ink mt-0.5">
+                {breed.unique_breeders ?? 0} breeders · {breed.unique_photographers ?? 0} photographers ·{' '}
+                {breed.unique_authors ?? 0} authors
+              </div>
+              <div className="text-felid-muted-ink mt-0.5">
+                coat: {summariseCounts(breed.coat_patterns)} · age: {summariseCounts(breed.age_classes)}
+              </div>
+              <div className={`mt-0.5 ${breed.independent_test_sufficient === false ? 'text-felid-pomegranate-ink' : 'text-felid-muted-ink'}`}>
+                pool {breed.training_images ?? 0} img/{breed.training_author_groups ?? 0} groups · test{' '}
+                {breed.independent_test_images ?? 0} img/{breed.independent_test_groups ?? 0} groups ·{' '}
+                {breed.independent_test_status ?? 'not reported'}
+                {(breed.independent_test_remaining_to_minimum ?? 0) > 0
+                  ? ` (${breed.independent_test_remaining_to_minimum} to floor)` : ''}
               </div>
             </div>
           ))}
@@ -264,10 +292,11 @@ const BreederCollectionPanel: React.FC<{
             ['contact_reference', 'Contact reference'],
             ['consent_reference', 'Consent reference'],
             ['cattery_id', 'Cattery ID (optional)'],
+            ['breeder_reference', 'Breeder reference (optional)'],
           ] as const).map(([key, label]) => (
             <input
               key={key}
-              required={key !== 'cattery_id'}
+              required={key !== 'cattery_id' && key !== 'breeder_reference'}
               aria-label={label}
               placeholder={label}
               value={contributorForm[key]}
@@ -298,10 +327,25 @@ const BreederCollectionPanel: React.FC<{
             <option value="siberian">Siberian</option>
             <option value="tonkinese">Tonkinese</option>
           </select>
+          <select
+            aria-label="Breed identification status"
+            value={animalForm.breed_identification_status}
+            onChange={(event) => setAnimalForm({
+              ...animalForm,
+              breed_identification_status: event.target.value as
+                'confirmed' | 'unverified' | 'ambiguous',
+            })}
+            className="w-full border border-felid-border-strong bg-felid-surface px-2 py-1.5 text-xs"
+          >
+            <option value="unverified">Breed ID: unverified</option>
+            <option value="confirmed">Breed ID: confirmed</option>
+            <option value="ambiguous">Breed ID: ambiguous (no training upload)</option>
+          </select>
           {([
             ['cattery_id', 'Cattery ID'],
             ['animal_id', 'Animal ID (optional)'],
             ['identification_evidence', 'Identification evidence'],
+            ['breeder_reference', 'Breeder reference (optional)'],
             ['coat_pattern', 'Coat pattern (optional)'],
             ['coat_color', 'Coat colour (optional)'],
             ['age_class', 'Age class (optional)'],
@@ -395,7 +439,7 @@ const BreederCollectionPanel: React.FC<{
   );
 };
 
-export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats }) => {
+export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats, onVerify }) => {
   const [breeds, setBreeds] = useState<string[]>([]);
   const [filterBreed, setFilterBreed] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
@@ -470,6 +514,8 @@ export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats
       ambiguous: 0,
       contested: 0,
       pending: 0,
+      needs_human_review: 0,
+      automated_rejected: 0,
     };
     if (!stats) return null;
     return Object.values(stats.per_breed).reduce(
@@ -483,6 +529,8 @@ export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats
         ambiguous: acc.ambiguous + b.ambiguous,
         contested: acc.contested + b.contested,
         pending: acc.pending + b.pending,
+        needs_human_review: acc.needs_human_review + (b.needs_human_review ?? b.unreviewed ?? 0),
+        automated_rejected: acc.automated_rejected + (b.automated_rejected ?? 0),
       }),
       base,
     );
@@ -529,6 +577,143 @@ export const DatasetDashboard: React.FC<StatsProps> = ({ stats, session, onStats
           )}
         </span>
       </AlertBanner>
+
+      {collectionDashboard && (
+        <div className="journal-plate p-4 space-y-3" data-testid="dataset-v3">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 className={`${LABEL} text-felid-muted-ink`}>DATASET V3 · COLLECTION &amp; TEST COVERAGE</h3>
+              <p className="text-[11px] font-mono text-felid-muted-ink mt-1">
+                Specimen diversity, breeder intake and lockbox sufficiency. The test set is read-only.
+              </p>
+            </div>
+            <span className="text-[11px] font-mono text-felid-cobalt-ink">
+              {(collectionDashboard.breeder_targets?.priority ?? ['manx', 'tonkinese'])
+                .map((b) => b.replace(/-/g, ' ')).join(' → ')} first
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono text-felid-muted-ink">
+            <span><b className="text-felid-ink">{collectionDashboard.dataset?.images ?? 0}</b> eligible pool images</span>
+            <span><b className="text-felid-ink">{collectionDashboard.dataset?.unique_individuals ?? 0}</b> identified individuals</span>
+            <span><b className="text-felid-highlight-ink">{collectionDashboard.dataset?.unknown_identity_images ?? 0}</b> unknown ID</span>
+            <span className={collectionDashboard.test_coverage?.all_independent === false ? 'text-felid-pomegranate-ink' : 'text-felid-cobalt-ink'}>
+              {collectionDashboard.test_coverage?.all_independent === false ? 'TEST LEAKAGE' : 'test separated'}
+            </span>
+            <span>
+              below {collectionDashboard.test_coverage?.minimum_groups_per_breed ?? 5} groups:{' '}
+              {(collectionDashboard.test_coverage?.breeds_below_minimum ?? []).map((b) => b.replace(/-/g, ' ')).join(', ') || 'none'}
+            </span>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-2">
+            {Object.values(collectionDashboard.per_breed).map((breed) => {
+              const eligiblePct = Math.min(100, Math.round(
+                ((breed.eligible_images ?? 0) / Math.max(1, breed.target)) * 100));
+              const testTarget = collectionDashboard.test_coverage?.target_groups_per_breed ?? 10;
+              const testPct = Math.min(100, Math.round(
+                ((breed.independent_test_groups ?? 0) / Math.max(1, testTarget)) * 100));
+              const testThin = breed.independent_test_sufficient === false;
+              return (
+                <div key={breed.breed_id} className="bg-felid-elevated/60 border border-felid-border rounded-sm p-3 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <b className="uppercase font-mono text-xs text-felid-ink">
+                      {breed.breed_id.replace(/-/g, ' ')}
+                    </b>
+                    {breed.priority && (
+                      <span className="px-1.5 py-0.5 border border-felid-highlight/50 bg-felid-highlight/20 text-felid-highlight-ink rounded-sm text-[10px] font-mono uppercase">
+                        P{breed.priority}
+                      </span>
+                    )}
+                    <span className="ml-auto text-[11px] font-mono text-felid-muted-ink">
+                      {breed.remaining} to breeder target
+                    </span>
+                  </div>
+                  <div className="text-[11px] font-mono text-felid-muted-ink">
+                    {breed.eligible_images}/{breed.target} eligible · {breed.unique_individuals} individuals ·{' '}
+                    {breed.unique_catteries} catteries
+                  </div>
+                  <div className="text-[11px] font-mono text-felid-muted-ink">
+                    {breed.unique_breeders ?? 0} breeders · {breed.unique_photographers ?? 0} photographers ·{' '}
+                    max {breed.images_per_individual_max ?? breed.images_per_specimen_max ?? 0} / individual
+                  </div>
+                  <div className="text-[11px] font-mono text-felid-muted-ink">
+                    coat: {summariseCounts(breed.coat_patterns)} · age: {summariseCounts(breed.age_classes)}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <div className="text-[10px] font-mono uppercase text-felid-muted-ink">breeder intake</div>
+                      <div className="h-1.5 bg-felid-surface border border-felid-border rounded-sm overflow-hidden">
+                        <div className="h-full bg-felid-cobalt-line" style={{ width: `${eligiblePct}%` }} />
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-mono uppercase text-felid-muted-ink">independent test</div>
+                      <div className="h-1.5 bg-felid-surface border border-felid-border rounded-sm overflow-hidden">
+                        <div className={`h-full ${testThin ? 'bg-felid-highlight-line' : 'bg-felid-cobalt-line'}`} style={{ width: `${testPct}%` }} />
+                      </div>
+                    </div>
+                  </div>
+                  <div className={`text-[11px] font-mono ${testThin ? 'text-felid-pomegranate-ink' : 'text-felid-muted-ink'}`}>
+                    pool {breed.training_images ?? 0} img/{breed.training_author_groups ?? 0} groups · test{' '}
+                    {breed.independent_test_images ?? 0} img/{breed.independent_test_groups ?? 0} groups ·{' '}
+                    {breed.independent_test_status ?? 'not reported'}
+                    {(breed.independent_test_remaining_to_minimum ?? 0) > 0
+                      ? ` · ${breed.independent_test_remaining_to_minimum} to floor` : ''}
+                    {(breed.independent_test_remaining_to_target ?? 0) > 0
+                      ? ` · ${breed.independent_test_remaining_to_target} to target` : ''}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {stats && totals && (
+            <div className="border-t border-felid-border pt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-mono text-felid-muted-ink" data-testid="human-verification">
+              <span className="uppercase text-felid-ink">human verification</span>
+              <span><b className="text-felid-ink">{totals.reviewed}</b>/{stats.total} reviewed</span>
+              <span><b className="text-felid-ink">{totals.needs_human_review}</b> awaiting a human</span>
+              <span><b className="text-felid-pomegranate-ink">{totals.automated_rejected}</b> automated rejections to confirm</span>
+              <span><b className="text-felid-cobalt-ink">{totals.verified}</b> verified</span>
+              <span><b className="text-felid-pomegranate-ink">{totals.rejected}</b> rejected</span>
+              <span><b className="text-felid-highlight-ink">{totals.ambiguous}</b> ambiguous</span>
+              <span><b className="text-felid-pomegranate-ink">{totals.contested}</b> contested</span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span>reviewers:</span>
+                {Object.entries(stats.reviewers ?? {}).length === 0 ? (
+                  <span>none yet</span>
+                ) : (
+                  Object.entries(stats.reviewers ?? {}).map(([name, count]) => (
+                    <span key={name} className="px-1.5 py-0.5 border border-felid-border rounded-sm bg-felid-elevated">
+                      {name} · {count}
+                    </span>
+                  ))
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => onVerify?.()}
+                disabled={!onVerify || totals.needs_human_review === 0}
+                className="btn-primary ml-auto py-1.5 px-3 text-[11px] font-mono disabled:opacity-50"
+              >
+                {totals.needs_human_review ? `Verify next (${totals.needs_human_review})` : 'Verification complete'}
+              </button>
+              {Object.entries(stats.per_breed).map(([breed, value]) => (
+                <button
+                  key={breed}
+                  type="button"
+                  onClick={() => onVerify?.(breed)}
+                  disabled={!onVerify}
+                  className="px-2 py-1 border border-felid-border-strong rounded-sm text-felid-ink hover:bg-felid-hover disabled:opacity-50"
+                >
+                  {breed.replace(/-/g, ' ')} · {value.reviewed ?? 0}/{value.total}
+                  {(value.automated_rejected ?? 0) > 0 ? ` · ${value.automated_rejected} auto` : ''}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="journal-plate p-3.5 flex flex-wrap gap-3 items-center">
         <label className="text-xs font-mono text-felid-muted-ink">
@@ -1400,7 +1585,15 @@ export const DatasetReviewPage: React.FC = () => {
             </span>
           </div>
           {tab === 'dashboard' ? (
-            <DatasetDashboard stats={stats} session={session} onStats={setStats} />
+            <DatasetDashboard
+              stats={stats}
+              session={session}
+              onStats={setStats}
+              onVerify={(breedId) => {
+                setBreed(breedId ?? '');
+                setTab('review');
+              }}
+            />
           ) : (
             <DatasetReviewWorkspace
               session={session}

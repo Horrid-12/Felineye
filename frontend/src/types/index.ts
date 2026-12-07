@@ -347,6 +347,7 @@ export interface DatasetContributor {
   display_name: string;
   contact_reference: string;
   cattery_id?: string | null;
+  breeder_reference?: string | null;
   consent_status: 'active' | 'revoked' | 'missing';
   consent_date?: string | null;
   consent_reference?: string | null;
@@ -359,6 +360,8 @@ export interface DatasetAnimal {
   breed_id: 'manx' | 'norwegian-forest-cat' | 'siamese' | 'siberian' | 'tonkinese';
   cattery_id: string;
   identification_evidence: string;
+  breeder_reference?: string | null;
+  breed_identification_status?: 'confirmed' | 'unverified' | 'ambiguous';
   coat_pattern?: string | null;
   coat_color?: string | null;
   age_class?: string | null;
@@ -371,10 +374,54 @@ export interface CollectionDashboardBreed {
   remaining: number;
   unique_individuals: number;
   unique_catteries: number;
+  priority?: number | null;
   identified_images?: number;
   unknown_identity_images?: number;
   eligible_specimens?: number;
   images_per_specimen_max?: number;
+  unique_breeders?: number;
+  unique_photographers?: number;
+  unique_authors?: number;
+  coat_patterns?: Record<string, number>;
+  coat_colors?: Record<string, number>;
+  age_classes?: Record<string, number>;
+  images_per_individual?: Record<string, number>;
+  images_per_individual_max?: number;
+  individuals_with_multiple_images?: number;
+  training_images?: number;
+  training_author_groups?: number;
+  independent_test_images?: number;
+  independent_test_groups?: number;
+  independent_test_specimens?: number;
+  independent_test_sufficient?: boolean | null;
+  independent_test_status?: string | null;
+  independent_test_remaining_to_minimum?: number;
+  independent_test_remaining_to_target?: number;
+  independent_test_independent?: boolean | null;
+}
+
+export interface CollectionDatasetSummary {
+  images: number;
+  unique_individuals: number;
+  identified_images: number;
+  unknown_identity_images: number;
+  images_per_individual_max: number;
+  unique_authors: number;
+  unique_breeders: number;
+  unique_catteries: number;
+  unique_photographers: number;
+  coat_patterns?: Record<string, number>;
+  coat_colors?: Record<string, number>;
+  age_classes?: Record<string, number>;
+}
+
+export interface CollectionTestCoverage {
+  minimum_groups_per_breed: number;
+  target_groups_per_breed: number;
+  breeds_below_minimum: string[];
+  breeds_below_target: string[];
+  all_independent: boolean;
+  per_breed: Record<string, unknown>;
 }
 
 export interface CollectionDashboard {
@@ -385,6 +432,12 @@ export interface CollectionDashboard {
     active: number;
     revoked: number;
   };
+  breeder_targets?: {
+    per_breed: Record<string, number>;
+    priority: string[];
+  };
+  dataset?: CollectionDatasetSummary;
+  test_coverage?: CollectionTestCoverage | null;
   per_breed: Record<string, CollectionDashboardBreed>;
 }
 
@@ -405,6 +458,13 @@ export interface DatasetStats {
   total_unreviewed?: number;
   total_awaiting_second?: number;
   total_mine?: number;
+  /** Rows with no human decision yet (includes automated-only rejections). */
+  total_needs_human_review?: number;
+  /** Automated quality-gate rejections a human still has to confirm. */
+  total_automated_rejected?: number;
+  /** Images decided by each human reviewer. */
+  reviewers?: Record<string, number>;
+  human_verification_complete?: boolean;
   reviewer?: string | null;
   /** Distinct reviewers required for a verdict (1 = single reviewer decides). */
   required_reviewers?: number;
@@ -412,6 +472,10 @@ export interface DatasetStats {
     total: number; verified: number; rejected: number; ambiguous: number;
     contested: number; pending: number;
     reviewed?: number; unreviewed?: number; awaiting_second?: number; mine?: number;
+    human_verified?: number; human_rejected?: number;
+    automated_rejected?: number; needs_human_review?: number;
+    verification_complete?: boolean;
+    reviewers?: Record<string, number>;
     approval_rate: number; rejection_rate: number; ambiguity_rate: number;
     reviewed_rate?: number;
   }>;

@@ -97,6 +97,7 @@ class ContributorBody(BaseModel):
     consent_reference: str
     consent_scope: List[str]
     cattery_id: Optional[str] = None
+    breeder_reference: Optional[str] = None
 
 
 class AnimalBody(BaseModel):
@@ -107,6 +108,8 @@ class AnimalBody(BaseModel):
     coat_pattern: Optional[str] = None
     coat_color: Optional[str] = None
     age_class: Optional[str] = None
+    breeder_reference: Optional[str] = None
+    breed_identification_status: str = "unverified"
 
 
 class RevokeConsentBody(BaseModel):
@@ -153,7 +156,11 @@ def gaps(
 
 @router.get("/collection-dashboard")
 def collection_dashboard_view(reviewer: str = Depends(verify_session)):
-    return collection_dashboard(_root(), {breed: 30 for breed in BREEDER_INTAKE_BREEDS})
+    return collection_dashboard(
+        _root(),
+        {breed: 30 for breed in BREEDER_INTAKE_BREEDS},
+        test_root=Path(settings.breed_test_root),
+    )
 
 
 @router.get("/contributors")
@@ -173,6 +180,7 @@ def contributor_create(body: ContributorBody, reviewer: str = Depends(verify_ses
             consent_scope=body.consent_scope,
             cattery_id=body.cattery_id,
             recorded_by=reviewer,
+            breeder_reference=body.breeder_reference,
         )
     except ValueError as exc:
         raise HTTPException(400, str(exc))
@@ -203,8 +211,8 @@ def animal_create(body: AnimalBody, reviewer: str = Depends(verify_session)):
     if body.breed_id not in BREEDER_INTAKE_BREEDS:
         raise HTTPException(
             400,
-            "breeder intake is limited to Manx, Norwegian Forest Cat, "
-            "Siamese, Siberian and Tonkinese",
+            "breeder intake is limited to Manx, Tonkinese, Norwegian Forest Cat, "
+            "Siamese and Siberian",
         )
     try:
         return register_animal(
@@ -217,6 +225,8 @@ def animal_create(body: AnimalBody, reviewer: str = Depends(verify_session)):
             coat_pattern=body.coat_pattern,
             coat_color=body.coat_color,
             age_class=body.age_class,
+            breeder_reference=body.breeder_reference,
+            breed_identification_status=body.breed_identification_status,
         )
     except ValueError as exc:
         raise HTTPException(400, str(exc))

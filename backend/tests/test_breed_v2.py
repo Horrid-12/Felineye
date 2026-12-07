@@ -5,6 +5,7 @@ import json
 import random
 from pathlib import Path
 
+import pytest
 from PIL import Image, ImageDraw
 
 from backend.app.services.breed_dataset import append_manifest, dhash64, hamming, load_manifest
@@ -223,3 +224,16 @@ def test_partition_assignment_is_author_disjoint_and_idempotent(tmp_path):
     again = apply_partition_assignments(tmp_path, apply=True)
     assert again["changed"] == 0 and again["applied"] is False
     assert Path(tmp_path / "v2_partition_assignments.jsonl").exists()
+
+
+def test_partition_refuses_independent_test_rows(tmp_path):
+    row = _partition_row(1, "manx", "Alice")
+    row.update({
+        "partition": "test",
+        "split": "test_lockbox",
+        "lockbox_protocol": "breed-v2-test-lockbox-2026-12-07",
+    })
+    append_manifest(tmp_path / "manifest.jsonl", row)
+    with pytest.raises(ValueError, match="independent-test"):
+        apply_partition_assignments(tmp_path, apply=True)
+    assert not (tmp_path / "v2_partition_assignments.jsonl").exists()

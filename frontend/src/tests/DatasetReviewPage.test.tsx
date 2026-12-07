@@ -44,8 +44,21 @@ it('login unlocks dashboard with stats and breed filter', async () => {
   await act(async () => { fireEvent.click(screen.getByText('Sign in')); });
   expect(await screen.findByLabelText('Review dashboard')).toBeTruthy();
   expect(screen.getByTestId('review-stats')).toBeTruthy();
+  expect(screen.getByTestId('dataset-v3')).toBeTruthy();
+  expect(screen.getByTestId('human-verification')).toBeTruthy();
   expect(screen.getByTestId('filter-breed')).toBeTruthy();
   expect(api.datasetLogin).toHaveBeenCalledWith('reviewer-a');
+});
+
+it('dataset v3 panel starts the review workspace', async () => {
+  render(<DatasetReviewPage />);
+  await act(async () => { fireEvent.change(screen.getByTestId('reviewer-input'), { target: { value: 'reviewer-a' } }); });
+  await act(async () => { fireEvent.click(screen.getByText('Sign in')); });
+  const panel = await screen.findByTestId('dataset-v3');
+  expect(panel.textContent).toContain('COLLECTION & TEST COVERAGE');
+  expect(panel.textContent).toContain('awaiting a human');
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Verify next/ })); });
+  expect(await screen.findByText(/Image 1 of 2/)).toBeTruthy();
 });
 
 it('image loads through an authenticated fetch (not a bare img src)', async () => {
@@ -274,12 +287,29 @@ it('breeder panel shows specimen coverage per breed', async () => {
   vi.spyOn(api, 'getCollectionDashboard').mockResolvedValue({
     generated: '2026-12-06',
     contributors: { total: 0, consent_complete: 0, active: 0, revoked: 0 },
+    dataset: {
+      images: 28, unique_individuals: 2, identified_images: 6,
+      unknown_identity_images: 22, images_per_individual_max: 4,
+      unique_authors: 20, unique_breeders: 0, unique_catteries: 0,
+      unique_photographers: 0, coat_patterns: {}, age_classes: {},
+    },
+    test_coverage: {
+      minimum_groups_per_breed: 5, target_groups_per_breed: 10,
+      breeds_below_minimum: ['manx'], breeds_below_target: ['manx'],
+      all_independent: true, per_breed: {},
+    },
     per_breed: {
       manx: {
         breed_id: 'manx', target: 30, eligible_images: 28, remaining: 2,
         unique_individuals: 2, unique_catteries: 0,
         identified_images: 6, unknown_identity_images: 22,
         eligible_specimens: 2, images_per_specimen_max: 4,
+        unique_breeders: 0, unique_photographers: 0, images_per_individual_max: 4,
+        training_images: 28, training_author_groups: 20,
+        independent_test_images: 2, independent_test_groups: 2,
+        independent_test_sufficient: false, independent_test_status: 'insufficient',
+        independent_test_remaining_to_minimum: 3, independent_test_remaining_to_target: 8,
+        independent_test_independent: true,
       },
     },
   } as any);
@@ -289,4 +319,5 @@ it('breeder panel shows specimen coverage per breed', async () => {
   await act(async () => { fireEvent.click(screen.getByText('Sign in')); });
 
   expect(await screen.findByText(/6 identified · 22 unknown ID · max 4\/specimen/)).toBeTruthy();
+  expect(await screen.findByText(/test 2 img\/2 groups · insufficient · 3 to floor · 8 to target/)).toBeTruthy();
 });

@@ -42,6 +42,7 @@ ASSET_TYPES = (
 )
 TRAINING_ELIGIBLE_ASSET_TYPES = ("animal_photograph", "historical_photograph")
 EXCLUSION_REASON_NON_PHOTOGRAPHIC = "non_photographic_asset"
+EXCLUSION_REASON_AMBIGUOUS_BREED = "ambiguous_breed_identification"
 # Per-breed reviewer prompts (special checks).
 SPECIAL_CHECKS = {
     "manx": "TAIL MUST BE VISIBLE (rump/tail). Tail-invisible = ambiguous, never approved.",
@@ -322,6 +323,14 @@ def sync_manifest(dataset_root: Path) -> int:
         r["asset_type"] = asset_type
         active_consent = consent_active(dataset_root, r.get("contributor_id"))
         r["consent_active"] = active_consent
+        if str(r.get("breed_identification_status") or "").lower() == "ambiguous":
+            # An explicitly ambiguous breed ID can never become confirmed
+            # training data, even if a reviewer approves the photograph.
+            r["training_eligible"] = False
+            r["exclusion_reason"] = EXCLUSION_REASON_AMBIGUOUS_BREED
+            if st == "verified":
+                verified += 1
+            continue
         eligible, reason = training_eligibility(asset_type, st, active_consent)
         r["training_eligible"] = eligible
         r["exclusion_reason"] = reason
@@ -340,12 +349,15 @@ def review_report(dataset_root: Path, reviewer: str | None = None) -> Dict[str, 
     status_by_id = {r["id"]: image_status(reviews, r["id"]) for r in rows}
     progress_by_id = {r["id"]: review_progress(reviews, r["id"], reviewer) for r in rows}
     me = (reviewer or "").strip().lower()
-    per: Dict[str, Dict[str, int]] = {}
+    per: Dict[str, Dict[str, Any]] = {}
+    reviewer_images: Dict[str, int] = {}
     for r in rows:
         b = per.setdefault(r["breed_id"], {
             "total": 0, "verified": 0, "rejected": 0, "ambiguous": 0,
             "contested": 0, "pending": 0,
             "reviewed": 0, "unreviewed": 0, "awaiting_second": 0, "mine": 0,
+            "human_rejected": 0, "automated_rejected": 0,
+            "needs_human_review": 0, "reviewers": {},
         })
         st = status_by_id[r["id"]]
         prog = progress_by_id[r["id"]]
@@ -356,12 +368,26 @@ def review_report(dataset_root: Path, reviewer: str | None = None) -> Dict[str, 
         # One recorded review and still no verdict = waiting on a second reviewer.
         b["awaiting_second"] += 1 if (prog["review_count"] >= 1 and st == "pending") else 0
         b["mine"] += 1 if prog["my_decision"] else 0
+        if prog["review_count"]:
+            b["human_rejected"] += 1 if st == "rejected" else 0
+        else:
+            # Nothing has been decided by a human yet. An automated
+            # quality-gate rejection is still a to-do, not a verification.
+            b["needs_human_review"] += 1
+            b["automated_rejected"] += 1 if st == "rejected" else 0
+        for name in prog["reviewers"]:
+            b["reviewers"][name] = b["reviewers"].get(name, 0) + 1
+            reviewer_images[name] = reviewer_images.get(name, 0) + 1
     for b, v in per.items():
         n = v["total"] or 1
         v["approval_rate"] = round(v["verified"] / n, 4)
         v["rejection_rate"] = round(v["rejected"] / n, 4)
         v["ambiguity_rate"] = round(v["ambiguous"] / n, 4)
         v["reviewed_rate"] = round(v["reviewed"] / n, 4)
+        v["reviewers"] = dict(sorted(v["reviewers"].items()))
+        # A verified row always carries at least one human approval.
+        v["human_verified"] = v["verified"]
+        v["verification_complete"] = v["needs_human_review"] == 0
     return {"generated": time.strftime("%Y-%m-%d"),
             "reviewer": reviewer,
             "required_reviewers": required_reviewers(),
@@ -370,6 +396,10 @@ def review_report(dataset_root: Path, reviewer: str | None = None) -> Dict[str, 
             "total_unreviewed": sum(v["unreviewed"] for v in per.values()),
             "total_awaiting_second": sum(v["awaiting_second"] for v in per.values()),
             "total_mine": sum(v["mine"] for v in per.values()),
+            "total_needs_human_review": sum(v["needs_human_review"] for v in per.values()),
+            "total_automated_rejected": sum(v["automated_rejected"] for v in per.values()),
+            "reviewers": dict(sorted(reviewer_images.items())),
+            "human_verification_complete": all(v["verification_complete"] for v in per.values()),
             "per_breed": per, "special_checks": SPECIAL_CHECKS}
 
 

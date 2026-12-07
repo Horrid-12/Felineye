@@ -8,14 +8,18 @@ permission.
 from __future__ import annotations
 
 import json
+import os
 import time
 import uuid
 from datetime import date
 from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
-from .breed_dataset import sha256_bytes, validate_image_bytes
-from .breed_review import image_status, load_reviews, training_eligibility
+from .breed_dataset import dhash64, hamming, sha256_bytes, validate_image_bytes
+from .breed_review import (
+    image_status, load_asset_type_overrides, load_reviews, training_eligibility,
+)
+from .breed_v3 import independent_test_coverage, specimen_diversity
 
 CONTRIBUTORS_LOG = "contributors.jsonl"
 CONSENTS_LOG = "consents.jsonl"
@@ -23,9 +27,26 @@ ANIMALS_LOG = "animals.jsonl"
 CONTRIBUTIONS_LOG = "contributions.jsonl"
 REQUIRED_CONSENT_SCOPE = "machine_learning"
 BREEDER_SOURCE = "breeder-consented"
+# Manx and Tonkinese first: public sources are exhausted and the v2 lockbox
+# has fewer than five independent groups for both.
 BREEDER_INTAKE_BREEDS = (
-    "manx", "norwegian-forest-cat", "siamese", "siberian", "tonkinese",
+    "manx", "tonkinese", "norwegian-forest-cat", "siamese", "siberian",
 )
+BREEDER_PRIORITY_BREEDS = ("manx", "tonkinese")
+BREED_IDENTIFICATION_STATUSES = ("confirmed", "unverified", "ambiguous")
+# A single animal should not flood the pool with a photo series.
+DEFAULT_MAX_IMAGES_PER_INDIVIDUAL = 12
+CONTRIBUTION_NEAR_DUPLICATE_THRESHOLD = 5
+
+
+def _max_images_per_individual() -> int:
+    raw = os.getenv(
+        "BREEDER_MAX_IMAGES_PER_INDIVIDUAL", str(DEFAULT_MAX_IMAGES_PER_INDIVIDUAL)
+    ).strip()
+    try:
+        return max(1, int(raw))
+    except ValueError:
+        return DEFAULT_MAX_IMAGES_PER_INDIVIDUAL
 
 
 def _now() -> str:
@@ -50,6 +71,17 @@ def _latest(rows: Iterable[Dict[str, Any]], key: str) -> Dict[str, Dict[str, Any
         if row.get(key):
             result[str(row[key])] = row
     return result
+
+
+def _phash_int(value: Any) -> int | None:
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and len(value) == 16:
+        try:
+            return int(value, 16)
+        except ValueError:
+            return None
+    return None
 
 
 def contributors(root: Path) -> List[Dict[str, Any]]:
@@ -90,6 +122,7 @@ def create_contributor(
     consent_scope: List[str],
     cattery_id: str | None,
     recorded_by: str,
+    breeder_reference: str | None = None,
 ) -> Dict[str, Any]:
     display_name = display_name.strip()
     contact_reference = contact_reference.strip()
@@ -104,6 +137,7 @@ def create_contributor(
     _append(root / CONTRIBUTORS_LOG, {
         "contributor_id": contributor_id,
         "display_name": display_name,
+        "breeder_reference": (breeder_reference or display_name).strip(),
         "contact_reference": contact_reference,
         "cattery_id": cattery_id.strip() if cattery_id else None,
         "created_at": stamp,
@@ -147,11 +181,17 @@ def register_animal(
     coat_pattern: str | None = None,
     coat_color: str | None = None,
     age_class: str | None = None,
+    breeder_reference: str | None = None,
+    breed_identification_status: str = "unverified",
 ) -> Dict[str, Any]:
     cattery_id = cattery_id.strip()
     evidence = identification_evidence.strip()
     if not cattery_id or not evidence:
         raise ValueError("cattery_id and identification_evidence are required")
+    status = (breed_identification_status or "unverified").strip().lower()
+    if status not in BREED_IDENTIFICATION_STATUSES:
+        raise ValueError(
+            f"breed_identification_status must be one of {BREED_IDENTIFICATION_STATUSES}")
     animal_id = (animal_id or f"animal-{uuid.uuid4().hex[:12]}").strip()
     existing = _latest(_read(root / ANIMALS_LOG), "animal_id")
     if animal_id in existing:
@@ -161,6 +201,11 @@ def register_animal(
         "breed_id": breed_id,
         "cattery_id": cattery_id,
         "identification_evidence": evidence,
+        "breed_identification_status": status,
+        "breeder_reference": (
+            breeder_reference.strip() if breeder_reference and breeder_reference.strip()
+            else None
+        ),
         "coat_pattern": coat_pattern.strip() if coat_pattern and coat_pattern.strip() else None,
         "coat_color": coat_color.strip() if coat_color and coat_color.strip() else None,
         "age_class": age_class.strip() if age_class and age_class.strip() else None,
@@ -211,8 +256,12 @@ def record_contribution(
         raise ValueError("cattery_id must match the registered animal")
     if animal["breed_id"] not in BREEDER_INTAKE_BREEDS:
         raise ValueError(
-            "breeder intake is limited to Manx, Norwegian Forest Cat, "
-            "Siamese, Siberian and Tonkinese")
+            "breeder intake is limited to Manx, Tonkinese, Norwegian Forest Cat, "
+            "Siamese and Siberian")
+    breed_status = str(animal.get("breed_identification_status") or "unverified")
+    if breed_status == "ambiguous":
+        raise ValueError(
+            "breed identification is ambiguous; resolve it before contributing")
     if not original_filename.strip() or not photographer.strip() or not consent_reference.strip():
         raise ValueError("filename, photographer and consent reference are required")
     try:
@@ -223,6 +272,7 @@ def record_contribution(
         image, width, height, image_format = validate_image_bytes(data)
     except ValueError as exc:
         raise ValueError(str(exc)) from exc
+    phash = format(dhash64(image), "016x")
     del image
     original_sha256 = sha256_bytes(data)
     existing = _read(root / CONTRIBUTIONS_LOG)
@@ -230,6 +280,24 @@ def record_contribution(
     if any(row.get("original_sha256") == original_sha256 or row.get("sha256") == original_sha256
            for row in [*existing, *manifest]):
         raise ValueError("duplicate original image hash")
+    for row in [*existing, *manifest]:
+        known = _phash_int(row.get("phash"))
+        if known is not None and hamming(int(phash, 16), known) <= CONTRIBUTION_NEAR_DUPLICATE_THRESHOLD:
+            raise ValueError(
+                "near-duplicate image already recorded; submit a different photograph "
+                "or individual")
+    series_rows = manifest or existing
+    per_individual = sum(
+        1 for row in series_rows if str(row.get("individual_id") or "") == animal_id)
+    if per_individual >= _max_images_per_individual():
+        raise ValueError(
+            f"image cap reached for {animal_id} "
+            f"({_max_images_per_individual()} photographs); register a different individual")
+    breeder_reference = (
+        animal.get("breeder_reference")
+        or contributor.get("breeder_reference")
+        or contributor.get("display_name")
+    )
     extension = "jpg" if image_format == "jpeg" else "png"
     relative = f"images/contributed/{animal['breed_id']}/{original_sha256}.{extension}"
     destination = root / relative
@@ -244,9 +312,12 @@ def record_contribution(
         "individual_id": animal_id,
         "cattery_id": cattery_id,
         "breed_id": animal["breed_id"],
+        "breeder_reference": breeder_reference,
+        "breed_identification_status": breed_status,
         "original_filename": original_filename.strip(),
         "original_sha256": original_sha256,
         "sha256": original_sha256,
+        "phash": phash,
         "photographer": photographer.strip(),
         "contributor": contributor_id,
         "source": BREEDER_SOURCE,
@@ -274,6 +345,7 @@ def record_contribution(
         "split": "candidates",
         "file": relative,
         "sha256": original_sha256,
+        "phash": phash,
         "source": BREEDER_SOURCE,
         "title": original_filename.strip(),
         "description_url": None,
@@ -298,6 +370,8 @@ def record_contribution(
         "retrieval": "breeder-consented",
         "individual_id": animal_id,
         "cattery_id": cattery_id,
+        "breeder_reference": breeder_reference,
+        "breed_identification_status": breed_status,
         "contributor_id": contributor_id,
         "consent_reference": consent_reference.strip(),
         "original_filename": original_filename.strip(),
@@ -313,24 +387,73 @@ def record_contribution(
     return row
 
 
-def collection_dashboard(root: Path, target_by_breed: Dict[str, int]) -> Dict[str, Any]:
+def _active_contributor_ids(root: Path) -> set[str]:
+    return {
+        row["contributor_id"] for row in contributors(root) if row["consent_active"]
+    }
+
+
+def eligible_manifest_rows(
+    dataset_root: Path, active: set[str] | None = None,
+) -> List[Dict[str, Any]]:
+    """Rows that pass the live eligibility rule in one dataset root."""
+    rows = _read(dataset_root / "manifest.jsonl")
+    reviews = load_reviews(dataset_root / "reviews.jsonl")
+    overrides = load_asset_type_overrides(dataset_root / "asset_types.jsonl")
+    reviewed_asset = {
+        review["image_id"]: review["asset_type"]
+        for review in reviews
+        if review.get("asset_type") and review.get("image_id")
+    }
+    active = active if active is not None else _active_contributor_ids(dataset_root)
+    # A frozen snapshot keeps the eligibility verdict but not the consent
+    # ledgers; trust its recorded consent flag instead of re-deriving "missing".
+    frozen = (dataset_root / "dataset_version.json").exists()
+    eligible = []
+    for row in rows:
+        contributor_id = row.get("contributor_id")
+        if not contributor_id:
+            consented = True
+        elif frozen:
+            consented = bool(row.get("consent_active", True))
+        else:
+            consented = contributor_id in active
+        asset = (
+            overrides.get(row["id"])
+            or reviewed_asset.get(row["id"])
+            or row.get("asset_type")
+            or "unknown"
+        )
+        status = image_status(reviews, row["id"])
+        allowed, _ = training_eligibility(asset, status, consented)
+        if allowed:
+            eligible.append(row)
+    return eligible
+
+
+def collection_dashboard(
+    root: Path,
+    target_by_breed: Dict[str, int],
+    test_root: Path | None = None,
+) -> Dict[str, Any]:
     rows = _read(root / "manifest.jsonl")
-    reviews = load_reviews(root / "reviews.jsonl")
     contributors_list = contributors(root)
     active_contributors = {
         row["contributor_id"] for row in contributors_list if row["consent_active"]
     }
+    training_eligible = eligible_manifest_rows(root, active_contributors)
+    test_eligible: List[Dict[str, Any]] = []
+    if test_root is not None and (test_root / "manifest.jsonl").exists():
+        test_eligible = eligible_manifest_rows(test_root)
+    test_coverage = (
+        independent_test_coverage(training_eligible, test_eligible)
+        if test_root is not None else None
+    )
     by_breed: Dict[str, Dict[str, Any]] = {}
+    training_eligible_ids = {row["id"] for row in training_eligible}
     for breed, target in target_by_breed.items():
         breed_rows = [row for row in rows if row.get("breed_id") == breed]
-        eligible_rows = []
-        for row in breed_rows:
-            active = not row.get("contributor_id") or row["contributor_id"] in active_contributors
-            asset = row.get("asset_type", "unknown")
-            status = image_status(reviews, row["id"])
-            eligible, _ = training_eligibility(asset, status, active)
-            if eligible:
-                eligible_rows.append(row)
+        eligible_rows = [row for row in breed_rows if row["id"] in training_eligible_ids]
         tracked_rows = [
             row for row in breed_rows
             if not row.get("contributor_id") or row["contributor_id"] in active_contributors
@@ -342,8 +465,14 @@ def collection_dashboard(root: Path, target_by_breed: Dict[str, int]) -> Dict[st
             row["individual_id"] for row in eligible_rows if row.get("individual_id")
         )
         identified_images = sum(per_specimen.values())
+        diversity = specimen_diversity(tracked_rows)
+        coverage = (test_coverage or {}).get("per_breed", {}).get(breed)
         by_breed[breed] = {
             "breed_id": breed,
+            "priority": (
+                BREEDER_PRIORITY_BREEDS.index(breed) + 1
+                if breed in BREEDER_PRIORITY_BREEDS else None
+            ),
             "target": target,
             "eligible_images": len(eligible_rows),
             "remaining": max(0, target - len(eligible_rows)),
@@ -355,6 +484,29 @@ def collection_dashboard(root: Path, target_by_breed: Dict[str, int]) -> Dict[st
             "unknown_identity_images": len(eligible_rows) - identified_images,
             "eligible_specimens": len(per_specimen),
             "images_per_specimen_max": max(per_specimen.values(), default=0),
+            # Breeder-side diversity (all consented rows, not just eligible ones).
+            "unique_breeders": diversity["unique_breeders"],
+            "unique_photographers": diversity["unique_photographers"],
+            "unique_authors": diversity["unique_authors"],
+            "coat_patterns": diversity["coat_patterns"],
+            "coat_colors": diversity["coat_colors"],
+            "age_classes": diversity["age_classes"],
+            "images_per_individual": diversity["images_per_individual"],
+            "images_per_individual_max": diversity["images_per_individual_max"],
+            "individuals_with_multiple_images": diversity["individuals_with_multiple_images"],
+            # Training-pool vs independent-test coverage.
+            "training_images": (coverage or {}).get("training_images", 0),
+            "training_author_groups": (coverage or {}).get("training_author_groups", 0),
+            "independent_test_images": (coverage or {}).get("test_images", 0),
+            "independent_test_groups": (coverage or {}).get("test_author_groups", 0),
+            "independent_test_specimens": (coverage or {}).get("test_specimen_groups", 0),
+            "independent_test_sufficient": (coverage or {}).get("sufficient"),
+            "independent_test_status": (coverage or {}).get("status"),
+            "independent_test_remaining_to_minimum": (
+                (coverage or {}).get("remaining_to_minimum", 0)),
+            "independent_test_remaining_to_target": (
+                (coverage or {}).get("remaining_to_target", 0)),
+            "independent_test_independent": (coverage or {}).get("independent"),
         }
     consent_complete = sum(1 for row in contributors_list if row["consent_active"])
     return {
@@ -365,5 +517,11 @@ def collection_dashboard(root: Path, target_by_breed: Dict[str, int]) -> Dict[st
             "active": consent_complete,
             "revoked": sum(1 for row in contributors_list if row["consent_status"] == "revoked"),
         },
+        "breeder_targets": {
+            "per_breed": target_by_breed,
+            "priority": list(BREEDER_PRIORITY_BREEDS),
+        },
+        "dataset": specimen_diversity(training_eligible),
+        "test_coverage": test_coverage,
         "per_breed": by_breed,
     }

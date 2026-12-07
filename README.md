@@ -295,8 +295,9 @@ npm run build --prefix frontend      # tsc -b && vite build
 - [Breed Experiment Results v1](Documentation/Breed-Experiment-Results-v1.md) — Dataset v1 freeze comparison: shipped top-1 31.5% vs grouped 65.8% and author-held-out 57.2% (experiment only, not production).
 - [Breed Dataset v2](Documentation/Breed-Dataset-v2.md) — targeted Manx/NFO/Tonkinese collection and the independent test lockbox (35 eligible images, unseen authors).
 - [Breed Experiment Results v2](Documentation/Breed-Experiment-Results-v2.md) — same-lockbox comparison: shipped 45.7% vs frozen head 51.4% vs fine-tuned BioCLIP 51.4% top-1; 90% abstention calibration does not transfer (experiment only, not production).
+- [Breed Dataset v3](Documentation/Breed-Dataset-v3.md) — breeder-intake hardening, lockbox protection, specimen-diversity reporting and calibration-transfer investigation (no training, no threshold change).
 - [Felid Detection Audit](Documentation/Felid-Detection-Audit.md) — why dark-coated leopards and jaguars can return `NO FELINE DETECTED`, with the test matrix, false negatives and validation-gated fixes.
-- [Breeder Collection Workflow](Documentation/Breeder-Collection-Workflow.md) — consent-gated Manx/Siamese intake, animal IDs, provenance, Dataset Studio review and collection progress.
+- [Breeder Collection Workflow](Documentation/Breeder-Collection-Workflow.md) — consent-gated Manx/Tonkinese-first intake, animal/breeder IDs, provenance, Dataset Studio review and collection progress.
 - [Specimen Identity](Documentation/Specimen-Identity.md) — evidence-backed individual IDs for breed-v1, coverage (57/222 eligible identified), deliberate unknowns, and group-safe split guarantees.
 - [Dataset Readiness Audit](Documentation/Dataset-Readiness-Audit.md) — breed-evidence tiers, provenance/sync checks, split readiness and the proposed (not frozen) Dataset v1 manifest; approval required before freezing.
 - `Documentation/Decisions.md` and `AGENTS.md` — decision log and repo-specific guidance for coding agents. These files are gitignored and local-only; they are not published to GitHub.

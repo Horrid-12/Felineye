@@ -140,6 +140,11 @@ def test_stats_report_single_review_progress(dataset_root):
     assert stats["total_reviewed"] == 1 and stats["total_unreviewed"] == 2
     assert stats["total_awaiting_second"] == 0
     assert stats["total_mine"] == 1 and stats["total_verified"] == 1
+    assert stats["total_needs_human_review"] == 2
+    assert stats["total_automated_rejected"] == 0
+    assert stats["reviewers"] == {REV: 1}
+    assert stats["human_verification_complete"] is False
+    assert stats["per_breed"][item["breed_id"]]["human_verified"] == 1
     after = client.get("/api/dataset-review/candidates", headers=_h()).json()["items"][0]
     assert after["status"] == "verified" and after["review_count"] == 1
     assert after["my_decision"] == "approved" and after["reviewers"] == [REV]
@@ -162,6 +167,9 @@ def test_human_review_supersedes_quality_gate_only_rejection(dataset_root):
     gated = client.get("/api/dataset-review/candidates", headers=_h()).json()["items"][0]
     assert gated["status"] == "rejected" and gated["review_count"] == 0
     assert gated["my_decision"] is None
+    gated_stats = client.get("/api/dataset-review/stats", headers=_h()).json()
+    assert gated_stats["total_automated_rejected"] == 1
+    assert gated_stats["total_needs_human_review"] == 3
 
     res = client.post(
         f"/api/dataset-review/candidates/{item['id'][:16]}/review",

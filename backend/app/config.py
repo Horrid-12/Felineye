@@ -135,6 +135,10 @@ class Settings(BaseModel):
     dataset_root: str = os.getenv(
         "DATASET_ROOT", str(BASE_DIR / "datasets" / "breed-v1")
     )
+    # Independent test lockbox used only for read-only coverage reporting.
+    breed_test_root: str = os.getenv(
+        "BREED_TEST_ROOT", str(BASE_DIR / "datasets" / "breed-v2-test")
+    )
     # Shared secret for reviewer sessions. Empty disables login entirely.
     reviewer_session_secret: str = os.getenv("REVIEWER_SESSION_SECRET", "")
     # Comma-separated allow-list of reviewer handles for login.
