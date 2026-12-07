@@ -60,20 +60,25 @@ pending candidates**: Manx 1, NFO 6, Siamese 10, Siberian 10, Tonkinese 0. The
 Manx/Tonkinese exhaustion is measured again in that run: Manx had 86
 author-excluded, 45 already collected and 3 monochrome/integrity failures;
 Tonkinese had 63 author-excluded, 50 already collected, 27 author-capped and 4
-near-duplicates. These 27 are unreviewed candidates, not training data.
+near-duplicates. These 27 are unreviewed candidates, not training data at collection time. They
+were reviewed on 2026-12-07: 23 approved and 4 rejected/ambiguous, leaving
+**270 verified rows and 0 pending**. The 23 newly approved rows were then
+classified `animal_photograph` on the reviewer's confirmation, raising the
+eligible pool to **265** (Siamese 86, NFO 59, Tonkinese 45, Siberian 42,
+Manx 33).
 
-## Specimen diversity (training pool: train 242 + val 57 images)
+## Specimen diversity (training pool: train 265 + val 57 images)
 
 | Breed | Images | Unique individuals | Identified | Unknown ID | Max images/individual |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Manx | 40 | 2 | 6 | 34 | 4 |
-| Norwegian Forest Cat | 65 | **1** | 2 | 63 | 2 |
-| Siamese | 96 | 7 | 25 | 71 | 8 |
-| Siberian | 43 | 3 | 7 | 36 | 3 |
+| Manx | 41 | 2 | 6 | 35 | 4 |
+| Norwegian Forest Cat | 71 | **1** | 2 | 69 | 2 |
+| Siamese | 104 | 7 | 25 | 79 | 8 |
+| Siberian | 51 | 3 | 7 | 44 | 3 |
 | Tonkinese | 55 | 6 | 20 | 35 | 7 |
 
 These are image counts, not independent cats. NFO remains the clearest author
-dependency: 65 pool images resolve to one recorded individual (the Elma
+dependency: 71 pool images resolve to one recorded individual (the Elma
 household), which is why its held-out behaviour collapses. Most rows still have
 no identity evidence; unknown identity is reported, never guessed.
 
@@ -87,7 +92,7 @@ no identity evidence; unknown identity is reported, never guessed.
 | Siberian | 7 | 7 | provisional | 0 | 3 |
 | Tonkinese | 3 | 3 | insufficient | 2 | 7 |
 
-The lockbox is independent of the 299-row train/val pool: no SHA-256, id,
+The lockbox is independent of the 322-row train/val pool: no SHA-256, id,
 title, author, individual, cattery or pHash ≤ 10 overlap. All 35 frozen test rows
 were checked, not only the per-breed slices.
 
