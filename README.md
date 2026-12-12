@@ -59,6 +59,38 @@
 
 ---
 
+##  Screenshots
+
+### Light mode
+
+<img src="screenshots/01-home-light.png" alt="Felineye home page in light mode" width="880">
+
+<img src="screenshots/02-identify-results-light.png" alt="Paw Scanner identification result for a domestic cat photo" width="880">
+
+<img src="screenshots/03-species-atlas-light.png" alt="Species Atlas wild species grid in light mode" width="880">
+
+<img src="screenshots/04-species-detail-light.png" alt="Lion species detail page in light mode" width="880">
+
+<img src="screenshots/05-field-journal-light.png" alt="Field Journal collection page in light mode" width="880">
+
+<img src="screenshots/06-observations-light.png" alt="Observations page in light mode" width="880">
+
+### Dark mode
+
+<img src="screenshots/07-home-dark.png" alt="Felineye home page in dark mode" width="880">
+
+<img src="screenshots/08-identify-scanner-dark.png" alt="Paw Scanner upload dropzone in dark mode" width="880">
+
+<img src="screenshots/09-atlas-domestic-dark.png" alt="Domestic breeds grid in dark mode" width="880">
+
+<img src="screenshots/10-breed-detail-dark.png" alt="Maine Coon breed detail page in dark mode" width="880">
+
+<img src="screenshots/11-dataset-review-dark.png" alt="Dataset Review sign-in gate in dark mode" width="880">
+
+<p><img src="screenshots/12-home-mobile-dark.png" alt="Felineye home page on mobile in dark mode" width="360"></p>
+
+---
+
 ##  Quick Start Guide
 
 ### ⚡ One-Command Full-Stack Launch (Backend + Frontend)
