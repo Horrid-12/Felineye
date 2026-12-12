@@ -84,16 +84,11 @@
 <img src="screenshots/09-atlas-domestic-dark.png" alt="Domestic breeds grid in dark mode" width="880">
 
 <img src="screenshots/10-breed-detail-dark.png" alt="Maine Coon breed detail page in dark mode" width="880">
-
-<img src="screenshots/11-dataset-review-dark.png" alt="Dataset Review sign-in gate in dark mode" width="880">
-
-<p><img src="screenshots/12-home-mobile-dark.png" alt="Felineye home page on mobile in dark mode" width="360"></p>
-
 ---
 
 ##  Quick Start Guide
 
-### ⚡ One-Command Full-Stack Launch (Backend + Frontend)
+### One-Command Full-Stack Launch (Backend + Frontend)
 
 Start both the FastAPI backend and Vite frontend concurrently with unified logging and graceful shutdown:
 
