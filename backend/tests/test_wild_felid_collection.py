@@ -1,0 +1,173 @@
+"""Offline tests for wild Felidae staging collection (iNaturalist + GBIF)."""
+import io
+import json
+import random
+from pathlib import Path
+
+import pytest
+from PIL import Image, ImageDraw
+
+from backend.app.services.breed_dataset import dhash64, hamming, load_manifest
+from backend.app.services.wild_felid_collection import (
+    collect_wild_felid_media,
+    list_gbif_candidates,
+    list_inaturalist_candidates,
+)
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def _block_image(seed):
+    rnd = random.Random(seed)
+    im = Image.new("RGB", (600, 600), (0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    for _ in range(40):
+        x, y = rnd.randrange(600), rnd.randrange(600)
+        draw.rectangle([x, y, x + rnd.randrange(40, 220), y + rnd.randrange(40, 220)],
+                       fill=(rnd.randrange(256), rnd.randrange(256), rnd.randrange(256)))
+    return im
+
+
+def _unique_images(n, start):
+    out = []
+    seed = start
+    while len(out) < n:
+        im = _block_image(seed)
+        seed += 1
+        h = dhash64(im)
+        if all(hamming(h, dhash64(other)) > 10 for other in out):
+            out.append(im)
+    return out
+
+
+def _jpeg(im):
+    buf = io.BytesIO()
+    im.save(buf, format="JPEG", quality=90)
+    return buf.getvalue()
+
+
+def _inat_client(photos):
+    class FakeInat:
+        def api(self, url, params):
+            assert params["quality_grade"] == "research"
+            assert "cc-by-nc" not in params["photo_license"]
+            return {"results": [{
+                "id": 9001, "uri": "https://www.inaturalist.org/observations/9001",
+                "quality_grade": "research", "observed_on": "2026-05-01",
+                "description": "wild cat",
+                "place_guess": "Somewhere", "geojson": {"coordinates": [1.0, 2.0]},
+                "user": {"login": "observer"},
+                "photos": photos,
+            }]}
+
+    return FakeInat()
+
+
+def test_inaturalist_listing_keeps_licensed_photos_and_drops_coordinates():
+    photos = [
+        {"id": 1, "license_code": "cc-by",
+         "attribution": "(c) Graham Whittaker, some rights reserved (CC BY)",
+         "url": "https://inat.test/photos/1/square.jpg",
+         "original_dimensions": {"width": 800, "height": 600}},
+        {"id": 2, "license_code": "cc-by-nc",
+         "attribution": "(c) Someone, some rights reserved (CC BY-NC)",
+         "url": "https://inat.test/photos/2/square.jpg",
+         "original_dimensions": {"width": 800, "height": 600}},
+        {"id": 3, "license_code": "cc0", "attribution": "",
+         "url": "https://inat.test/photos/3/square.jpg",
+         "original_dimensions": {"width": 120, "height": 90}},
+    ]
+    rows = list_inaturalist_candidates(
+        _inat_client(photos), "panthera-uncia", "Panthera uncia", 74831, limit=10)
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["source"] == "inaturalist"
+    assert row["author"] == "Graham Whittaker"
+    assert row["license"] == "CC BY"
+    assert row["url"].endswith("/original.jpg")
+    assert row["description_url"].endswith("/observations/9001")
+    assert "geojson" not in row and "coordinates" not in row
+
+
+def test_gbif_listing_filters_nc_media_and_missing_creators():
+    class FakeGbif:
+        def api(self, url, params):
+            assert params["mediaType"] == "StillImage"
+            return {"results": [{
+                "key": 555, "basisOfRecord": "HUMAN_OBSERVATION",
+                "eventDate": "2026-04-02T10:00:00",
+                "references": "https://www.gbif.org/occurrence/555",
+                "institutionCode": "iNaturalist",
+                "media": [
+                    {"identifier": "https://gbif.test/ok.jpg", "creator": "Alice One",
+                     "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+                     "width": 900, "height": 700},
+                    {"identifier": "https://gbif.test/nc.jpg", "creator": "Bob Two",
+                     "license": "http://creativecommons.org/licenses/by-nc/4.0/"},
+                    {"identifier": "https://gbif.test/noauthor.jpg", "creator": "",
+                     "license": "http://creativecommons.org/licenses/by/4.0/"},
+                ],
+            }]}
+
+    rows = list_gbif_candidates(FakeGbif(), "panthera-uncia", "Panthera uncia", 74831, limit=10)
+    assert len(rows) == 1
+    assert rows[0]["license"] == "CC BY-SA 4.0"
+    assert rows[0]["author"] == "Alice One"
+    assert rows[0]["description_url"] == "https://www.gbif.org/occurrence/555"
+    assert rows[0]["observed_on"] == "2026-04-02"
+
+
+def _candidate(url, author, external_id):
+    return {"url": url, "author": author, "external_id": external_id,
+            "source": "inaturalist", "provider": "inaturalist",
+            "license": "CC BY", "license_url": "", "title": "cat",
+            "description_url": "https://example.test/1", "description": "",
+            "quality_grade": "research", "observed_on": "2026-01-01",
+            "retrieval": "inat:taxon", "width": 600, "height": 600}
+
+
+def test_catalog_taxon_ids_match_resolved_file():
+    catalog = json.loads((REPO / "backend/app/data/species_catalog.json").read_text(encoding="utf-8"))
+    resolved = json.loads((REPO / "backend/app/data/taxon_ids.json").read_text(encoding="utf-8"))["species"]
+    assert {s["id"] for s in catalog["species"]} == set(resolved)
+    for species in catalog["species"]:
+        row = resolved[species["id"]]
+        assert species["scientific_name"] == row["scientific_name"]
+        assert species["inaturalist_taxon_id"] == row["inaturalist_taxon_id"]
+        assert species["gbif_taxon_key"] == row["gbif_taxon_key"]
+    inat = [s["inaturalist_taxon_id"] for s in catalog["species"]]
+    gbif = [s["gbif_taxon_key"] for s in catalog["species"]]
+    assert len(set(inat)) == len(inat)
+    assert len(set(gbif)) == len(gbif)
+
+
+def test_collector_writes_pending_staging_rows_and_caps_authors(tmp_path):
+    images = _unique_images(4, 900)
+    blobs = {f"u{i}": _jpeg(im) for i, im in enumerate(images)}
+    candidates = [
+        _candidate("u0", "Alice One", "1"),
+        _candidate("u1", "Alice One", "2"),
+        _candidate("u2", "Alice One", "3"),
+        _candidate("u3", "Bob Two", "4"),
+    ]
+    counts = collect_wild_felid_media(
+        "panthera-uncia", "Panthera uncia", candidates,
+        downloader=lambda url, dest: dest.write_bytes(blobs[url]),
+        staging_root=tmp_path / "wild", quota=4, max_new_per_author=2,
+    )
+    assert counts["capped_author"] == 1
+    assert counts["written"] == 3
+    rows = load_manifest(tmp_path / "wild/manifest.jsonl")
+    assert {row["review_status"] for row in rows} == {"pending"}
+    assert {row["training_eligible"] for row in rows} == {False}
+    assert {row["partition"] for row in rows} == {"staging"}
+    assert all(row["dataset"] == "wild-felid" for row in rows)
+
+
+def test_collector_refuses_breed_roots(tmp_path):
+    with pytest.raises(ValueError):
+        collect_wild_felid_media(
+            "panthera-uncia", "Panthera uncia", [],
+            downloader=lambda url, dest: None,
+            staging_root=tmp_path / "breed-v1" / "staging",
+        )

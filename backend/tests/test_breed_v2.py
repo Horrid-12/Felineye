@@ -17,6 +17,7 @@ from backend.app.services.breed_v2_collection import (
     diversity_tags,
     independence_report,
     list_openverse_candidates,
+    list_flickr_candidates,
     order_diverse_candidates,
 )
 from backend.app.services.breed_v2_partition import apply_partition_assignments
@@ -181,6 +182,34 @@ def test_openverse_listing_maps_licence_and_filters_relevance():
     assert rows[0]["source"] == "openverse"
     assert rows[0]["diversity_tags"]["lighting_setting"] == ["daylight", "indoor"] or \
         set(rows[0]["diversity_tags"]["lighting_setting"]) == {"daylight", "indoor"}
+
+
+def test_flickr_listing_maps_licence_and_rejects_restricted_media():
+    class FakeFlickr:
+        def api(self, method, params):
+            assert method == "flickr.photos.search"
+            assert params["license"] == "4,5,7,8,9,10"
+            return {"stat": "ok", "photos": {"photo": [
+                {"id": "1", "owner": "11", "ownername": "Alice One",
+                 "title": "Tonkinese cat portrait", "tags": "tonkinese mink",
+                 "description": {"_content": "indoor daylight"},
+                 "license": "4", "url_o": "https://example.test/t1.jpg",
+                 "o_width": "1024", "o_height": "768"},
+                {"id": "2", "owner": "12", "ownername": "Bob Two",
+                 "title": "Tonkinese cat", "tags": "tonkinese",
+                 "description": {"_content": ""}, "license": "2",
+                 "url_o": "https://example.test/t2.jpg", "o_width": "1024", "o_height": "768"},
+                {"id": "3", "owner": "13", "ownername": "Carol Three",
+                 "title": "Siamese cat portrait", "tags": "siamese",
+                 "description": {"_content": ""}, "license": "4",
+                 "url_o": "https://example.test/s1.jpg", "o_width": "1024", "o_height": "768"},
+            ]}}
+
+    rows = list_flickr_candidates(FakeFlickr(), "tonkinese", limit=10, queries=["Tonkinese cat"])
+    assert len(rows) == 1
+    assert rows[0]["source"] == "flickr"
+    assert rows[0]["license"] == "CC BY 2.0"
+    assert rows[0]["description_url"] == "https://www.flickr.com/photos/11/1"
 
 
 def _partition_row(i, breed, author):

@@ -1,7 +1,7 @@
 {
  "status": "PROPOSED_NOT_FROZEN",
  "version": "breed-v1-proposed",
- "generated": "2026-12-08",
+ "generated": "2026-12-16",
  "note": "Proposal only. No immutable snapshot exists; training requires explicit approval after review of blockers/warnings.",
  "source_hashes": {
   "manifest.jsonl": "1e9fc0336a2fbcb07d3393e7cb9badd4fd23b2ff63c79ec7c77bd523a323c927",

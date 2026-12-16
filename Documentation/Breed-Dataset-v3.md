@@ -45,7 +45,43 @@ The v2 test lockbox was read for measurement, never for selection.
   `Verify next` / per-breed entry into the review workspace. Nothing
   auto-approves.
 
-## Collection progress
+## Source strategy
+
+Domestic breeds do not exist in biodiversity databases, and the public image
+hosts are nearly exhausted for Manx and Tonkinese. Sources are therefore split
+by taxon rather than by convenience:
+
+- **Manx, Norwegian Forest Cat, Tonkinese and the other breeds**: breeder and
+  documented-cattery intake is the primary route (consent-gated, in Dataset
+  Studio). Public discovery is supplementary and now spans Wikimedia Commons,
+  Openverse with upstream-source filters, and an optional direct Flickr adapter
+  (`FLICKR_API_KEY`; skipped when unset). Openverse `--openverse-providers
+  flickr` surfaces Flickr-origin media without a key.
+- **Wild Felidae**: a separate staging pipeline
+  (`backend/scripts/collect_wild_felids.py`, `wild_felid_collection.py`) reads
+  research-grade iNaturalist observations and GBIF human-observation media,
+  accepts only CC0 / CC BY / CC BY-SA / public-domain files with a named author,
+  and stores no coordinates. Rows land `pending`, `training_eligible=False`,
+  `partition="staging"`; breed roots are refused by the collector.
+- **Identifiers**: 38 of the 41 catalog iNaturalist/GBIF identifiers were wrong.
+  `backend/scripts/resolve_taxon_ids.py` re-resolved all 41 from scientific
+  names into the tracked `backend/app/data/taxon_ids.json`;
+  `build_catalog.py` applies it and asserts uniqueness, and `--check` fails if
+  the live APIs drift. Taxonomy itself remains CatSG 2017 (ADR-020); the
+  external identifiers are for retrieval, not classification.
+
+A dry run of Openverse-with-Flickr for the three thin breeds listed 116 Manx,
+121 Tonkinese and 109 NFO candidates (107/90/106 author-fresh). That is
+discovery, not specimen supply: the lockbox queues already hold 10 Manx and 13
+Tonkinese ambiguous rows, so the binding constraint is human evidence review,
+not candidate volume. Several of those rows name individual cats (for example
+*Chatelaine* and *Tropea* for Manx; *Edison Bear*, *Chandelle* and
+*Vegas/Chandel/Tuscany* for Tonkinese), which is exactly the kind of evidence a
+reviewer can confirm; the rest name no breed and must stay uncertain. A 19-image
+wild-felid pilot (manul 8, snow leopard 11) validated the iNaturalist/GBIF path
+end to end with checksums and no coordinates.
+
+
 
 No breeder-consented rows existed at audit time, so none are claimed. Every
 intake breed still has a 30-image breeder target, with Manx and Tonkinese first.

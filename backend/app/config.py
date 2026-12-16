@@ -155,6 +155,8 @@ class Settings(BaseModel):
 
     # External Wildlife APIs
     inaturalist_api_base: str = os.getenv("INATURALIST_API_BASE", "https://api.inaturalist.org/v1")
+    # Optional: Flickr discovery is supplementary and skipped when unset.
+    flickr_api_key: str = os.getenv("FLICKR_API_KEY", "")
     request_timeout_seconds: float = 8.0
 
 

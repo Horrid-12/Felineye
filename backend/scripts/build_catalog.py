@@ -5,6 +5,16 @@ Generates the comprehensive curated Felidae species catalog with all major recog
 import json
 from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+TAXON_IDS_PATH = REPO_ROOT / "backend/app/data/taxon_ids.json"
+
+
+def _resolved_taxon_ids() -> dict:
+    """Live-resolved iNaturalist/GBIF identifiers (backend/scripts/resolve_taxon_ids.py)."""
+    payload = json.loads(TAXON_IDS_PATH.read_text(encoding="utf-8"))
+    return payload["species"]
+
+
 SPECIES = [
     # --- PANTHERA LINEAGE ---
     {
@@ -2112,6 +2122,10 @@ def _enrich_species(item):
     record["rank"] = "species"
     record["parent_id"] = None
     record["taxonomy_source"] = "IUCN/SSC Cat Specialist Group (Kitchener et al. 2017)"
+    resolved = _resolved_taxon_ids().get(record["id"])
+    if resolved:
+        record["inaturalist_taxon_id"] = resolved["inaturalist_taxon_id"]
+        record["gbif_taxon_key"] = resolved["gbif_taxon_key"]
     record.setdefault(
         "provenance",
         {
@@ -2151,6 +2165,15 @@ def _validate(species, breeds, hybrids):
     for item in species:
         assert item["image_url"], f"{item['id']}: missing image"
         assert item["provenance"], f"{item['id']}: missing provenance"
+        assert item.get("inaturalist_taxon_id"), f"{item['id']}: missing iNaturalist taxon id"
+        assert item.get("gbif_taxon_key"), f"{item['id']}: missing GBIF taxon key"
+
+    resolved = _resolved_taxon_ids()
+    assert set(resolved) == species_ids, "taxon_ids.json is out of sync with the species list"
+    inat_ids = [item["inaturalist_taxon_id"] for item in species]
+    gbif_keys = [item["gbif_taxon_key"] for item in species]
+    assert len(set(inat_ids)) == len(inat_ids), "duplicate iNaturalist taxon ids"
+    assert len(set(gbif_keys)) == len(gbif_keys), "duplicate GBIF taxon keys"
 
     return wild, domestic
 

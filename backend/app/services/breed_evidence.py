@@ -376,12 +376,16 @@ def _short_author(name: Any) -> str:
 def render_markdown(report: Dict[str, Any]) -> str:
     """Human-readable Dataset Readiness Audit from a readiness report dict."""
     lines: List[str] = []
-    lines.append("# Dataset Readiness Audit — Breed v1 (proposed freeze)")
+    total = report["audit"].get("total_records", "")
+    lines.append(f"# Dataset Readiness Audit — {total}-record proposal "
+                 "(manifest `breed-v1-proposed`)")
     lines.append("")
     lines.append(f"**Generated:** {report['generated']} · **Verdict:** `{report['verdict']}`")
     lines.append("")
-    lines.append("This is a proposal audit only. No immutable freeze snapshot has "
-                 "been created and no training has been started; approval is "
+    lines.append(f"This is a proposal audit for the {total}-record eligible pool only. "
+                 "No immutable snapshot has been created from this proposal (the "
+                 "earlier 222-image `breed-v1-freeze-2026-12-06` and v2 freezes remain "
+                 "separate snapshots), and no training has been started; approval is "
                  "required before freezing.")
     lines.append("")
     lines.append("## Blockers")

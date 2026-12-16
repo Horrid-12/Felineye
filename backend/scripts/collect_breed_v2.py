@@ -26,12 +26,13 @@ REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from backend.app.config import settings  # noqa: E402
 from backend.app.services.breed_dataset import CommonsClient, legacy_test_hashes, load_manifest  # noqa: E402
 from backend.app.services.breed_training_audit import normalize_title  # noqa: E402
 from backend.app.services.breed_v2_collection import (  # noqa: E402
-    STUDY_BREEDS, OpenverseClient, author_key, collect_v2_candidates,
-    independence_report, list_commons_candidates, list_openverse_candidates,
-    order_diverse_candidates,
+    STUDY_BREEDS, FlickrClient, OpenverseClient, author_key, collect_v2_candidates,
+    independence_report, list_commons_candidates, list_flickr_candidates,
+    list_openverse_candidates, order_diverse_candidates,
 )
 
 DEFAULT_TRAIN_ROOT = REPO / "backend/datasets/breed-v1"
@@ -62,7 +63,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mode", choices=["lockbox", "train"], default="lockbox")
     parser.add_argument("--breeds", default=",".join(STUDY_BREEDS),
                         help="comma list or 'all' study breeds")
-    parser.add_argument("--sources", default="all", choices=["all", "commons", "openverse"])
+    parser.add_argument("--sources", default="all", choices=["all", "commons", "openverse", "flickr"])
+    parser.add_argument("--openverse-providers", default="",
+                        help="comma list of Openverse upstream sources (e.g. flickr)")
     parser.add_argument("--target-root", type=Path, default=None)
     parser.add_argument("--train-root", type=Path, default=DEFAULT_TRAIN_ROOT)
     parser.add_argument("--lockbox-root", type=Path, default=DEFAULT_LOCKBOX_ROOT)
@@ -99,6 +102,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.sources in ("all", "commons") else None
     openverse_client = OpenverseClient(min_interval=2.0) \
         if args.sources in ("all", "openverse") else None
+    flickr_client = None
+    if args.sources in ("all", "flickr"):
+        if settings.flickr_api_key:
+            flickr_client = FlickrClient(settings.flickr_api_key,
+                                         min_interval=args.min_interval)
+        else:
+            print("[warn] FLICKR_API_KEY not set; Flickr discovery skipped")
+    openverse_providers = [s.strip() for s in args.openverse_providers.split(",") if s.strip()]
     max_total = args.max_total_per_author
     if max_total is None:
         max_total = args.max_per_author if args.mode == "lockbox" else 3
@@ -112,14 +123,22 @@ def main(argv: list[str] | None = None) -> int:
                 depth=args.depth, max_categories=args.max_categories,
             ))
         openverse_urls = set()
+        flickr_urls = set()
         if openverse_client is not None:
-            ov = list_openverse_candidates(openverse_client, breed, limit=args.openverse_limit)
+            ov = list_openverse_candidates(
+                openverse_client, breed, limit=args.openverse_limit,
+                sources=openverse_providers or None)
             openverse_urls = {str(c.get("url")) for c in ov}
             candidates.extend(ov)
+        if flickr_client is not None:
+            fl = list_flickr_candidates(flickr_client, breed, limit=args.openverse_limit)
+            flickr_urls = {str(c.get("url")) for c in fl}
+            candidates.extend(fl)
         candidates = _dedupe(candidates)
         print(f"== {breed}: listed={len(candidates)} "
               f"commons_requests={commons_client.requests if commons_client else 0} "
-              f"openverse_requests={openverse_client.requests if openverse_client else 0}")
+              f"openverse_requests={openverse_client.requests if openverse_client else 0} "
+              f"flickr_requests={flickr_client.requests if flickr_client else 0}")
         if args.dry_run:
             ordered = order_diverse_candidates(candidates, breed)
             from backend.app.services.breed_v2_collection import author_matches_any
@@ -137,13 +156,17 @@ def main(argv: list[str] | None = None) -> int:
             }
             continue
 
-        def download(url: str, destination: Path, _ov=openverse_urls) -> None:
+        def download(url: str, destination: Path, _ov=openverse_urls, _fl=flickr_urls) -> None:
             if url in _ov and openverse_client is not None:
                 openverse_client.download(url, destination)
+            elif url in _fl and flickr_client is not None:
+                flickr_client.download(url, destination)
             elif commons_client is not None:
                 commons_client.download(url, destination)
             elif openverse_client is not None:
                 openverse_client.download(url, destination)
+            elif flickr_client is not None:
+                flickr_client.download(url, destination)
             else:  # pragma: no cover - guarded by --sources
                 raise RuntimeError("no downloader configured")
 

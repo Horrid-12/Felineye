@@ -1,0 +1,338 @@
+{
+  "generated": "2026-12-16",
+  "source": {
+    "inaturalist": "https://api.inaturalist.org/v1/taxa",
+    "gbif": "https://api.gbif.org/v1/species/match"
+  },
+  "note": "Resolved from scientific names; verified against the live taxa APIs.",
+  "species": {
+    "panthera-leo": {
+      "scientific_name": "Panthera leo",
+      "inaturalist_taxon_id": 41964,
+      "inaturalist_name": "Panthera leo",
+      "gbif_taxon_key": 5219404,
+      "gbif_name": "Panthera leo (Linnaeus, 1758)",
+      "gbif_status": "ACCEPTED"
+    },
+    "panthera-tigris": {
+      "scientific_name": "Panthera tigris",
+      "inaturalist_taxon_id": 41967,
+      "inaturalist_name": "Panthera tigris",
+      "gbif_taxon_key": 5219416,
+      "gbif_name": "Panthera tigris (Linnaeus, 1758)",
+      "gbif_status": "ACCEPTED"
+    },
+    "panthera-onca": {
+      "scientific_name": "Panthera onca",
+      "inaturalist_taxon_id": 41970,
+      "inaturalist_name": "Panthera onca",
+      "gbif_taxon_key": 5219426,
+      "gbif_name": "Panthera onca (Linnaeus, 1758)",
+      "gbif_status": "ACCEPTED"
+    },
+    "panthera-pardus": {
+      "scientific_name": "Panthera pardus",
+      "inaturalist_taxon_id": 41963,
+      "inaturalist_name": "Panthera pardus",
+      "gbif_taxon_key": 5219436,
+      "gbif_name": "Panthera pardus (Linnaeus, 1758)",
+      "gbif_status": "ACCEPTED"
+    },
+    "panthera-uncia": {
+      "scientific_name": "Panthera uncia",
+      "inaturalist_taxon_id": 74831,
+      "inaturalist_name": "Panthera uncia",
+      "gbif_taxon_key": 5787213,
+      "gbif_name": "Panthera uncia (Schreber, 1775)",
+      "gbif_status": "SYNONYM"
+    },
+    "neofelis-nebulosa": {
+      "scientific_name": "Neofelis nebulosa",
+      "inaturalist_taxon_id": 41972,
+      "inaturalist_name": "Neofelis nebulosa",
+      "gbif_taxon_key": 2435079,
+      "gbif_name": "Neofelis nebulosa (Griffith, 1821)",
+      "gbif_status": "ACCEPTED"
+    },
+    "neofelis-diardi": {
+      "scientific_name": "Neofelis diardi",
+      "inaturalist_taxon_id": 74753,
+      "inaturalist_name": "Neofelis diardi",
+      "gbif_taxon_key": 5787229,
+      "gbif_name": "Neofelis diardi (G.Cuvier, 1823)",
+      "gbif_status": "ACCEPTED"
+    },
+    "catopuma-temminckii": {
+      "scientific_name": "Catopuma temminckii",
+      "inaturalist_taxon_id": 569307,
+      "inaturalist_name": "Catopuma temminckii",
+      "gbif_taxon_key": 2435094,
+      "gbif_name": "Catopuma temminckii (Vigors & Horsfield, 1827)",
+      "gbif_status": "ACCEPTED"
+    },
+    "catopuma-badia": {
+      "scientific_name": "Catopuma badia",
+      "inaturalist_taxon_id": 569306,
+      "inaturalist_name": "Catopuma badia",
+      "gbif_taxon_key": 2435093,
+      "gbif_name": "Catopuma badia (Gray, 1874)",
+      "gbif_status": "ACCEPTED"
+    },
+    "pardofelis-marmorata": {
+      "scientific_name": "Pardofelis marmorata",
+      "inaturalist_taxon_id": 42033,
+      "inaturalist_name": "Pardofelis marmorata",
+      "gbif_taxon_key": 2435089,
+      "gbif_name": "Pardofelis marmorata (Martin, 1837)",
+      "gbif_status": "ACCEPTED"
+    },
+    "caracal-caracal": {
+      "scientific_name": "Caracal caracal",
+      "inaturalist_taxon_id": 42042,
+      "inaturalist_name": "Caracal caracal",
+      "gbif_taxon_key": 2435010,
+      "gbif_name": "Caracal caracal (Schreber, 1776)",
+      "gbif_status": "ACCEPTED"
+    },
+    "caracal-aurata": {
+      "scientific_name": "Caracal aurata",
+      "inaturalist_taxon_id": 74146,
+      "inaturalist_name": "Caracal auratus",
+      "gbif_taxon_key": 5787236,
+      "gbif_name": "Caracal aurata (Temminck, 1827)",
+      "gbif_status": "SYNONYM"
+    },
+    "leptailurus-serval": {
+      "scientific_name": "Leptailurus serval",
+      "inaturalist_taxon_id": 42025,
+      "inaturalist_name": "Leptailurus serval",
+      "gbif_taxon_key": 2435172,
+      "gbif_name": "Leptailurus serval (Schreber, 1776)",
+      "gbif_status": "ACCEPTED"
+    },
+    "leopardus-pardalis": {
+      "scientific_name": "Leopardus pardalis",
+      "inaturalist_taxon_id": 41997,
+      "inaturalist_name": "Leopardus pardalis",
+      "gbif_taxon_key": 2434982,
+      "gbif_name": "Leopardus pardalis (Linnaeus, 1758)",
+      "gbif_status": "ACCEPTED"
+    },
+    "leopardus-wiedii": {
+      "scientific_name": "Leopardus wiedii",
+      "inaturalist_taxon_id": 41988,
+      "inaturalist_name": "Leopardus wiedii",
+      "gbif_taxon_key": 2434950,
+      "gbif_name": "Leopardus wiedii (Schinz, 1821)",
+      "gbif_status": "ACCEPTED"
+    },
+    "leopardus-jacobita": {
+      "scientific_name": "Leopardus jacobita",
+      "inaturalist_taxon_id": 74483,
+      "inaturalist_name": "Leopardus jacobita",
+      "gbif_taxon_key": 2434979,
+      "gbif_name": "Leopardus jacobitus (Cornalia, 1865)",
+      "gbif_status": "ACCEPTED"
+    },
+    "leopardus-guigna": {
+      "scientific_name": "Leopardus guigna",
+      "inaturalist_taxon_id": 74482,
+      "inaturalist_name": "Leopardus guigna",
+      "gbif_taxon_key": 2434923,
+      "gbif_name": "Leopardus guigna (Molina, 1782)",
+      "gbif_status": "ACCEPTED"
+    },
+    "leopardus-geoffroyi": {
+      "scientific_name": "Leopardus geoffroyi",
+      "inaturalist_taxon_id": 74481,
+      "inaturalist_name": "Leopardus geoffroyi",
+      "gbif_taxon_key": 2434942,
+      "gbif_name": "Leopardus geoffroyi (d'Orbigny & Gervais, 1844)",
+      "gbif_status": "ACCEPTED"
+    },
+    "lynx-lynx": {
+      "scientific_name": "Lynx lynx",
+      "inaturalist_taxon_id": 41979,
+      "inaturalist_name": "Lynx lynx",
+      "gbif_taxon_key": 2435240,
+      "gbif_name": "Lynx lynx (Linnaeus, 1758)",
+      "gbif_status": "ACCEPTED"
+    },
+    "lynx-rufus": {
+      "scientific_name": "Lynx rufus",
+      "inaturalist_taxon_id": 41976,
+      "inaturalist_name": "Lynx rufus",
+      "gbif_taxon_key": 2435246,
+      "gbif_name": "Lynx rufus (Schreber, 1777)",
+      "gbif_status": "ACCEPTED"
+    },
+    "lynx-canadensis": {
+      "scientific_name": "Lynx canadensis",
+      "inaturalist_taxon_id": 41974,
+      "inaturalist_name": "Lynx canadensis",
+      "gbif_taxon_key": 2435263,
+      "gbif_name": "Lynx canadensis Kerr, 1792",
+      "gbif_status": "ACCEPTED"
+    },
+    "lynx-pardinus": {
+      "scientific_name": "Lynx pardinus",
+      "inaturalist_taxon_id": 41975,
+      "inaturalist_name": "Lynx pardinus",
+      "gbif_taxon_key": 2435261,
+      "gbif_name": "Lynx pardinus (Temminck, 1827)",
+      "gbif_status": "ACCEPTED"
+    },
+    "acinonyx-jubatus": {
+      "scientific_name": "Acinonyx jubatus",
+      "inaturalist_taxon_id": 41955,
+      "inaturalist_name": "Acinonyx jubatus",
+      "gbif_taxon_key": 2435270,
+      "gbif_name": "Acinonyx jubatus (Schreber, 1775)",
+      "gbif_status": "ACCEPTED"
+    },
+    "puma-concolor": {
+      "scientific_name": "Puma concolor",
+      "inaturalist_taxon_id": 42007,
+      "inaturalist_name": "Puma concolor",
+      "gbif_taxon_key": 2435099,
+      "gbif_name": "Puma concolor (Linnaeus, 1771)",
+      "gbif_status": "ACCEPTED"
+    },
+    "herpailurus-yagouaroundi": {
+      "scientific_name": "Herpailurus yagouaroundi",
+      "inaturalist_taxon_id": 197781,
+      "inaturalist_name": "Herpailurus yagouaroundi",
+      "gbif_taxon_key": 5787224,
+      "gbif_name": "Herpailurus yagouaroundi (É.Geoffroy Saint-Hilaire, 1803)",
+      "gbif_status": "SYNONYM"
+    },
+    "otocolobus-manul": {
+      "scientific_name": "Otocolobus manul",
+      "inaturalist_taxon_id": 42029,
+      "inaturalist_name": "Otocolobus manul",
+      "gbif_taxon_key": 5219399,
+      "gbif_name": "Otocolobus manul (Pallas, 1776)",
+      "gbif_status": "SYNONYM"
+    },
+    "prionailurus-bengalensis": {
+      "scientific_name": "Prionailurus bengalensis",
+      "inaturalist_taxon_id": 922738,
+      "inaturalist_name": "Prionailurus bengalensis",
+      "gbif_taxon_key": 2434903,
+      "gbif_name": "Prionailurus bengalensis (Kerr, 1792)",
+      "gbif_status": "ACCEPTED"
+    },
+    "prionailurus-viverrinus": {
+      "scientific_name": "Prionailurus viverrinus",
+      "inaturalist_taxon_id": 41946,
+      "inaturalist_name": "Prionailurus viverrinus",
+      "gbif_taxon_key": 2434899,
+      "gbif_name": "Prionailurus viverrinus (Bennett, 1833)",
+      "gbif_status": "ACCEPTED"
+    },
+    "prionailurus-planiceps": {
+      "scientific_name": "Prionailurus planiceps",
+      "inaturalist_taxon_id": 41947,
+      "inaturalist_name": "Prionailurus planiceps",
+      "gbif_taxon_key": 2434917,
+      "gbif_name": "Prionailurus planiceps (Vigors & Horsfield, 1827)",
+      "gbif_status": "ACCEPTED"
+    },
+    "prionailurus-rubiginosus": {
+      "scientific_name": "Prionailurus rubiginosus",
+      "inaturalist_taxon_id": 41948,
+      "inaturalist_name": "Prionailurus rubiginosus",
+      "gbif_taxon_key": 2434895,
+      "gbif_name": "Prionailurus rubiginosus (I.Geoffroy Saint-Hilaire, 1831)",
+      "gbif_status": "ACCEPTED"
+    },
+    "felis-catus": {
+      "scientific_name": "Felis catus",
+      "inaturalist_taxon_id": 118552,
+      "inaturalist_name": "Felis catus",
+      "gbif_taxon_key": 2435035,
+      "gbif_name": "Felis catus Linnaeus, 1758",
+      "gbif_status": "ACCEPTED"
+    },
+    "felis-silvestris": {
+      "scientific_name": "Felis silvestris",
+      "inaturalist_taxon_id": 922459,
+      "inaturalist_name": "Felis silvestris",
+      "gbif_taxon_key": 7964291,
+      "gbif_name": "Felis silvestris Schreber, 1777",
+      "gbif_status": "ACCEPTED"
+    },
+    "felis-lybica": {
+      "scientific_name": "Felis lybica",
+      "inaturalist_taxon_id": 371414,
+      "inaturalist_name": "Felis lybica",
+      "gbif_taxon_key": 2435046,
+      "gbif_name": "Felis lybica Forster, 1780",
+      "gbif_status": "SYNONYM"
+    },
+    "felis-chaus": {
+      "scientific_name": "Felis chaus",
+      "inaturalist_taxon_id": 41961,
+      "inaturalist_name": "Felis chaus",
+      "gbif_taxon_key": 2435066,
+      "gbif_name": "Felis chaus Schreber, 1777",
+      "gbif_status": "ACCEPTED"
+    },
+    "felis-margarita": {
+      "scientific_name": "Felis margarita",
+      "inaturalist_taxon_id": 41959,
+      "inaturalist_name": "Felis margarita",
+      "gbif_taxon_key": 2435028,
+      "gbif_name": "Felis margarita Loche, 1858",
+      "gbif_status": "ACCEPTED"
+    },
+    "felis-nigripes": {
+      "scientific_name": "Felis nigripes",
+      "inaturalist_taxon_id": 41957,
+      "inaturalist_name": "Felis nigripes",
+      "gbif_taxon_key": 2435037,
+      "gbif_name": "Felis nigripes Burchell, 1824",
+      "gbif_status": "ACCEPTED"
+    },
+    "felis-bieti": {
+      "scientific_name": "Felis bieti",
+      "inaturalist_taxon_id": 569411,
+      "inaturalist_name": "Felis bieti",
+      "gbif_taxon_key": 2435040,
+      "gbif_name": "Felis bieti Milne-Edwards, 1892",
+      "gbif_status": "ACCEPTED"
+    },
+    "leopardus-tigrinus": {
+      "scientific_name": "Leopardus tigrinus",
+      "inaturalist_taxon_id": 41987,
+      "inaturalist_name": "Leopardus tigrinus",
+      "gbif_taxon_key": 2434930,
+      "gbif_name": "Leopardus tigrinus (Schreber, 1775)",
+      "gbif_status": "ACCEPTED"
+    },
+    "leopardus-guttulus": {
+      "scientific_name": "Leopardus guttulus",
+      "inaturalist_taxon_id": 544590,
+      "inaturalist_name": "Leopardus guttulus",
+      "gbif_taxon_key": 7740958,
+      "gbif_name": "Leopardus guttulus (Hensel, 1872)",
+      "gbif_status": "ACCEPTED"
+    },
+    "leopardus-colocolo": {
+      "scientific_name": "Leopardus colocolo",
+      "inaturalist_taxon_id": 926056,
+      "inaturalist_name": "Leopardus colocola",
+      "gbif_taxon_key": 2434919,
+      "gbif_name": "Leopardus colocolo (Molina, 1782)",
+      "gbif_status": "ACCEPTED"
+    },
+    "prionailurus-javanensis": {
+      "scientific_name": "Prionailurus javanensis",
+      "inaturalist_taxon_id": 922736,
+      "inaturalist_name": "Prionailurus javanensis",
+      "gbif_taxon_key": 11363942,
+      "gbif_name": "Prionailurus javanensis (Desmarest, 1816)",
+      "gbif_status": "SYNONYM"
+    }
+  }
+}
