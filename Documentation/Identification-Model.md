@@ -175,8 +175,8 @@ working and `breed_note` explains that the breed could not be estimated.
    conflicts.
 7. **Closest breed match (separate, optional)** — only when the accepted status
    is `identified_domestic_cat`. The dedicated breed classifier scores 48 classes
-   with test-time augmentation (`BREED_TTA_ENABLED`): probabilities are averaged
-   over the full image, two centre crops, and a flipped copy by averaging logits.
+   with test-time augmentation (`BREED_TTA_ENABLED`): logits from the full image,
+   two centre crops, and a flipped copy are averaged and then softmaxed.
    `decide_breed()` presents a closest visual match only if the top class is a
    curated breed, clears the confidence floor, and is clearly separated from the
    next class. When it does not clear the floor, the top curated classes are still
@@ -198,6 +198,7 @@ Configured in `backend/app/config.py` and overridable by environment variables:
 | `BIOCLIP_MIN_POSSIBLE_MELANISTIC_SIMILARITY` | `0.24` | Stopgap: a *P. pardus*/*P. onca* top candidate at or above this score becomes “possible melanistic felid” abstention when both detectors reject. Never a species acceptance or XP threshold. |
 | `BREED_MIN_CONFIDENCE` | `0.80` | Minimum top breed-classifier softmax score (TTA-averaged) |
 | `BREED_MIN_MARGIN` | `0.10` | Minimum lead over the next breed class |
+| `BREED_CONFUSABLE_MARGIN` | `0.20` | Wider minimum lead over a rival inside the same confusable breed group |
 | `BREED_TTA_ENABLED` | `true` | Average breed scores over full image + centre crops + flipped copy |
 | `QUALITY_BLUR_THRESHOLD` | `12.0` | Laplacian variance floor |
 | `QUALITY_BRIGHTNESS_MIN/MAX` | `18 / 238` | Mean luminance bounds |
@@ -222,7 +223,7 @@ The breed thresholds are separate and deliberately conservative. The source
 model's softmax scores are not calibrated, and its known confusions include
 Maine Coon ↔ Norwegian Forest and Ragdoll/Birman/Siamese. Real-photo validation
 (86 audited Wikimedia Commons photos) showed that a 0.45 floor asserted too many
-wrong close-breed matches: 49 asserted, 11 wrong (77.6% precision). With
+wrong close-breed matches: 48 asserted, 11 wrong (77.1% precision). With
 test-time augmentation (top-1 53.5%, top-3 75.6%), a 0.80 floor with the same
 0.10 margin asserted 32, with 4 wrong (87.5% precision) and a 37.2% fire rate;
 at 0.90 the same scores are 18 asserted, 0 wrong. The shipped 0.80 floor accepts
@@ -272,12 +273,12 @@ The frontend treats the server contract as authoritative and passes
 rewarded once; a different photo of an already-discovered species is logged as a
 `new_photo` with no XP; the same fingerprint is a `repeat_photo` no-op.
 
-## 6. Verification record (2026-10-25, updated 2026-12-01)
+## 6. Verification record (2026-10-25, updated 2026-12-16)
 
-Latest full run: **146 backend tests passed** (12 of them real-weight tests against
-the actual ONNX files), **61 frontend tests passed**, and `npm run build --prefix
-frontend` succeeded. The mocked and real-model suites are reported separately
-below because they prove different things.
+Latest full run: **209 backend tests passed** and **1 expected xfail** (18 of them
+real-weight tests against the actual ONNX files), **65 frontend tests passed**, and
+`npm run build --prefix frontend` succeeded. The mocked and real-model suites are
+reported separately below because they prove different things.
 
 ### Verified with the real BioCLIP + ImageNet models
 
@@ -386,7 +387,8 @@ and breed never changing XP. Mocked tests prove pipeline behaviour; they do
   Iberian, and bobcat when the top two candidates are both lynx.
 - **Domestic breeds** — a breed is never asserted from the species ranker. The
   separate breed classifier (with test-time augmentation) can present a closest
-  visual match only above 0.80 confidence and 0.10 margin; otherwise the breed
+  visual match only above 0.80 confidence, 0.10 overall margin, and 0.20 margin
+  against a rival inside a confusable breed group; otherwise the breed
   stays undetermined while the top curated classes remain visible as candidates.
   It is a visual match, not a pedigree claim. Known confusions include Maine
   Coon ↔ Norwegian Forest and Ragdoll/Birman/Siamese.
@@ -408,8 +410,8 @@ and breed never changing XP. Mocked tests prove pipeline behaviour; they do
 | --- | --- |
 | `model_unavailable` | Run `setup_identification_models.py --check`; confirm paths in `backend/app/config.py` or the `BIOCLIP_*`/`IMAGENET_*` env vars. |
 | `provider_kind: "imagenet"` under `auto` | BioCLIP ONNX or embeddings are missing. Re-run the BioCLIP export. |
-| `supports_domestic_breed: false` | Breed ONNX or label map is missing, or `BREED_CLASSIFIER_ENABLED=false`. Run `setup_identification_models.py --breed --check`. |
-| Domestic cat has no `breed` but a `breed_note` | Expected when the top class is generic/unmapped, confidence is below 0.80, or the margin is below 0.10. Inspect `breed_candidates` for the closest curated classes. |
+| `supports_domestic_breed: false` | Breed ONNX or label map is missing, or `BREED_CLASSIFIER_ENABLED=false`. Run `setup_identification_models.py --check`; if breed artefacts are missing, re-run the breed export. |
+| Domestic cat has no `breed` but a `breed_note` | Expected when the top class is generic/unmapped, confidence is below 0.80, the margin is below 0.10, or a confusable-group rival is within 0.20. Inspect `breed_candidates` for the closest curated classes. |
 | Every image is `unable_to_identify` | Check the gate is installed; inspect `feline_gate` and `quality` in the response. |
 | `is_mock: true` | `CLASSIFIER_PROVIDER=dev_mock` is set. Unset it for real inference. |
 | Health says `degraded` | No real provider is available. This is the intended honest state. |

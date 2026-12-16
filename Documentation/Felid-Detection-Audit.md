@@ -16,7 +16,7 @@ uniformly black felid before species ranking or XP are reached.
 
 `POST /api/identify` (`backend/app/routes/identify.py:15`) validates the upload,
 keeps the image in memory, and calls `pipeline.identify()`
-(`backend/app/services/identification/pipeline.py:496`). The default provider is
+(`backend/app/services/identification/pipeline.py:525`). The default provider is
 BioCLIP ViT-B/16 with the MobileNetV2-12 ImageNet gate
 (`bioclip_classifier.py`, `imagenet_gate.py`).
 
@@ -39,7 +39,8 @@ resized and classified whole:
    - both false → feline **not** detected, no conflict;
    - disagreement → `content_conflict`, unless the gate is strong enough to rescue
      (`top label is feline` or `feline mass >= 0.40`, and BioCLIP evidence `>= -0.05`).
-4. `pipeline.py:573` converts “not detected” into `non_feline_detected`; the frontend
+4. `pipeline.py:602` checks for the melanistic stopgap (lines 604-617), then
+   converts “not detected” into `non_feline_detected`; the frontend
    maps that status to `NO FELINE DETECTED` (`IdentifyPage.tsx:57,216`).
 
 The quality gate is not responsible: `assess_image_quality()` runs before inference

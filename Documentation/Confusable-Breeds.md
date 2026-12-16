@@ -1,6 +1,6 @@
 # Confusable Breed Groups
 
-**Status:** Implemented (backend + frontend + regression tests). Production thresholds unchanged (`BREED_MIN_CONFIDENCE 0.80`, `BREED_MIN_MARGIN 0.10`).
+**Status:** Implemented (backend + frontend + regression tests). Base breed thresholds unchanged (`BREED_MIN_CONFIDENCE 0.80`, `BREED_MIN_MARGIN 0.10`); the new confusable-group margin is `BREED_CONFUSABLE_MARGIN 0.20`.
 
 ## Groups (visual-confusion only, `policy.CONFUSABLE_BREED_GROUPS`)
 

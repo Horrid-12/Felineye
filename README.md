@@ -298,7 +298,7 @@ Run all tests from the **repository root** (tests import `backend.app.*`):
 ```bash
 backend\.venv\Scripts\python.exe -m pytest backend/tests -q
 ```
-This covers image validation, all identification outcomes, breed acceptance/abstention, taxonomy filters, and API contracts. Twelve additional tests load the **real BioCLIP + ImageNet + breed weights** and their photographic fixtures; they skip automatically when the gitignored weights are absent, so run the model setup first to exercise them.
+This covers image validation, all identification outcomes, breed acceptance/abstention, taxonomy filters, and API contracts. Eighteen additional tests load the **real BioCLIP + ImageNet + breed weights** and their photographic fixtures (including one expected xfail for the melanistic-leopard gate); they skip automatically when the gitignored weights are absent, so run the model setup first to exercise them.
 
 ### Frontend Tests & Build
 ```bash
@@ -306,7 +306,7 @@ npm test --prefix frontend
 npm run build --prefix frontend      # tsc -b && vite build
 ```
 
-**Verified on 2026-12-01:** 146 backend tests passed (including the 12 real-weight tests), 61 frontend tests passed, and the production build succeeded.
+**Verified on 2026-12-16:** 209 backend tests passed (1 expected xfail, including 18 real-weight tests), 65 frontend tests passed, and the production build succeeded.
 
 ---
 
@@ -326,7 +326,7 @@ npm run build --prefix frontend      # tsc -b && vite build
 - [Felid Detection Audit](Documentation/Felid-Detection-Audit.md) — why dark-coated leopards and jaguars can return `NO FELINE DETECTED`, with the test matrix, false negatives and validation-gated fixes.
 - [Breeder Collection Workflow](Documentation/Breeder-Collection-Workflow.md) — consent-gated Manx/Tonkinese-first intake, animal/breeder IDs, provenance, Dataset Studio review and collection progress.
 - [Specimen Identity](Documentation/Specimen-Identity.md) — evidence-backed individual IDs for breed-v1, coverage (57/222 eligible identified), deliberate unknowns, and group-safe split guarantees.
-- [Dataset Readiness Audit](Documentation/Dataset-Readiness-Audit.md) — breed-evidence tiers, provenance/sync checks, split readiness and the proposed (not frozen) Dataset v1 manifest; approval required before freezing.
+- [Dataset Readiness Audit](Documentation/Dataset-Readiness-Audit.md) — breed-evidence tiers, provenance/sync checks, split readiness and the current unfrozen 265-record freeze proposal (`breed-v1-proposed`).
 - `Documentation/Decisions.md` and `AGENTS.md` — decision log and repo-specific guidance for coding agents. These files are gitignored and local-only; they are not published to GitHub.
 
 ---

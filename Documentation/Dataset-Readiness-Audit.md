@@ -1,8 +1,8 @@
-# Dataset Readiness Audit — Breed v1 (proposed freeze)
+# Dataset Readiness Audit — 265-record proposal (manifest `breed-v1-proposed`)
 
 **Generated:** 2026-12-08 · **Verdict:** `READY_FOR_APPROVAL_WITH_WARNINGS`
 
-This is a proposal audit only. No immutable freeze snapshot has been created and no training has been started; approval is required before freezing.
+This is a proposal audit for the 265-record eligible pool only. No immutable snapshot has been created from this proposal (the earlier 222-image `breed-v1-freeze-2026-12-06` and v2 freezes remain separate snapshots), and no training has been started; approval is required before freezing.
 
 ## Blockers
 
