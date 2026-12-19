@@ -1,37 +1,37 @@
 {
  "status": "PROPOSED_NOT_FROZEN",
  "version": "breed-v1-proposed",
- "generated": "2026-12-16",
+ "generated": "2026-12-19",
  "note": "Proposal only. No immutable snapshot exists; training requires explicit approval after review of blockers/warnings.",
  "source_hashes": {
-  "manifest.jsonl": "1e9fc0336a2fbcb07d3393e7cb9badd4fd23b2ff63c79ec7c77bd523a323c927",
-  "reviews.jsonl": "9f105ae9c152c21779d809bc9123e361426b7234cbaa76530df54aa552dbd5f6",
+  "manifest.jsonl": "98989f6b2cf3edc40e0dc0753eec4d1fd143212cb66a8d5a2cb763149ec09dfd",
+  "reviews.jsonl": "f94e09556cd9e408d509eb3ef37d7492acbcdf19aab16ea0924123866d2318f2",
   "asset_types.jsonl": "478cebe1c3e513dfff7cfbbfd210baa1ebc65e11ddbba83ecd35b9713f91971b",
   "specimen_assignments.jsonl": "bf46eb83f814b0350da6e6ce2bd558acbe660e9d4572d8df6210fc781e534d23"
  },
  "verdict": "READY_FOR_APPROVAL_WITH_WARNINGS",
  "blockers": [],
  "warnings": [
-  "manx: 22/33 eligible labels are category-only evidence (67%)",
+  "manx: 23/35 eligible labels are category-only evidence (66%)",
   "norwegian-forest-cat: 56/59 eligible labels are category-only evidence (95%)",
   "siamese: 57/86 eligible labels are category-only evidence (66%)",
   "siberian: 34/42 eligible labels are category-only evidence (81%)",
-  "205/265 eligible images have unknown individual identity (77%)",
+  "212/272 eligible images have unknown individual identity (78%)",
   "no breeder-attested rows yet; all eligible labels rest on Commons cattery/institutional/named or category evidence"
  ],
  "summary": {
-  "eligible_images": 265,
+  "eligible_images": 272,
   "per_breed": {
    "manx": {
     "breed_id": "manx",
-    "eligible_images": 33,
+    "eligible_images": 35,
     "tiers": {
-     "category_only": 22,
-     "institutional_documented": 5,
+     "category_only": 23,
+     "institutional_documented": 6,
      "named_specimen_documented": 6
     },
-    "insufficient_evidence_images": 22,
-    "title_does_not_name_breed": 3,
+    "insufficient_evidence_images": 23,
+    "title_does_not_name_breed": 2,
     "weak_top_authors": [
      [
       "EliasAlucard at English Wikipedia",
@@ -156,18 +156,22 @@
    },
    "tonkinese": {
     "breed_id": "tonkinese",
-    "eligible_images": 45,
+    "eligible_images": 50,
     "tiers": {
-     "category_only": 17,
+     "category_only": 22,
      "cattery_documented": 14,
      "named_specimen_documented": 14
     },
-    "insufficient_evidence_images": 17,
-    "title_does_not_name_breed": 26,
+    "insufficient_evidence_images": 22,
+    "title_does_not_name_breed": 31,
     "weak_top_authors": [
      [
       "Silke Lautz",
       4
+     ],
+     [
+      "Dr Stephen Dann",
+      3
      ],
      [
       "Angela Thomas from Sydney, NSW, Australia",
@@ -180,10 +184,6 @@
      [
       "Luisdaniel18",
       1
-     ],
-     [
-      "Rem Nightfall",
-      1
      ]
     ]
    }
@@ -192,14 +192,14 @@
    "per_breed": {
     "manx": {
      "breed_id": "manx",
-     "eligible_images": 33,
+     "eligible_images": 35,
      "identified_images": 6,
-     "unknown_identity_images": 27,
+     "unknown_identity_images": 29,
      "unique_individuals": 2,
      "unique_catteries": 0,
      "images_per_individual_max": 4,
      "multi_image_specimens": 2,
-     "identified_fraction": 0.1818
+     "identified_fraction": 0.1714
     },
     "norwegian-forest-cat": {
      "breed_id": "norwegian-forest-cat",
@@ -236,32 +236,32 @@
     },
     "tonkinese": {
      "breed_id": "tonkinese",
-     "eligible_images": 45,
+     "eligible_images": 50,
      "identified_images": 20,
-     "unknown_identity_images": 25,
+     "unknown_identity_images": 30,
      "unique_individuals": 6,
      "unique_catteries": 2,
      "images_per_individual_max": 7,
      "multi_image_specimens": 6,
-     "identified_fraction": 0.4444
+     "identified_fraction": 0.4
     }
    },
-   "total_eligible": 265,
+   "total_eligible": 272,
    "total_identified_images": 60,
-   "total_unknown_identity_images": 205,
+   "total_unknown_identity_images": 212,
    "total_unique_individuals": 19
   },
   "proposed_splits": {
    "per_breed": {
     "manx": {
      "breed_id": "manx",
-     "author_groups": 29,
+     "author_groups": 31,
      "required_groups": 9,
      "feasible": true,
      "images_by_split": {
-      "test": 6,
-      "val": 3,
-      "train": 24
+      "test": 5,
+      "val": 4,
+      "train": 26
      }
     },
     "norwegian-forest-cat": {
@@ -299,13 +299,13 @@
     },
     "tonkinese": {
      "breed_id": "tonkinese",
-     "author_groups": 23,
+     "author_groups": 28,
      "required_groups": 9,
      "feasible": true,
      "images_by_split": {
-      "test": 15,
+      "test": 5,
       "val": 3,
-      "train": 27
+      "train": 42
      }
     }
    },
@@ -397,6 +397,53 @@
    "proposed_split": "train"
   },
   {
+   "id": "0e98ea9ad59fbd6f65aa86327c7f56de1b9e6c92fb9fa4521c3548227f10a0dd",
+   "sha256": "0e98ea9ad59fbd6f65aa86327c7f56de1b9e6c92fb9fa4521c3548227f10a0dd",
+   "file": "images/candidates/manx/0e98ea9ad59fbd6f65aa86327c7f56de1b9e6c92fb9fa4521c3548227f10a0dd.jpg",
+   "breed_id": "manx",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "ambiguous",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:06:58Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Radarsmum67",
+   "photographer": "Radarsmum67",
+   "source": "openverse",
+   "title": "Trip to Laxey. One and only Manx Cat seen on trip!",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-9ab8f2b66fab",
+   "proposed_split": "train"
+  },
+  {
    "id": "11c359a2db44a0d25534985042dac6eb8cf12441a2bf19be674ee71c38e6bff5",
    "sha256": "11c359a2db44a0d25534985042dac6eb8cf12441a2bf19be674ee71c38e6bff5",
    "file": "images/candidates/manx/11c359a2db44a0d25534985042dac6eb8cf12441a2bf19be674ee71c38e6bff5.jpg",
@@ -476,7 +523,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-7f5429f6b657",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "185467edb54c4cb56915011e51aadb9af4c090135ff83f7fe2ccac960f74b939",
@@ -557,7 +604,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-c5197c92cc89",
-   "proposed_split": "train"
+   "proposed_split": "val"
   },
   {
    "id": "2e996bca15c3727d2accc365fb6efde2128a33f7d4cff5cf16b8ae0c75a63b8a",
@@ -620,6 +667,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:09:39Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -679,6 +732,53 @@
    "proposed_split": "train"
   },
   {
+   "id": "58a8f8c39b2b47547dff7b004d30c090f45b84af3ceb2b5e13528faec2007ea1",
+   "sha256": "58a8f8c39b2b47547dff7b004d30c090f45b84af3ceb2b5e13528faec2007ea1",
+   "file": "images/candidates/manx/58a8f8c39b2b47547dff7b004d30c090f45b84af3ceb2b5e13528faec2007ea1.jpg",
+   "breed_id": "manx",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "ambiguous",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:06:41Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Jeff Sandquist",
+   "photographer": "Jeff Sandquist",
+   "source": "openverse",
+   "title": "manx cat in a store..",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-647defe499b2",
+   "proposed_split": "train"
+  },
+  {
    "id": "5a717aa885ca621feb771e1ce2788e0ffa21d73e11f83ebbe5ab0cde23e1dddd",
    "sha256": "5a717aa885ca621feb771e1ce2788e0ffa21d73e11f83ebbe5ab0cde23e1dddd",
    "file": "images/candidates/manx/5a717aa885ca621feb771e1ce2788e0ffa21d73e11f83ebbe5ab0cde23e1dddd.jpg",
@@ -720,48 +820,6 @@
    "proposed_split": "train"
   },
   {
-   "id": "5dd3e81eea8e2c0a8e3acb3657692a8caca68130d1bc15611ac4dcfb0f0e2c50",
-   "sha256": "5dd3e81eea8e2c0a8e3acb3657692a8caca68130d1bc15611ac4dcfb0f0e2c50",
-   "file": "images/candidates/manx/5dd3e81eea8e2c0a8e3acb3657692a8caca68130d1bc15611ac4dcfb0f0e2c50.jpg",
-   "breed_id": "manx",
-   "evidence": {
-    "tier": "category_only",
-    "bucket": "weak",
-    "reasons": [
-     "Commons category membership + visual human review only"
-    ],
-    "flags": [
-     "insufficient_independent_evidence",
-     "title_does_not_name_breed"
-    ],
-    "insufficient": true
-   },
-   "review_status": "verified",
-   "reviews": [
-    {
-     "reviewer": "opencode",
-     "decision": "approved",
-     "asset_type": "animal_photograph",
-     "timestamp": "2026-12-07T12:54:59Z"
-    }
-   ],
-   "asset_type": "animal_photograph",
-   "individual_id": null,
-   "cattery_id": null,
-   "author": "debaird™",
-   "photographer": "debaird™",
-   "source": "openverse",
-   "title": "good night panda jane",
-   "license": "CC BY-SA 2.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "description_url": "",
-   "contributor_id": null,
-   "consent_reference": null,
-   "consent_active": true,
-   "group_id": "grp-fc6416296943",
-   "proposed_split": "val"
-  },
-  {
    "id": "6d11296926bb22998b95a423a05d1205b66917e0b0e7e41335ca22421ddc6077",
    "sha256": "6d11296926bb22998b95a423a05d1205b66917e0b0e7e41335ca22421ddc6077",
    "file": "images/candidates/manx/6d11296926bb22998b95a423a05d1205b66917e0b0e7e41335ca22421ddc6077.jpg",
@@ -799,7 +857,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-392103a07277",
-   "proposed_split": "test"
+   "proposed_split": "val"
   },
   {
    "id": "6f593d3f274dbcb57991cc502a30db5ffce188279cd940b82ef05f09e1b60439",
@@ -840,7 +898,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-8e30d4981b8d",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "83467346927ec0c80dbeb271c90a46d9022f7ef47415f569cd230a70106d1008",
@@ -1005,7 +1063,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-c0fc2555c97f",
-   "proposed_split": "train"
+   "proposed_split": "val"
   },
   {
    "id": "8c96cf665060ce2442c9e53b2a8a51dd550ea6959aa38c5b8a3b03702742e005",
@@ -1028,6 +1086,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:08:19Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -1044,7 +1108,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-2b3385bbe8e9",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "8fe9940ece14326cf83ea27219149f54a85a37686cb00c48232d9cb55c342f98",
@@ -1124,7 +1188,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-843186cc5f03",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "9c6460b6d7df393fddc59853e46b4d14d5276925efca2c520319038a71d149f9",
@@ -1229,6 +1293,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:09:29Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -1245,7 +1315,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-3c11e8432eee",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "b0a5b912f2b5d339d30a32c5b23c67d7cef0c73324067ed16964cfc858383643",
@@ -1285,7 +1355,52 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-392103a07277",
-   "proposed_split": "test"
+   "proposed_split": "val"
+  },
+  {
+   "id": "b5cd3f518aa3f9ea89382bb833efd386bbcf6c15b3a5fbd90062347c6b12d6c1",
+   "sha256": "b5cd3f518aa3f9ea89382bb833efd386bbcf6c15b3a5fbd90062347c6b12d6c1",
+   "file": "images/candidates/manx/b5cd3f518aa3f9ea89382bb833efd386bbcf6c15b3a5fbd90062347c6b12d6c1.jpg",
+   "breed_id": "manx",
+   "evidence": {
+    "tier": "institutional_documented",
+    "bucket": "institutional_documented",
+    "reasons": [
+     "institutional/archival/documented source account"
+    ],
+    "flags": [],
+    "insufficient": false
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "ambiguous",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:08:47Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Gerald England",
+   "photographer": "Gerald England",
+   "source": "openverse",
+   "title": "Manx cat with a tail - geograph.org.uk - 7667085",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-5eab4782e627",
+   "proposed_split": "train"
   },
   {
    "id": "b5e4eecf10e80c71c835ddcaa31a7067bbffff70290aa79131cbf72ee09cf723",
@@ -1326,7 +1441,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-fe5246d56171",
-   "proposed_split": "val"
+   "proposed_split": "test"
   },
   {
    "id": "ba1d77cd1b77b50f646e629e15afde21179e85c8ceaba68d3700ad4816cc064f",
@@ -1590,7 +1705,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-a8daedbfd971",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "efc4e534dae4ab5e32bc770d9fa601c4ec0a07d0b5cf47f5e4f80bac6842cd1c",
@@ -1631,7 +1746,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-ac2f94458298",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "fadc2a9215ba60618ac6dbcc7acc3dfa32d6e0b6bd14051b2046720b60a02acf",
@@ -2113,6 +2228,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:10:27Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -2448,6 +2569,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:10:29Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -2824,6 +2951,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:10:25Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -3031,6 +3164,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:10:28Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -3114,6 +3253,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:10:06Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -3405,6 +3550,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:10:07Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -3571,6 +3722,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:10:24Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -3778,6 +3935,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:10:05Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -3984,6 +4147,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:10:08Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -9485,6 +9654,54 @@
    "proposed_split": "train"
   },
   {
+   "id": "03e3e5d1445f4132bd51b65fdcfd0741e2be6ab27f77f064866f5486575bfea7",
+   "sha256": "03e3e5d1445f4132bd51b65fdcfd0741e2be6ab27f77f064866f5486575bfea7",
+   "file": "images/candidates/tonkinese/03e3e5d1445f4132bd51b65fdcfd0741e2be6ab27f77f064866f5486575bfea7.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "ambiguous",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:11:20Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "C. Rushforth",
+   "photographer": "C. Rushforth",
+   "source": "openverse",
+   "title": "blue-eyed girl",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-a1c23f47e774",
+   "proposed_split": "test"
+  },
+  {
    "id": "07502eb60d263174558811b00b8b6802d2f28c8e9b6d542ca33726aebe0e35e7",
    "sha256": "07502eb60d263174558811b00b8b6802d2f28c8e9b6d542ca33726aebe0e35e7",
    "file": "images/candidates/tonkinese/07502eb60d263174558811b00b8b6802d2f28c8e9b6d542ca33726aebe0e35e7.jpg",
@@ -9523,7 +9740,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-a57921f1d534",
-   "proposed_split": "val"
+   "proposed_split": "train"
   },
   {
    "id": "0efbd0d43c23c31cdbb1bee914c6075ee55a30f8f2b89d715e22c40248db65e2",
@@ -9565,7 +9782,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-afee38207a94",
-   "proposed_split": "train"
+   "proposed_split": "val"
   },
   {
    "id": "0f624c47ab52eeee06c119e76aae2156d91e790d1fd0cf35108d018e3b60a280",
@@ -9606,7 +9823,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-624b446013a4",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "12f6c44b5b189bbeca7da7abb24b1067637c012d7398fd78e89a72d6bc62d8db",
@@ -9648,7 +9865,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-121ed5f4b83f",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "21ba5b0cf17d185c2730bdfbd30fa2faa495fbf90ae13fb13174e2b4df0ec89b",
@@ -9810,7 +10027,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-624b446013a4",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "2dc6462f6c086ba73e8d7569982bb4358889b690d7a25420123d23fc5de3fd8e",
@@ -9836,6 +10053,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:10:35Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -9852,6 +10075,54 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-82fd3aa94b94",
+   "proposed_split": "train"
+  },
+  {
+   "id": "2f82f9f3ab3222b7d24cc30a5e5657f4d6ca67965124aac60f86e563434613a4",
+   "sha256": "2f82f9f3ab3222b7d24cc30a5e5657f4d6ca67965124aac60f86e563434613a4",
+   "file": "images/candidates/tonkinese/2f82f9f3ab3222b7d24cc30a5e5657f4d6ca67965124aac60f86e563434613a4.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "ambiguous",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:12:15Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Dr Stephen Dann",
+   "photographer": "Dr Stephen Dann",
+   "source": "openverse",
+   "title": "PICT2449",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-141a1f01f618",
    "proposed_split": "train"
   },
   {
@@ -9935,7 +10206,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-624b446013a4",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "3ca7679363b77b1c44f02dd37387c0112c3f14c09103fc5873de1f839acf8239",
@@ -10017,6 +10288,54 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-6922c2f02b30",
+   "proposed_split": "train"
+  },
+  {
+   "id": "4bb8c657108866a806b1bbd00315960356e6204a809c4c4a775f9ee088bfd298",
+   "sha256": "4bb8c657108866a806b1bbd00315960356e6204a809c4c4a775f9ee088bfd298",
+   "file": "images/candidates/tonkinese/4bb8c657108866a806b1bbd00315960356e6204a809c4c4a775f9ee088bfd298.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "ambiguous",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:11:32Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Dr Stephen Dann",
+   "photographer": "Dr Stephen Dann",
+   "source": "openverse",
+   "title": "Cat Photography",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-ab53d7731292",
    "proposed_split": "val"
   },
   {
@@ -10043,6 +10362,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:11:47Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -10180,7 +10505,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-624b446013a4",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "61be3f8110f54e6cbebea0dca8214afc57768e388c9c8d1e326500bf0b0614f9",
@@ -10206,6 +10531,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:11:53Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -10222,7 +10553,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-1c910b2bcaaf",
-   "proposed_split": "train"
+   "proposed_split": "val"
   },
   {
    "id": "695636d40a05bcbcc345f81ddd280cecddb860db7ff470dca52518a7486f9a9d",
@@ -10374,6 +10705,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:11:38Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -10554,7 +10891,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-624b446013a4",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "8a65927ba96c54f1cb0df351e234465d313f6e6e1532994f3878580fc9d44b79",
@@ -10596,7 +10933,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-121ed5f4b83f",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "98c1897e56bc6d01cc328af958285b12a56ca3f1f237a60d857c6a3bee9836d2",
@@ -10637,7 +10974,55 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-de2c6f0e4124",
-   "proposed_split": "val"
+   "proposed_split": "test"
+  },
+  {
+   "id": "a18fedd567325d3431a740861c05d2f0f24553e217d9f2e82e0edbb442d8f280",
+   "sha256": "a18fedd567325d3431a740861c05d2f0f24553e217d9f2e82e0edbb442d8f280",
+   "file": "images/candidates/tonkinese/a18fedd567325d3431a740861c05d2f0f24553e217d9f2e82e0edbb442d8f280.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "ambiguous",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:12:17Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Barb Henry",
+   "photographer": "Barb Henry",
+   "source": "openverse",
+   "title": "Missy - sedate player",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-d22a2ced859a",
+   "proposed_split": "train"
   },
   {
    "id": "a6905cedef53fbe3f9d648c61e15f8ceba9a6da39148ce0d35ce53f1f3aaccbc",
@@ -10701,6 +11086,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:11:55Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -10717,7 +11108,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-624b446013a4",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "b8ada6a86b7f79cf5802737857a6aea223a04fb15b0a9ec3a584f2c2a3f10865",
@@ -10759,7 +11150,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-496ba98d68d3",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "b9462713ae948a0b0f1bd16dd06e17e5bb918206785aec242dbc2c596b0f2f69",
@@ -10782,6 +11173,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:12:00Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -10798,7 +11195,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-624b446013a4",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "bac85421fd1a98274f31f03b93399a89841f5d8c085cab4b2c9ba111f82c76a3",
@@ -10824,6 +11221,12 @@
      "decision": "approved",
      "asset_type": "animal_photograph",
      "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:11:45Z"
     }
    ],
    "asset_type": "animal_photograph",
@@ -10840,7 +11243,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-9a43e380d043",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "bb412276cdf202f4597aacca04ee0e1bcace435581acd55e066917e404f21c36",
@@ -10963,7 +11366,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-51ad0dbf3712",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "c4f1460b1b75c402197e6c5b16907f05f58adca7f60cbdf63fa238564236752b",
@@ -11002,7 +11405,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-624b446013a4",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "d21abfeab1edcf0a319c93032b05bd9fd9ef05a20a8e2cf4a1809c1c788fdb25",
@@ -11043,7 +11446,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-b0dfcc3f9a33",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "d9a0713bf146efb851cb5089fcd6a55038719c4b50a8953deccf6ea5cc28ceb3",
@@ -11124,7 +11527,55 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-624b446013a4",
-   "proposed_split": "test"
+   "proposed_split": "train"
+  },
+  {
+   "id": "decdaae70d41a0b994e67add2c66630bdb488d709b68047cef00b743ff91d62e",
+   "sha256": "decdaae70d41a0b994e67add2c66630bdb488d709b68047cef00b743ff91d62e",
+   "file": "images/candidates/tonkinese/decdaae70d41a0b994e67add2c66630bdb488d709b68047cef00b743ff91d62e.jpg",
+   "breed_id": "tonkinese",
+   "evidence": {
+    "tier": "category_only",
+    "bucket": "weak",
+    "reasons": [
+     "Commons category membership + visual human review only"
+    ],
+    "flags": [
+     "insufficient_independent_evidence",
+     "title_does_not_name_breed"
+    ],
+    "insufficient": true
+   },
+   "review_status": "verified",
+   "reviews": [
+    {
+     "reviewer": "opencode",
+     "decision": "ambiguous",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-07T12:54:59Z"
+    },
+    {
+     "reviewer": "Howwid",
+     "decision": "approved",
+     "asset_type": "animal_photograph",
+     "timestamp": "2026-12-19T06:12:05Z"
+    }
+   ],
+   "asset_type": "animal_photograph",
+   "individual_id": null,
+   "cattery_id": null,
+   "author": "Dr Stephen Dann",
+   "photographer": "Dr Stephen Dann",
+   "source": "openverse",
+   "title": "PICT2450",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "description_url": "",
+   "contributor_id": null,
+   "consent_reference": null,
+   "consent_active": true,
+   "group_id": "grp-ed1f44d15c70",
+   "proposed_split": "train"
   },
   {
    "id": "e1bf867f83634b27fd4439eae1b3812349d78da1927d7a026077e937a5474bab",
@@ -11166,7 +11617,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-0b299af5ba27",
-   "proposed_split": "train"
+   "proposed_split": "test"
   },
   {
    "id": "f40821a79a59ef944bd312e3d0d3cd7f770fab82e521120106257993877d4e3f",
@@ -11207,7 +11658,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-624b446013a4",
-   "proposed_split": "test"
+   "proposed_split": "train"
   },
   {
    "id": "fe4d0c6db2584e334bc3166f1f93adb77e600e7a4e37738d5aa20ec9a1097041",
@@ -11330,7 +11781,7 @@
    "consent_reference": null,
    "consent_active": true,
    "group_id": "grp-ae9131317118",
-   "proposed_split": "test"
+   "proposed_split": "train"
   }
  ]
 }

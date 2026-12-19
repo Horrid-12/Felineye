@@ -108,18 +108,18 @@ near-duplicates. These 27 are unreviewed candidates, not training data at collec
 were reviewed on 2026-12-07: 23 approved and 4 rejected/ambiguous, leaving
 **270 verified rows and 0 pending**. The 23 newly approved rows were then
 classified `animal_photograph` on the reviewer's confirmation, raising the
-eligible pool to **265** (Siamese 86, NFO 59, Tonkinese 45, Siberian 42,
-Manx 33).
+eligible pool at that time to 265 (Siamese 86, NFO 59, Tonkinese 45, Siberian
+42, Manx 33; now 272 after the 2026-12-19 human review below).
 
-## Specimen diversity (training pool: train 265 + val 57 images)
+## Specimen diversity (eligible pool 272; live pool partitions 205 train / 67 val)
 
-| Breed | Images | Unique individuals | Identified | Unknown ID | Max images/individual |
+| Breed | Eligible images | Unique individuals | Identified | Unknown ID | Max images/individual |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Manx | 41 | 2 | 6 | 35 | 4 |
-| Norwegian Forest Cat | 71 | **1** | 2 | 69 | 2 |
-| Siamese | 104 | 7 | 25 | 79 | 8 |
-| Siberian | 51 | 3 | 7 | 44 | 3 |
-| Tonkinese | 55 | 6 | 20 | 35 | 7 |
+| Manx | 35 | 2 | 6 | 29 | 4 |
+| Norwegian Forest Cat | 59 | **1** | 2 | 57 | 2 |
+| Siamese | 86 | 7 | 25 | 61 | 8 |
+| Siberian | 42 | 3 | 7 | 35 | 3 |
+| Tonkinese | 50 | 6 | 20 | 30 | 7 |
 
 These are image counts, not independent cats. NFO remains the clearest author
 dependency: 71 pool images resolve to one recorded individual (the Elma
@@ -136,7 +136,7 @@ no identity evidence; unknown identity is reported, never guessed.
 | Siberian | 7 | 7 | provisional | 0 | 3 |
 | Tonkinese | 3 | 3 | insufficient | 2 | 7 |
 
-The lockbox is independent of the 322-row train/val pool: no SHA-256, id,
+The lockbox is independent of the live train/val pool: no SHA-256, id,
 title, author, individual, cattery or pHash ≤ 10 overlap. All 35 frozen test rows
 were checked, not only the per-breed slices.
 
@@ -188,33 +188,41 @@ source mix and for breeds with thin validation support.
 No threshold was changed and no configuration was chosen from these test
 numbers. The production breed thresholds remain as shipped.
 
-## 2026-12-08 specimen and evidence re-audit
+## 2026-12-19 human review and evidence re-audit
 
-The 23 newly approved images were audited as one cohort against the live pool.
-They add **0 identified specimens**: none carries an `individual_id`, so unique
-specimens stay at **19** and identified images at 60. They do add 23 atomic
-image groups (no pHash ≤ 10 link to an existing row) and 22 distinct author
-groups, 10 of them new to the pool; 13 images share an author with existing
-rows. Sources: 20 Wikimedia Commons, 1 other Wikimedia, 2 Flickr. They are more
-photographs and some new authors, **not measured independent cats** - the
-identity is unknown, so they cannot be claimed as either new cats or repeats of
-existing ones. Two Tonkinese rows additionally received the source-stated
-cattery `edenvane`; that improves cattery provenance but adds no specimen.
+The human reviewer (`Howwid`) completed the 34 agent-only rows in the live
+`breed-v1` Dataset Studio review workspace on 2026-12-19: **27 approved, 6
+rejected, 1 ambiguous** (Manx 13, NFO 9, Tonkinese 12). This superseded the
+agent decisions rather than becoming contested. Net effect: 8 rows became newly
+eligible and 1 previously verified row was rejected, raising the eligible pool
+from 265 to **272** (Siamese 86, NFO 59, Tonkinese 50, Siberian 42, Manx 35) and
+the verified rows to 277 (5 verified rows are non-photographic assets). The 8
+newly eligible rows (3 Manx, 5 Tonkinese; all Openverse-indexed animal
+photographs) add **0 identified specimens**: all 8 have unknown individual
+identity. Unique specimens stay at **19**, identified images at 60, unknown
+identity at **212/272 (78%)**.
 
-Evidence over the 265 eligible images: **0 breeder-attested, 16
-cattery-documented, 54 named-specimen, 9 institutional and 186 category-only**;
-137 titles do not name the breed. Unknown individual identity is **205/265
-(77%)**, and description-URL provenance is 94% (the only provenance field below
-100%). Weakest evidence is NFO (56/59 category-only), Siberian (34/42), Siamese
-(57/86), Manx (22/33) and Tonkinese (17/45).
+The lockbox backlog itself was **not** decided in this session: the live
+Dataset Studio server was using the default `breed-v1` root, so the 23 ambiguous
+rows in `breed-v2-test` (10 Manx, 13 Tonkinese) remain human-unreviewed. The v2
+test freeze is untouched.
 
-Leakage checks: all 265 eligible rows now carry a train/val partition (202
-train / 63 val), forming 214 atomic groups with **0 cross-partition groups**.
-Frozen v2 train/val/test pairs are clean for author, individual, cattery,
-SHA-256 and pHash; the single train/val title collision (`Tonkinese cat`)
-belongs to different authors, hashes and pHashes, so it is a generic-title
-false positive, not specimen leakage. The full test manifest is still clean
-against the 322-row pool.
+Evidence over the 272 eligible images: **0 breeder-attested, 16
+cattery-documented, 54 named-specimen, 10 institutional and 192 category-only**;
+141 titles do not name the breed. Description-URL provenance is 92% (the only
+provenance field below 100%). Weakest evidence is NFO (56/59 category-only),
+Siamese (57/86), Siberian (34/42), Manx (23/35) and Tonkinese (22/50). The
+earlier 2026-12-08 cohort note remains historical: 23 approved images added 0
+identified specimens, 23 atomic groups and 22 author groups, with two Tonkinese
+rows receiving the source-stated cattery `edenvane`.
+
+Leakage checks: after assigning the 8 newly eligible rows group-atomically (4
+train / 4 val), all 272 eligible rows carry a train/val partition (205 train /
+67 val), forming 221 atomic groups with **0 unassigned and 0 cross-partition
+groups**. Frozen v2 train/val/test pairs remain clean for author, individual,
+cattery, SHA-256 and pHash; `audit_breed_v3.py --check` exits 0 with no leakage,
+and all five frozen snapshots verify byte-identically. The full test manifest is
+still clean against the live pool.
 
 Test representativeness is the weak point. Test shares vs pool shares: Manx
 5.7% vs 12.7%, Tonkinese 8.6% vs 17.1%, NFO 31.4% vs 22.0%, Siamese 34.3% vs
@@ -224,14 +232,14 @@ Manx 2, Tonkinese 3, NFO 11, Siamese 11, Siberian 7. The lockbox is independent
 but not representative enough for per-breed claims.
 
 **Freeze decision: do not freeze Dataset v3 yet.**
-`audit_dataset_readiness.py` was re-run and regenerated
-`Documentation/Dataset-Readiness-Audit.md` plus the 265-record
+`audit_dataset_readiness.py` was re-run on 2026-12-19 and regenerated
+`Documentation/Dataset-Readiness-Audit.md` plus the 272-record
 `proposed-v1-freeze-manifest.json` (`PROPOSED_NOT_FROZEN`); its mechanical
 verdict is `READY_FOR_APPROVAL_WITH_WARNINGS`. That is not the v3 bar.
 
-Partition assignment is complete (2026-12-08): 17 new rows went to train and 6
-to val, preserving all 242 locked rows; a second run reported 0 changes.
-Remaining before a v3 freeze:
+Partition assignment is complete (2026-12-19): the 8 newly eligible rows went
+4 train / 4 val, preserving all 264 previously assigned eligible rows; a rerun
+reports 0 changes. Remaining before a v3 freeze:
 
 1. Collect breeder-consented Manx and Tonkinese specimens until each has ≥5
    (ideally 10) independent test groups.
