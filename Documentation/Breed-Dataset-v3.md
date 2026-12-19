@@ -80,23 +80,23 @@ by taxon rather than by convenience:
 
 A dry run of Openverse-with-Flickr for the three thin breeds listed 116 Manx,
 121 Tonkinese and 109 NFO candidates (107/90/106 author-fresh). That is
-discovery, not specimen supply: the lockbox queues already hold 10 Manx and 13
-Tonkinese ambiguous rows, so the binding constraint is human evidence review,
-not candidate volume. Several of those rows name individual cats (for example
-*Chatelaine* and *Tropea* for Manx; *Edison Bear*, *Chandelle* and
-*Vegas/Chandel/Tuscany* for Tonkinese), which is exactly the kind of evidence a
-reviewer can confirm; the rest name no breed and must stay uncertain. A 19-image
-wild-felid pilot (manul 8, snow leopard 11) validated the iNaturalist/GBIF path
-end to end with checksums and no coordinates.
+discovery, not specimen supply: the 10 Manx and 13 Tonkinese ambiguous lockbox
+rows were human-reviewed on 2026-12-19 (16 verified, 3 rejected, 4 ambiguous),
+lifting live test author groups to Manx 6 and Tonkinese 9. Several of those rows
+name individual cats (for example *Chatelaine* and *Tropea* for Manx;
+*Edison Bear*, *Chandelle* and *Vegas/Chandel/Tuscany* for Tonkinese); the
+remaining ambiguous and rejected rows stay uncertain. A 19-image wild-felid
+pilot (manul 8, snow leopard 11) validated the iNaturalist/GBIF path end to end
+with checksums and no coordinates.
 
 
 
 No breeder-consented rows existed at audit time, so none are claimed. Every
 intake breed still has a 30-image breeder target, with Manx and Tonkinese first.
-Manx (2 test groups) and Tonkinese (3) cannot be topped up honestly from public
-sources under author independence; breeder intake with new individuals is the
-remaining path. NFO and Siamese already meet the 10-group test target, and
-Siberian is provisional at 7.
+Live Manx (6 author groups) and Tonkinese (9) clear the 5-group floor after
+human review but remain below the 10-group target, so breeder intake with new
+individuals is the remaining path to breadth. NFO and Siamese already meet the
+10-group test target, and Siberian is now at 11.
 
 A bounded public-source top-up on 2026-12-07 (`collect_breed_v2.py --mode train
 --per-breed 10`) listed 1,255 Commons/Openverse candidates and wrote **27 new
@@ -128,17 +128,24 @@ no identity evidence; unknown identity is reported, never guessed.
 
 ## Independent test coverage
 
-| Breed | Test images | Author groups | Status | To 5-group floor | To 10-group target |
-| --- | ---: | ---: | --- | ---: | ---: |
-| Manx | 2 | 2 | insufficient | 3 | 8 |
-| Norwegian Forest Cat | 11 | 11 | target met | 0 | 0 |
-| Siamese | 12 | 11 | target met | 0 | 0 |
-| Siberian | 7 | 7 | provisional | 0 | 3 |
-| Tonkinese | 3 | 3 | insufficient | 2 | 7 |
+Live `breed-v2-test` lockbox after the 2026-12-19 human review: **77 candidates
+reviewed, 60 verified / 13 rejected / 4 ambiguous**. The frozen
+`breed-v2-test-freeze-2026-12-07` snapshot remains the immutable 35-row
+measurement set and was not rewritten.
 
-The lockbox is independent of the live train/val pool: no SHA-256, id,
-title, author, individual, cattery or pHash ≤ 10 overlap. All 35 frozen test rows
-were checked, not only the per-breed slices.
+| Breed | Frozen snapshot (images / groups) | Live verified (images / author groups) | Live status | To 10-group target |
+| --- | ---: | ---: | --- | ---: |
+| Manx | 2 / 2 | 7 / 6 | provisional (5-floor met) | 4 |
+| Norwegian Forest Cat | 11 / 11 | 12 / 12 | target met | 0 |
+| Siamese | 12 / 11 | 15 / 14 | target met | 0 |
+| Siberian | 7 / 7 | 11 / 11 | target met | 0 |
+| Tonkinese | 3 / 3 | 15 / 9 | provisional (5-floor met) | 1 |
+
+Both the frozen snapshot and the live 60-row verified subset are independent of
+the live train/val pool: `audit_breed_v3.py --check` exits 0, with no SHA-256,
+id, title, author, individual, cattery or pHash ≤ 10 overlap. Every row in both
+sets was checked, not only the per-breed slices. No live verified test row has
+an `individual_id` or `cattery_id`; unique pool specimens are unchanged.
 
 New test specimens are prospective only: they are harvested by
 `collect_breed_v2.py --mode lockbox` (author/hash/title exclusion against the
@@ -168,7 +175,9 @@ re-labelled or moved into a freeze.
 | Shipped classifier | 33.3% | 45.7% | 37.2% | 46.7% | 0.221 → 0.228 |
 
 The 90–92% validation precision becomes 57–62% on the lockbox for both BioCLIP
-variants; the shipped classifier has no 90% validation point to transfer. Scores
+variants; the shipped classifier has no 90% validation point to transfer. These
+figures are from the frozen 35-row v2 test snapshot; the expanded 60-row live
+lockbox has not been benchmarked, and no threshold was retuned on it. Scores
 are model-specific similarities/probabilities, not calibrated probabilities, so
 ECE here is a descriptive reliability gap, not a probability claim. The
 confidence distributions are not wildly shifted (KS 0.10–0.13 for BioCLIP), so
@@ -202,10 +211,16 @@ photographs) add **0 identified specimens**: all 8 have unknown individual
 identity. Unique specimens stay at **19**, identified images at 60, unknown
 identity at **212/272 (78%)**.
 
-The lockbox backlog itself was **not** decided in this session: the live
-Dataset Studio server was using the default `breed-v1` root, so the 23 ambiguous
-rows in `breed-v2-test` (10 Manx, 13 Tonkinese) remain human-unreviewed. The v2
-test freeze is untouched.
+The lockbox was then reviewed after the backend was restarted on the
+`breed-v2-test` root. The human reviewer (`Howwid`) completed **all 77 lockbox
+rows**: **60 approved, 13 rejected, 4 ambiguous** (Manx 15: 7/6/2; Tonkinese 18:
+15/1/2; NFO 12: 12/0/0; Siamese 20: 15/5/0; Siberian 12: 11/1/0). This included
+all 23 originally ambiguous rows: **16 verified, 3 rejected, 4 ambiguous**.
+Human decisions superseded the prior agent decisions append-only; nothing
+contested. Live verified test rows rose from 35 to **60**, with live author
+groups Manx 6, NFO 12, Siamese 14, Siberian 11 and Tonkinese 9. All live
+verified test rows are independent of the training pool; the frozen v2 test
+snapshot remains untouched and still verifies 35/35.
 
 Evidence over the 272 eligible images: **0 breeder-attested, 16
 cattery-documented, 54 named-specimen, 10 institutional and 192 category-only**;
@@ -241,17 +256,21 @@ Partition assignment is complete (2026-12-19): the 8 newly eligible rows went
 4 train / 4 val, preserving all 264 previously assigned eligible rows; a rerun
 reports 0 changes. Remaining before a v3 freeze:
 
-1. Collect breeder-consented Manx and Tonkinese specimens until each has ≥5
-   (ideally 10) independent test groups.
+1. Decide whether the expanded live lockbox (60 verified rows; Manx 6 and
+   Tonkinese 9 author groups, both above the 5-group floor but below the
+   10-group target) should become a new frozen snapshot; the frozen v2 snapshot
+   still carries the older 35 rows.
 2. Add distinct NFO individuals or resolve the Elma-household identity; one
    identified cat across 71 images is not a specimen-diverse class.
 3. Either accept explicitly that the test set cannot support per-breed claims,
-   or rebalance/expand it before re-freezing.
+   or rebalance/expand it before re-freezing; benchmark the expanded lockbox
+   only under a separately approved plan, without tuning thresholds on it.
 
 ## Remaining weaknesses
 
-- Manx and Tonkinese lockboxes are below the 5-group floor; per-breed test rates
-  for them are not measurements.
+- Live Manx/Tonkinese lockboxes now clear the 5-group floor (6 and 9 author
+  groups) but remain below the 10-group target; the frozen v2 snapshot still
+  has 2 and 3.
 - NFO has one identified individual across the training pool; more images do
   not fix author dependency.
 - Validation and test differ in source mix, so calibration transfer estimates
