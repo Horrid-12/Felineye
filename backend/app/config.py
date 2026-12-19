@@ -155,8 +155,9 @@ class Settings(BaseModel):
 
     # External Wildlife APIs
     inaturalist_api_base: str = os.getenv("INATURALIST_API_BASE", "https://api.inaturalist.org/v1")
-    # Optional: Flickr discovery is supplementary and skipped when unset.
-    flickr_api_key: str = os.getenv("FLICKR_API_KEY", "")
+    # Smithsonian Open Access is supplementary; a registered key is recommended
+    # for volume, while the public DEMO_KEY fallback keeps light runs keyless.
+    smithsonian_api_key: str = os.getenv("SMITHSONIAN_API_KEY", "DEMO_KEY")
     request_timeout_seconds: float = 8.0
 
 

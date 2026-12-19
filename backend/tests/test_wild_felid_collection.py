@@ -9,9 +9,12 @@ from PIL import Image, ImageDraw
 
 from backend.app.services.breed_dataset import dhash64, hamming, load_manifest
 from backend.app.services.wild_felid_collection import (
+    SMITHSONIAN_SEARCH_API,
     collect_wild_felid_media,
+    list_bioimages_candidates,
     list_gbif_candidates,
     list_inaturalist_candidates,
+    list_smithsonian_candidates,
 )
 
 REPO = Path(__file__).resolve().parents[2]
@@ -171,3 +174,192 @@ def test_collector_refuses_breed_roots(tmp_path):
             downloader=lambda url, dest: None,
             staging_root=tmp_path / "breed-v1" / "staging",
         )
+
+def test_inaturalist_pagination_expands_beyond_first_page():
+    class FakeInat:
+        def __init__(self):
+            self.pages = []
+
+        def api(self, url, params):
+            self.pages.append((params["page"], params["per_page"]))
+            page = params["page"]
+            return {"results": [{
+                "id": 100 + page,
+                "uri": f"https://www.inaturalist.org/observations/{100 + page}",
+                "quality_grade": "research",
+                "user": {"login": "observer"},
+                "photos": [{
+                    "id": page,
+                    "license_code": "cc-by",
+                    "attribution": "(c) Alice One, some rights reserved (CC BY)",
+                    "url": f"https://inat.test/photos/{page}/square.jpg",
+                    "original_dimensions": {"width": 800, "height": 600},
+                }],
+            }]}
+
+    client = FakeInat()
+    rows = list_inaturalist_candidates(
+        client, "panthera-uncia", "Panthera uncia", 74831,
+        limit=2, per_page=1,
+    )
+    assert len(rows) == 2
+    assert client.pages == [(1, 1), (2, 1)]
+    assert {row["external_id"] for row in rows} == {"101:1", "102:2"}
+
+
+def test_gbif_offset_pagination_expands_beyond_first_page():
+    class FakeGbif:
+        def __init__(self):
+            self.offsets = []
+
+        def api(self, url, params):
+            self.offsets.append(params["offset"])
+            offset = params["offset"]
+            return {"endOfRecords": False, "results": [{
+                "key": 900 + offset,
+                "basisOfRecord": "HUMAN_OBSERVATION",
+                "eventDate": "2026-04-02T10:00:00",
+                "references": f"https://www.gbif.org/occurrence/{900 + offset}",
+                "institutionCode": "iNaturalist",
+                "media": [{
+                    "identifier": f"https://gbif.test/{offset}.jpg",
+                    "creator": "Alice One",
+                    "license": "http://creativecommons.org/licenses/by/4.0/",
+                    "width": 900, "height": 700,
+                }],
+            }]}
+
+    client = FakeGbif()
+    rows = list_gbif_candidates(
+        client, "panthera-uncia", "Panthera uncia", 74831,
+        limit=2, page_size=1,
+    )
+    assert len(rows) == 2
+    assert client.offsets == [0, 1]
+    assert {row["external_id"] for row in rows} == {"900:0", "901:0"}
+
+
+def test_smithsonian_listing_checks_record_and_media_licences():
+    class FakeSmithsonian:
+        def api(self, url, params):
+            assert url == SMITHSONIAN_SEARCH_API
+            assert "Panthera uncia" in params["q"]
+            assert params["api_key"] == "test-key"
+            return {"response": {"rowCount": 3, "rows": [
+                {
+                    "id": "record-a", "title": "Panthera uncia",
+                    "content": {
+                        "freetext": {"name": [{"label": "Photographer",
+                                               "content": "Alice One"}]},
+                        "descriptiveNonRepeating": {
+                            "record_ID": "record-a",
+                            "record_link": "https://www.si.edu/object/record-a",
+                            "metadata_usage": {"access": "CC0"},
+                            "unit_code": "NMNHMAMMALS",
+                            "online_media": {"media": [
+                                {"id": "m1", "type": "Images",
+                                 "usage": {"access": "CC0"},
+                                 "content": "https://ids.test/m1",
+                                 "width": 1000, "height": 800,
+                                 "resources": [{"label": "High-resolution JPEG",
+                                                "url": "https://ids.test/m1-hi.jpg",
+                                                "width": 1200, "height": 900}]},
+                                {"id": "m2", "type": "Images",
+                                 "usage": {"access": "CC BY-NC 4.0"},
+                                 "content": "https://ids.test/m2",
+                                 "width": 1000, "height": 800},
+                            ]},
+                        },
+                    },
+                },
+                {
+                    "id": "record-b", "title": "Panthera uncia skull",
+                    "content": {
+                        "freetext": {},
+                        "descriptiveNonRepeating": {
+                            "record_ID": "record-b",
+                            "record_link": "https://www.si.edu/object/record-b",
+                            "metadata_usage": {"access": "CC0"},
+                            "online_media": {"media": [{
+                                "id": "m3", "type": "Images",
+                                "usage": {"access": "CC0"},
+                                "content": "https://ids.test/m3",
+                                "width": 1000, "height": 800,
+                            }]},
+                        },
+                    },
+                },
+                {
+                    "id": "record-c", "title": "Panthera uncia",
+                    "content": {
+                        "freetext": {"name": [{"label": "Creator", "content": "Bob Two"}]},
+                        "descriptiveNonRepeating": {
+                            "record_ID": "record-c",
+                            "record_link": "https://www.si.edu/object/record-c",
+                            "metadata_usage": {"access": "CC BY-NC"},
+                            "online_media": {"media": [{
+                                "id": "m4", "type": "Images",
+                                "usage": {"access": "CC0"},
+                                "content": "https://ids.test/m4",
+                                "width": 1000, "height": 800,
+                            }]},
+                        },
+                    },
+                },
+            ]}}
+
+    rows = list_smithsonian_candidates(
+        FakeSmithsonian(), "panthera-uncia", "Panthera uncia",
+        api_key="test-key", limit=10,
+    )
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["source"] == "smithsonian"
+    assert row["provider"] == "NMNHMAMMALS"
+    assert row["author"] == "Alice One"
+    assert row["license"] == "CC0 1.0"
+    assert row["url"] == "https://ids.test/m1-hi.jpg"
+    assert row["width"] == 1200 and row["height"] == 900
+    assert row["description_url"] == "https://www.si.edu/object/record-a"
+    assert "decimalLatitude" not in row and "coordinates" not in row
+
+
+def test_bioimages_listing_accepts_open_terms_and_rejects_nc_or_missing_author():
+    header = (
+        "dcterms_title|dcterms_identifier|dcterms_description|ac_caption|"
+        "xmpRights_Owner|photoshop_Credit|dc_rights|ac_attributionLinkURL|"
+        "ac_hasServiceAccessPoint|usageTermsIndex|exif_PixelXDimension|"
+        "exif_PixelYDimension|dwc_decimalLatitude|dwc_decimalLongitude\n"
+    )
+    csv_text = header + "\n".join([
+        "Panthera uncia (Felidae) - whole animal|http://bioimages.test/1|"
+        "Image of Panthera uncia||Alice One|||http://bioimages.test/1.htm|"
+        "https://zenodo.test/1.jpg|1|1000|800|12.3|45.6",
+        "Panthera uncia (Felidae) - head|http://bioimages.test/2|"
+        "Image of Panthera uncia||Bob Two|||http://bioimages.test/2.htm|"
+        "https://zenodo.test/2.jpg|3|1000|800|12.3|45.6",
+        "Panthera uncia (Felidae) - body|http://bioimages.test/3|"
+        "Image of Panthera uncia||public domain||Public Domain|"
+        "http://bioimages.test/3.htm|https://zenodo.test/3.jpg|0|1000|800|12.3|45.6",
+        "Panthera leo (Felidae) - whole animal|http://bioimages.test/4|"
+        "Image of Panthera leo||Carol Three|||http://bioimages.test/4.htm|"
+        "https://zenodo.test/4.jpg|1|1000|800|12.3|45.6",
+        "Panthera uncia (Felidae) - paw|http://bioimages.test/5|"
+        "Image of Panthera uncia||Dana Four|||http://bioimages.test/5.htm|"
+        "https://zenodo.test/5.jpg|0|1000|800|12.3|45.6",
+    ])
+
+    class FakeBioimages:
+        def text(self, url):
+            assert url.endswith("images.csv")
+            return csv_text
+
+    rows = list_bioimages_candidates(
+        FakeBioimages(), "panthera-uncia", "Panthera uncia", limit=10)
+    assert len(rows) == 2
+    by_id = {row["external_id"]: row for row in rows}
+    assert by_id["http://bioimages.test/1"]["license"] == "CC BY 4.0"
+    assert by_id["http://bioimages.test/5"]["license"] == "CC0 1.0"
+    assert all(row["source"] == "bioimages" for row in rows)
+    assert all("dwc_decimalLatitude" not in row for row in rows)
+    assert all(row["author"] in {"Alice One", "Dana Four"} for row in rows)

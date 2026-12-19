@@ -17,7 +17,6 @@ from backend.app.services.breed_v2_collection import (
     diversity_tags,
     independence_report,
     list_openverse_candidates,
-    list_flickr_candidates,
     order_diverse_candidates,
 )
 from backend.app.services.breed_v2_partition import apply_partition_assignments
@@ -160,57 +159,37 @@ def test_commons_candidate_allows_kittens_but_rejects_foreign_breeds():
     assert _commons_candidate(foreign, "subcategory", ["Tonkinese"], "tonkinese", "Tonkinese") is None
 
 
-def test_openverse_listing_maps_licence_and_filters_relevance():
+def test_openverse_listing_excludes_flickr_provider_and_maps_licence():
     class FakeOpenverse:
         def api(self, params):
             assert params["license"] == "cc0,pdm,by,by-sa"
+            # Flickr must never be requested, even if the caller passes it.
+            assert params["source"] == "wordpress"
             return {"results": [
                 {"id": "1", "title": "Norwegian Forest cat portrait", "creator": "Alice One",
-                 "url": "https://example.test/cat.jpg", "foreign_landing_page": "https://flickr.test/1",
+                 "url": "https://example.test/cat.jpg", "foreign_landing_page": "https://example.test/1",
                  "license": "by", "license_version": "2.0", "license_url": "https://example.test/lic",
-                 "width": 1024, "height": 768, "source": "flickr",
+                 "width": 1024, "height": 768, "source": "wordpress",
                  "tags": [{"name": "skogkatt"}], "description": "indoor daylight"},
-                {"id": "2", "title": "Siamese fighting fish", "creator": "Bob Two",
+                {"id": "2", "title": "Norwegian Forest cat portrait", "creator": "Bob Two",
+                 "url": "https://example.test/flickr-cat.jpg", "foreign_landing_page": "https://flickr.test/2",
+                 "license": "by", "license_version": "4.0", "width": 1024, "height": 768,
+                 "source": "flickr", "tags": [], "description": "indoor"},
+                {"id": "3", "title": "Siamese fighting fish", "creator": "Carol Three",
                  "url": "https://example.test/fish.jpg", "license": "by",
                  "license_version": "4.0", "width": 1024, "height": 768,
-                 "source": "flickr", "tags": [], "description": "fish"},
+                 "source": "wordpress", "tags": [], "description": "fish"},
             ]}
 
-    rows = list_openverse_candidates(FakeOpenverse(), "norwegian-forest-cat", limit=10)
+    rows = list_openverse_candidates(
+        FakeOpenverse(), "norwegian-forest-cat", limit=10,
+        sources=["flickr", "wordpress"],
+    )
     assert len(rows) == 1
     assert rows[0]["license"] == "CC BY 2.0"
     assert rows[0]["source"] == "openverse"
-    assert rows[0]["diversity_tags"]["lighting_setting"] == ["daylight", "indoor"] or \
-        set(rows[0]["diversity_tags"]["lighting_setting"]) == {"daylight", "indoor"}
-
-
-def test_flickr_listing_maps_licence_and_rejects_restricted_media():
-    class FakeFlickr:
-        def api(self, method, params):
-            assert method == "flickr.photos.search"
-            assert params["license"] == "4,5,7,8,9,10"
-            return {"stat": "ok", "photos": {"photo": [
-                {"id": "1", "owner": "11", "ownername": "Alice One",
-                 "title": "Tonkinese cat portrait", "tags": "tonkinese mink",
-                 "description": {"_content": "indoor daylight"},
-                 "license": "4", "url_o": "https://example.test/t1.jpg",
-                 "o_width": "1024", "o_height": "768"},
-                {"id": "2", "owner": "12", "ownername": "Bob Two",
-                 "title": "Tonkinese cat", "tags": "tonkinese",
-                 "description": {"_content": ""}, "license": "2",
-                 "url_o": "https://example.test/t2.jpg", "o_width": "1024", "o_height": "768"},
-                {"id": "3", "owner": "13", "ownername": "Carol Three",
-                 "title": "Siamese cat portrait", "tags": "siamese",
-                 "description": {"_content": ""}, "license": "4",
-                 "url_o": "https://example.test/s1.jpg", "o_width": "1024", "o_height": "768"},
-            ]}}
-
-    rows = list_flickr_candidates(FakeFlickr(), "tonkinese", limit=10, queries=["Tonkinese cat"])
-    assert len(rows) == 1
-    assert rows[0]["source"] == "flickr"
-    assert rows[0]["license"] == "CC BY 2.0"
-    assert rows[0]["description_url"] == "https://www.flickr.com/photos/11/1"
-
+    assert rows[0]["provider"] == "wordpress"
+    assert set(rows[0]["diversity_tags"]["lighting_setting"]) == {"daylight", "indoor"}
 
 def _partition_row(i, breed, author):
     digest = hashlib.sha256(f"{breed}-{author}-{i}".encode()).hexdigest()

@@ -1,4 +1,4 @@
-"""Dataset v2 targeted collection: Commons + Openverse, author-diverse.
+"""Dataset v2 targeted collection: Wikimedia Commons + Openverse (non-Flickr).
 
 Two modes share one collector:
 
@@ -458,6 +458,17 @@ def _openverse_license(result: Mapping[str, Any]) -> str:
     return str(result.get("license") or "")
 
 
+# Openverse aggregates upstream providers. Flickr-origin results are excluded
+# at both the request filter and the response gate; direct Flickr collection is
+# disabled.
+OPENVERSE_EXCLUDED_PROVIDERS = frozenset({"flickr"})
+
+
+def _excluded_openverse_provider(value: Any) -> bool:
+    provider = str(value or "").strip().lower()
+    return provider in OPENVERSE_EXCLUDED_PROVIDERS
+
+
 def list_openverse_candidates(
     client: Any,
     breed_id: str,
@@ -468,6 +479,12 @@ def list_openverse_candidates(
 ) -> List[Dict[str, Any]]:
     found: Dict[str, Dict[str, Any]] = {}
     page_size = 20
+    # Never ask Openverse for excluded upstreams; still gate every result below
+    # because the API can ignore or echo provider filters.
+    allowed_sources = [
+        str(source).strip() for source in (sources or ())
+        if str(source).strip() and not _excluded_openverse_provider(source)
+    ]
     for query in (queries if queries is not None else OPENVERSE_QUERIES.get(breed_id, [])):
         page = 1
         while len(found) < limit:
@@ -478,8 +495,8 @@ def list_openverse_candidates(
                 "page": page,
                 "fields": "id,title,creator,creator_url,url,foreign_landing_page,license,license_version,license_url,width,height,source,tags,description",
             }
-            if sources:
-                params["source"] = ",".join(sources)
+            if allowed_sources:
+                params["source"] = ",".join(allowed_sources)
             try:
                 data = client.api(params)
             except Exception:
@@ -490,6 +507,8 @@ def list_openverse_candidates(
             if not results:
                 break
             for result in results:
+                if _excluded_openverse_provider(result.get("source") or result.get("provider")):
+                    continue
                 url = result.get("url")
                 if not url:
                     continue
@@ -535,164 +554,6 @@ def list_openverse_candidates(
                 if len(found) >= limit:
                     break
             if len(results) < page_size:
-                break
-            page += 1
-    return list(found.values())[:limit]
-
-
-FLICKR_API = "https://api.flickr.com/services/rest/"
-# Only licences that clear the dataset's attribution gate are requested.
-FLICKR_LICENSE_IDS = "4,5,7,8,9,10"
-FLICKR_ALLOWED_LICENSE_IDS = {"4", "5", "7", "8", "9", "10"}
-FLICKR_LICENSES = {
-    "1": "CC BY-NC-SA 2.0", "2": "CC BY-NC 2.0", "3": "CC BY-NC-ND 2.0",
-    "4": "CC BY 2.0", "5": "CC BY-SA 2.0", "6": "CC BY-ND 2.0",
-    "7": "Public domain (Flickr Commons)",
-    "8": "Public domain (US Government Work)",
-    "9": "CC0 1.0", "10": "Public domain (CC PDM)",
-}
-
-
-class FlickrClient:
-    """Throttled Flickr photo-search/download client (optional source).
-
-    Flickr is supplementary discovery: it needs a key, and callers must treat a
-    missing key as "source unavailable", never as "nothing found".
-    """
-
-    def __init__(self, api_key: str, min_interval: float = 1.2, retries: int = 4):
-        if not api_key:
-            raise ValueError("FlickrClient requires an API key")
-        self.api_key = api_key
-        self.min_interval = min_interval
-        self.retries = retries
-        self._last_call = 0.0
-        self.requests = 0
-        self.downloads = 0
-
-    def _throttle(self) -> None:
-        elapsed = time.monotonic() - self._last_call
-        if elapsed < self.min_interval:
-            time.sleep(self.min_interval - elapsed)
-        self._last_call = time.monotonic()
-
-    def _open(self, url: str, *, timeout: int = 60) -> bytes:
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        last: Optional[Exception] = None
-        for attempt in range(self.retries):
-            try:
-                self._throttle()
-                with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
-                    return resp.read()
-            except urllib.error.HTTPError as exc:
-                last = exc
-                if exc.code not in (429, 500, 502, 503, 504):
-                    raise
-                time.sleep(int(exc.headers.get("Retry-After", 10)) + 2 * (attempt + 1))
-            except urllib.error.URLError as exc:
-                last = exc
-                time.sleep(3 * (attempt + 1))
-        raise RuntimeError(f"request failed after {self.retries} attempts: {last}")
-
-    def api(self, method: str, params: Mapping[str, Any]) -> Dict[str, Any]:
-        self.requests += 1
-        payload = dict(params, method=method, api_key=self.api_key,
-                       format="json", nojsoncallback="1")
-        raw = json.loads(self._open(
-            f"{FLICKR_API}?{urllib.parse.urlencode(payload)}").decode("utf-8"))
-        if raw.get("stat") == "fail":
-            raise RuntimeError(f"Flickr error: {raw.get('message')}")
-        return raw
-
-    def download(self, url: str, destination: Path) -> None:
-        self.downloads += 1
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes(self._open(url))
-
-
-def list_flickr_candidates(
-    client: Any,
-    breed_id: str,
-    *,
-    limit: int = 100,
-    queries: Sequence[str] | None = None,
-    per_page: int = 100,
-    max_pages: int = 3,
-) -> List[Dict[str, Any]]:
-    found: Dict[str, Dict[str, Any]] = {}
-    for query in (queries if queries is not None else OPENVERSE_QUERIES.get(breed_id, [])):
-        page = 1
-        while len(found) < limit and page <= max_pages:
-            try:
-                data = client.api("flickr.photos.search", {
-                    "text": query,
-                    "license": FLICKR_LICENSE_IDS,
-                    "content_type": 1,
-                    "media": "photos",
-                    "safe_search": 1,
-                    "sort": "relevance",
-                    "per_page": per_page,
-                    "page": page,
-                    "extras": "license,owner_name,description,tags,url_m,url_o,o_dims",
-                })
-            except Exception:
-                return list(found.values())[:limit]
-            photos = (data.get("photos") or {}).get("photo") or []
-            if not photos:
-                break
-            for photo in photos:
-                license_id = str(photo.get("license") or "")
-                license_name = FLICKR_LICENSES.get(license_id, "")
-                if license_id not in FLICKR_ALLOWED_LICENSE_IDS or not license_name:
-                    continue
-                title = clean(str(photo.get("title") or "")).strip()
-                description = clean(str((photo.get("description") or {}).get("_content") or ""))
-                tags = str(photo.get("tags") or "")
-                blob = " ".join([title, description, tags])
-                if not title_mentions_breed(blob, breed_id, query):
-                    continue
-                if not title_has_cat_context(blob):
-                    continue
-                if title_is_irrelevant(title) or _title_has_other_breed(title, breed_id):
-                    continue
-                url = str(photo.get("url_o") or photo.get("url_m") or "")
-                if not url:
-                    continue
-                width = int(photo.get("o_width") or photo.get("width_o") or 0)
-                height = int(photo.get("o_height") or photo.get("height_o") or 0)
-                if width and height and min(width, height) < 400:
-                    continue
-                author = clean(str(photo.get("ownername") or photo.get("owner") or ""))
-                if not author:
-                    continue
-                key = str(photo.get("id") or url)
-                if key in found:
-                    continue
-                owner = str(photo.get("owner") or "")
-                found[key] = {
-                    "title": title or f"Flickr photo {key}",
-                    "url": url,
-                    "description_url": f"https://www.flickr.com/photos/{owner}/{key}",
-                    "author": author,
-                    "license": license_name,
-                    "license_url": "",
-                    "width": width,
-                    "height": height,
-                    "mime": "",
-                    "retrieval": f"flickr:{query}",
-                    "source": "flickr",
-                    "provider": "flickr",
-                    "external_id": key,
-                    "description": description[:3000],
-                    "categories": [],
-                    "category_path": [],
-                    "category_hint": query,
-                    "tags": tags.split(),
-                    "diversity_tags": diversity_tags(title, description, tags, query),
-                }
-                if len(found) >= limit:
-                    break
-            if len(photos) < per_page:
                 break
             page += 1
     return list(found.values())[:limit]

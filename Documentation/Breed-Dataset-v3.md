@@ -7,6 +7,13 @@ The v2 test lockbox was read for measurement, never for selection.
 
 ## What changed
 
+- **Collection-strategy update** (`breed_v2_collection.py`,
+  `collect_breed_v2.py`, `wild_felid_collection.py`, `collect_wild_felids.py`,
+  `config.py`): direct Flickr collection and `FLICKR_API_KEY` removed; Openverse
+  results from provider `flickr` filtered at request and response; wild Felidae
+  iNaturalist/GBIF pagination expanded; Smithsonian Open Access and Vanderbilt
+  Bioimages supplementary listers added (staging only, no training or
+  inference use). Dataset v3 freeze remains **NO** (`PROPOSED_NOT_FROZEN`).
 - **Breeder intake** (`backend/app/services/breeder_collection.py`): Manx and
   Tonkinese are first in intake priority; contributors carry an explicit
   breeder reference; animals carry breeder reference and breed-ID status
@@ -61,16 +68,31 @@ by taxon rather than by convenience:
 
 - **Manx, Norwegian Forest Cat, Tonkinese and the other breeds**: breeder and
   documented-cattery intake is the primary route (consent-gated, in Dataset
-  Studio). Public discovery is supplementary and now spans Wikimedia Commons,
-  Openverse with upstream-source filters, and an optional direct Flickr adapter
-  (`FLICKR_API_KEY`; skipped when unset). Openverse `--openverse-providers
-  flickr` surfaces Flickr-origin media without a key.
+  Studio). Public discovery is supplementary and spans Wikimedia Commons plus
+  Openverse. Direct Flickr collection is **disabled**: `FLICKR_API_KEY` is no
+  longer read, and Flickr-provider results are excluded from Openverse at both
+  the request filter and the response gate
+  (`OPENVERSE_EXCLUDED_PROVIDERS`), so `--openverse-providers flickr` is
+  ignored with a warning instead of surfacing Flickr media.
 - **Wild Felidae**: a separate staging pipeline
-  (`backend/scripts/collect_wild_felids.py`, `wild_felid_collection.py`) reads
-  research-grade iNaturalist observations and GBIF human-observation media,
-  accepts only CC0 / CC BY / CC BY-SA / public-domain files with a named author,
-  and stores no coordinates. Rows land `pending`, `training_eligible=False`,
-  `partition="staging"`; breed roots are refused by the collector.
+  (`backend/scripts/collect_wild_felids.py`, `wild_felid_collection.py`) is the
+  expanded route. iNaturalist observations and GBIF human-observation media are
+  primary and now paginate (iNaturalist `per_page` ≤ 200, GBIF page size ≤ 300,
+  optional `--max-pages-per-source`) up to `--limit-per-species` candidates
+  (default 100). Smithsonian Open Access (CC0 records **and** per-media open
+  licences, named creator) and Vanderbilt Bioimages (usage terms 0/1/2 only,
+  named owner/credit) are supplementary listers behind `--sources
+  inat,gbif,smithsonian,bioimages` (`all` accepted; default stays `inat,gbif`).
+  All sources accept only CC0 / CC BY / CC BY-SA / public-domain files with a
+  named author, and store no coordinates. Rows land `pending`,
+  `training_eligible=False`, `partition="staging"`; breed roots are refused by
+  the collector.
+  - Smithsonian needs `SMITHSONIAN_API_KEY`; `DEMO_KEY` is the fallback and is
+    hard rate-limited (HTTP 429), which the lister treats as "no rows" rather
+    than an error.
+  - Vanderbilt Bioimages currently has **zero Felidae rows** in its public
+    `images.csv`; the lister is wired and monitored, and reports no wild-cat
+    yield rather than inventing records.
 - **Identifiers**: 38 of the 41 catalog iNaturalist/GBIF identifiers were wrong.
   `backend/scripts/resolve_taxon_ids.py` re-resolved all 41 from scientific
   names into the tracked `backend/app/data/taxon_ids.json`;
@@ -78,7 +100,8 @@ by taxon rather than by convenience:
   the live APIs drift. Taxonomy itself remains CatSG 2017 (ADR-020); the
   external identifiers are for retrieval, not classification.
 
-A dry run of Openverse-with-Flickr for the three thin breeds listed 116 Manx,
+A dry run of Openverse for the three thin breeds (with upstream-source filters,
+Flickr excluded) listed 116 Manx,
 121 Tonkinese and 109 NFO candidates (107/90/106 author-fresh). That is
 discovery, not specimen supply: the 10 Manx and 13 Tonkinese ambiguous lockbox
 rows were human-reviewed on 2026-12-19 (16 verified, 3 rejected, 4 ambiguous),
