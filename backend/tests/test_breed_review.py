@@ -103,6 +103,28 @@ def test_disagreement_stays_contested_until_reconciled(tmp_path):
     append_review(reviews, "d" * 64, "siberian", "carol", "approved")
     assert image_status(load_reviews(reviews), "d" * 64) == "contested"
 
+def test_human_decision_supersedes_agent_reviewer(tmp_path, monkeypatch):
+    monkeypatch.setenv("AGENT_REVIEWERS", "opencode,agent2")
+    reviews = tmp_path / "reviews.jsonl"
+    # Agent-only rows keep their historic verdict until a human weighs in.
+    append_review(reviews, "a" * 64, "manx", "opencode", "ambiguous", "tail hidden")
+    assert image_status(load_reviews(reviews), "a" * 64) == "ambiguous"
+    rows = load_reviews(reviews)
+    prog = review_progress(rows, "a" * 64, "Howwid")
+    assert prog["review_count"] == 1 and prog["human_review_count"] == 0
+    # A human decision overrides the agent rather than becoming contested.
+    append_review(reviews, "a" * 64, "manx", "Howwid", "approved", "tail visible")
+    assert image_status(load_reviews(reviews), "a" * 64) == "verified"
+    prog = review_progress(load_reviews(reviews), "a" * 64, "Howwid")
+    assert prog["human_review_count"] == 1 and prog["my_decision"] == "approved"
+    # A later agent decision never overrides the human one.
+    append_review(reviews, "a" * 64, "manx", "agent2", "rejected", "agent disagrees")
+    assert image_status(load_reviews(reviews), "a" * 64) == "verified"
+    # Two humans who disagree still become contested.
+    append_review(reviews, "a" * 64, "manx", "alice", "rejected", "different human view")
+    assert image_status(load_reviews(reviews), "a" * 64) == "contested"
+
+
 def test_duplicate_reviewer_and_bad_decision_rejected(tmp_path):
     reviews = tmp_path / "reviews.jsonl"
     append_review(reviews, "e" * 64, "tonkinese", "ALICE", "approved")

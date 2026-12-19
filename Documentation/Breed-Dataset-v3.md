@@ -35,6 +35,14 @@ The v2 test lockbox was read for measurement, never for selection.
   `backend/experiments/breed-v3-calibration-2026-12-07/`.
 - **Audit** (`backend/scripts/audit_breed_v3.py`): reproducible diversity,
   coverage and leakage report; `--check` fails only on real test leakage.
+- **Review workspace human override** (`breed_review.py`, `dataset_review.py`,
+  `DatasetReviewPage.tsx`): agent review handles (`AGENT_REVIEWERS`, default
+  `opencode`) are tracked separately from human reviewers. Agent-only rows stay
+  in the human-unreviewed queue and still count as needing human review. A
+  human decision supersedes an agent decision on the same row instead of
+  becoming `contested`; a later agent decision can never override a human one.
+  Conflicting human decisions remain `contested`. All decisions stay
+  append-only in `reviews.jsonl`.
 - **Dataset v3 dashboard panel**: Dataset Studio now renders the v3 view in
   one place: per-breed specimen diversity (individuals, max images per
   individual, breeders/catteries/photographers/authors), coat and age

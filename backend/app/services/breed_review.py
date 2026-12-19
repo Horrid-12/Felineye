@@ -17,11 +17,20 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
 DECISIONS = ("approved", "rejected", "ambiguous")
+# Reviewer handles treated as automated/agent reviewers. A human decision
+# supersedes them; an agent decision can never supersede a human one.
+DEFAULT_AGENT_REVIEWERS = "opencode"
 # How many distinct reviewers must agree before a verdict is recorded.
 # 1 = a single reviewer decides (current default); 2 = two-reviewer mode.
 DEFAULT_REQUIRED_REVIEWERS = 1
 MIN_REQUIRED_REVIEWERS = 1
 MAX_REQUIRED_REVIEWERS = 3
+
+
+def agent_reviewers() -> set[str]:
+    """Read ``AGENT_REVIEWERS`` at call time (comma list, default ``opencode``)."""
+    raw = os.getenv("AGENT_REVIEWERS", DEFAULT_AGENT_REVIEWERS)
+    return {name.strip().lower() for name in raw.split(",") if name.strip()}
 
 
 def required_reviewers() -> int:
@@ -104,8 +113,15 @@ def image_status(reviews: List[Dict[str, Any]], image_id: str,
     ]
     if not mine:
         return "rejected" if automated else "pending"
-    decisions = {r["decision"] for r in mine}
-    reviewers = {r["reviewer"].strip().lower() for r in mine}
+    # Human reviewers supersede agent reviewers. Agent-only rows keep their
+    # existing verdict so the historic dataset stays auditable.
+    human = [
+        r for r in mine
+        if r["reviewer"].strip().lower() not in agent_reviewers()
+    ]
+    considered = human or mine
+    decisions = {r["decision"] for r in considered}
+    reviewers = {r["reviewer"].strip().lower() for r in considered}
     if len(decisions) > 1:
         return "contested"
     if not decisions:
@@ -134,10 +150,14 @@ def review_progress(reviews: List[Dict[str, Any]], image_id: str,
         if r["decision"] in decisions:
             decisions[r["decision"]] += 1
     names = sorted({r["reviewer"] for r in mine})
+    agents = agent_reviewers()
+    human = [r for r in mine if r["reviewer"].strip().lower() not in agents]
     me = (reviewer or "").strip().lower()
     my = next((r["decision"] for r in mine
                if r["reviewer"].strip().lower() == me and me), None)
     return {"review_count": len(mine), "reviewers": names,
+            "human_review_count": len(human),
+            "agent_review_count": len(mine) - len(human),
             "decisions": decisions, "my_decision": my}
 
 
@@ -363,16 +383,16 @@ def review_report(dataset_root: Path, reviewer: str | None = None) -> Dict[str, 
         prog = progress_by_id[r["id"]]
         b["total"] += 1
         b[st] += 1
-        b["reviewed"] += 1 if prog["review_count"] else 0
-        b["unreviewed"] += 0 if prog["review_count"] else 1
+        b["reviewed"] += 1 if prog["human_review_count"] else 0
+        b["unreviewed"] += 0 if prog["human_review_count"] else 1
         # One recorded review and still no verdict = waiting on a second reviewer.
-        b["awaiting_second"] += 1 if (prog["review_count"] >= 1 and st == "pending") else 0
+        b["awaiting_second"] += 1 if (prog["human_review_count"] >= 1 and st == "pending") else 0
         b["mine"] += 1 if prog["my_decision"] else 0
-        if prog["review_count"]:
+        if prog["human_review_count"]:
             b["human_rejected"] += 1 if st == "rejected" else 0
         else:
-            # Nothing has been decided by a human yet. An automated
-            # quality-gate rejection is still a to-do, not a verification.
+            # No human has decided this row yet. Agent-only or automated
+            # rejections are still to-dos, not human verification.
             b["needs_human_review"] += 1
             b["automated_rejected"] += 1 if st == "rejected" else 0
         for name in prog["reviewers"]:

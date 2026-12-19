@@ -296,9 +296,9 @@ def candidates(
             continue
         # Progress filters are deliberately separate from `status`: a single
         # review never resolves an image, so "reviewed" != "verified".
-        if review_state == "unreviewed" and prog["review_count"]:
+        if review_state == "unreviewed" and prog["human_review_count"]:
             continue
-        if review_state == "awaiting_second" and not (prog["review_count"] >= 1 and st == "pending"):
+        if review_state == "awaiting_second" and not (prog["human_review_count"] >= 1 and st == "pending"):
             continue
         if review_state == "mine" and not prog["my_decision"]:
             continue
@@ -329,7 +329,9 @@ def candidates(
             "contributor_id": r.get("contributor_id"),
             "photographer": r.get("photographer", r.get("author")),
             "consent_active": active_consent,
-            "review_count": prog["review_count"], "reviewers": prog["reviewers"],
+            "review_count": prog["review_count"],
+            "human_review_count": prog["human_review_count"],
+            "reviewers": prog["reviewers"],
             "my_decision": prog["my_decision"],
             "special_check": SPECIAL_CHECKS.get(r["breed_id"], ""),
             "image_url": f"/api/dataset-review/candidates/{r['id'][:16]}/image",

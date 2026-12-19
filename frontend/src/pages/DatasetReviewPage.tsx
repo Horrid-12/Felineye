@@ -1018,7 +1018,7 @@ interface WorkspaceProps {
  *  human review) — the solo reviewer must still see it to confirm or supersede. */
 export const isQueueItem = (c: DatasetCandidate): boolean =>
   !c.my_decision &&
-  (c.status === 'pending' || (c.review_count ?? 0) === 0);
+  (c.status === 'pending' || (c.human_review_count ?? c.review_count ?? 0) === 0);
 
 const getAllDatasetCandidates = async (
   session: string,

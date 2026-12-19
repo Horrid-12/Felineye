@@ -343,3 +343,27 @@ def test_breeder_intake_records_consent_animal_and_pending_candidate(dataset_roo
         },
         files={"file": ("misty-2.jpg", _jpeg_bytes(), "image/jpeg")},
     ).status_code == 400
+
+
+def test_agent_only_rows_stay_in_human_queue_and_human_wins(dataset_root):
+    from backend.app.routes import dataset_review
+    dataset_review.settings.reviewer_session_secret = SECRET
+    dataset_review.settings.reviewer_names = "reviewer-a,reviewer-b"
+    item = client.get("/api/dataset-review/candidates", headers=_h()).json()["items"][0]
+    append_review(dataset_root / "reviews.jsonl", item["id"], item["breed_id"],
+                  "opencode", "ambiguous", "candidate evidence insufficient")
+    stats = client.get("/api/dataset-review/stats", headers=_h()).json()
+    assert stats["total_reviewed"] == 0 and stats["total_unreviewed"] == 3
+    assert stats["total_needs_human_review"] == 3
+    unreviewed = client.get("/api/dataset-review/candidates?review_state=unreviewed",
+                            headers=_h()).json()
+    assert unreviewed["total"] == 3
+    row = next(r for r in unreviewed["items"] if r["id"] == item["id"])
+    assert row["human_review_count"] == 0 and row["review_count"] == 1
+    res = client.post(
+        f"/api/dataset-review/candidates/{item['id'][:16]}/review",
+        headers=_h(),
+        json={"decision": "approved", "asset_type": "animal_photograph",
+              "expected_reviews": 1},
+    )
+    assert res.status_code == 200 and res.json()["status"] == "verified"

@@ -330,6 +330,7 @@ export interface DatasetCandidate {
   quality_flags?: string[];
   /** How many decisions are recorded (0 = untouched). */
   review_count?: number;
+  human_review_count?: number;
   reviewers?: string[];
   /** This reviewer's own decision, if any. Never implies verification. */
   my_decision?: 'approved' | 'rejected' | 'ambiguous' | null;
