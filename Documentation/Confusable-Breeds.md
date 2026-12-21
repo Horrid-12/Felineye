@@ -6,7 +6,7 @@
 
 1. Colourpoint: Tonkinese / Siamese / Balinese
 2. Long-haired colourpoint: Ragdoll / Birman
-3. Persian / Himalayan (`Himalayan` is an unmapped class; still in group)
+3. Persian / Himalayan / Exotic Shorthair (`Himalayan` and `Exotic Shorthair` are unmapped classes; still in group)
 4. Large forest-cat: Maine Coon / Norwegian Forest / Siberian
 
 New env-tunable: `BREED_CONFUSABLE_MARGIN=0.20` (inside a group, margins between top and nearest rival below 0.20 withhold the single breed). Scores remain uncalibrated softmax/similarity — never probabilities, never pedigrees.

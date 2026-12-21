@@ -273,9 +273,9 @@ The frontend treats the server contract as authoritative and passes
 rewarded once; a different photo of an already-discovered species is logged as a
 `new_photo` with no XP; the same fingerprint is a `repeat_photo` no-op.
 
-## 6. Verification record (2026-10-25, updated 2026-12-16)
+## 6. Verification record (2026-10-25, updated 2026-12-21)
 
-Latest full run: **209 backend tests passed** and **1 expected xfail** (18 of them
+Latest full run: **220 backend tests passed** and **1 expected xfail** (18 of them
 real-weight tests against the actual ONNX files), **65 frontend tests passed**, and
 `npm run build --prefix frontend` succeeded. The mocked and real-model suites are
 reported separately below because they prove different things.

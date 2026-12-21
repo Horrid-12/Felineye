@@ -125,7 +125,7 @@ photos. **Manx cannot reach 30 eligible photos from Wikimedia Commons alone** �
 every additional pass skips the same 27 titles. A second image source or a
 relaxed retrieval route is needed before Manx can close its gap.
 
-Manifest: 220 rows / 220 image files (85 rejected, 71 verified, 59 pending, 5
+Manifest after round-2 collection: 220 rows / 220 image files (85 rejected, 71 verified, 59 pending, 5
 ambiguous). The 45 new rows are `pending`, `candidates`, `unverified`,
 `training_eligible=false`; `--audit-quality` left all of them flag-free.
 
@@ -142,4 +142,4 @@ backend\.venv\Scripts\python.exe backend\scripts\review_breed_candidates.py repo
 
 `review_report.json` (gitignored): per-breed totals + verified/rejected/ambiguous/contested/pending + `reviewed`/`unreviewed`/`awaiting_second`/`mine` + rates. Initial state: **0 verified, 125 pending** — honest emptiness, not a missed deadline. With the default single-reviewer mode, the first decision is final; with `REVIEW_APPROVALS_REQUIRED=2`, verified only moves after a second distinct reviewer.
 
-**Tests:** `backend/tests/test_breed_review.py` (11, incl. single-reviewer default and `REVIEW_APPROVALS_REQUIRED=2` mode) + `backend/tests/test_dataset_review.py` (11, incl. progress counters, `review_state` filters, dual-mode pending, asset-type persistence, the authenticated gaps route and breeder intake) + `backend/tests/test_asset_types.py` (11, incl. bulk classification, dry run and overrides) + `backend/tests/test_collection_gap.py` (16, incl. eligibility exclusions, priority order, target override and round-2 dedupe/per-run semantics) + `frontend/src/tests/DatasetReviewPage.test.tsx` (13: login→dashboard, v3/breeder panels, authenticated image blob, navigation/keyboard A/R, progress cards, collection-gap bars, decision advance + reason guard, row filtering, required-reviewers denominator and zoom layout). Current full suite (2026-12-16): backend **209 passed** (1 expected xfail), frontend **65 passed**, build OK.
+**Tests:** `backend/tests/test_breed_review.py` (12, incl. single-reviewer default and `REVIEW_APPROVALS_REQUIRED=2` mode) + `backend/tests/test_dataset_review.py` (12, incl. progress counters, `review_state` filters, dual-mode pending, asset-type persistence, the authenticated gaps route and breeder intake) + `backend/tests/test_asset_types.py` (11, incl. bulk classification, dry run and overrides) + `backend/tests/test_collection_gap.py` (16, incl. eligibility exclusions, priority order, target override and round-2 dedupe/per-run semantics) + `frontend/src/tests/DatasetReviewPage.test.tsx` (13: login→dashboard, v3/breeder panels, authenticated image blob, navigation/keyboard A/R, progress cards, collection-gap bars, decision advance + reason guard, row filtering, required-reviewers denominator and zoom layout). Current full suite (2026-12-21): backend **220 passed** (1 expected xfail), frontend **65 passed**, build OK.

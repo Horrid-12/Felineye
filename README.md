@@ -306,7 +306,7 @@ npm test --prefix frontend
 npm run build --prefix frontend      # tsc -b && vite build
 ```
 
-**Verified on 2026-12-16:** 209 backend tests passed (1 expected xfail, including 18 real-weight tests), 65 frontend tests passed, and the production build succeeded.
+**Verified on 2026-12-21:** 220 backend tests passed (1 expected xfail, including 18 real-weight tests), 65 frontend tests passed, and the production build succeeded.
 
 ---
 
@@ -325,8 +325,8 @@ npm run build --prefix frontend      # tsc -b && vite build
 - [Breed Dataset v3](Documentation/Breed-Dataset-v3.md) — breeder-intake hardening, lockbox protection, specimen-diversity reporting and calibration-transfer investigation (no training, no threshold change).
 - [Felid Detection Audit](Documentation/Felid-Detection-Audit.md) — why dark-coated leopards and jaguars can return `NO FELINE DETECTED`, with the test matrix, false negatives and validation-gated fixes.
 - [Breeder Collection Workflow](Documentation/Breeder-Collection-Workflow.md) — consent-gated Manx/Tonkinese-first intake, animal/breeder IDs, provenance, Dataset Studio review and collection progress.
-- [Specimen Identity](Documentation/Specimen-Identity.md) — evidence-backed individual IDs for breed-v1, coverage (57/222 eligible identified), deliberate unknowns, and group-safe split guarantees.
-- [Dataset Readiness Audit](Documentation/Dataset-Readiness-Audit.md) — breed-evidence tiers, provenance/sync checks, split readiness and the current unfrozen 265-record freeze proposal (`breed-v1-proposed`).
+- [Specimen Identity](Documentation/Specimen-Identity.md) — evidence-backed individual IDs for breed-v1, coverage (60/272 eligible images identified across 19 individuals), deliberate unknowns, and group-safe split guarantees.
+- [Dataset Readiness Audit](Documentation/Dataset-Readiness-Audit.md) — breed-evidence tiers, provenance/sync checks, split readiness and the current unfrozen 272-record freeze proposal (`breed-v1-proposed`).
 - `Documentation/Decisions.md` and `AGENTS.md` — decision log and repo-specific guidance for coding agents. These files are gitignored and local-only; they are not published to GitHub.
 
 ---

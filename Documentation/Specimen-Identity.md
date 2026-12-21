@@ -1,9 +1,10 @@
 # Specimen Identity — Audit and Assignments
 
 **Status:** evidence-backed IDs applied 2026-12-06 (65 rows changed, append-only
-log `backend/datasets/breed-v1/specimen_assignments.jsonl`). No review
-decision, eligibility, split, training or production behaviour changed. The
-dataset is **not** frozen.
+log `backend/datasets/breed-v1/specimen_assignments.jsonl`). Coverage below
+refreshed 2026-12-19 after human review of the v1 queue (8 newly eligible rows,
+0 new identified specimens). No review decision, eligibility, split, training or
+production behaviour changed. The dataset is **not** frozen.
 
 ## Rule
 
@@ -37,16 +38,16 @@ Dry-run is the default; apply is idempotent and append-only. To extend
 coverage, add a rule only with evidence of the kinds above — never guess
 from author alone.
 
-## Coverage (training-eligible images, 2026-12-06)
+## Coverage (training-eligible images, 2026-12-19)
 
 | Breed | Eligible images | Identified images | Unique individuals | Unknown identity | Max images / specimen |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Siamese | 78 | 25 | 7 | 53 | 8 |
-| Norwegian Forest Cat | 44 | 2 | 1 | 42 | 2 |
-| Tonkinese | 38 | 17 | 5 | 21 | 7 |
-| Siberian | 34 | 7 | 3 | 27 | 3 |
-| Manx | 28 | 6 | 2 | 22 | 4 |
-| **Total** | **222** | **57** | **18** | **165** | 8 |
+| Siamese | 86 | 25 | 7 | 61 | 8 |
+| Norwegian Forest Cat | 59 | 2 | 1 | 57 | 2 |
+| Tonkinese | 50 | 20 | 6 | 30 | 7 |
+| Siberian | 42 | 7 | 3 | 35 | 3 |
+| Manx | 35 | 6 | 2 | 29 | 4 |
+| **Total** | **272** | **60** | **19** | **212** | 8 |
 
 Catteries among eligible images: Tonkinese — `edenvane`, `van-zuylenhove`
 (source-stated). All other breeds: none stated.
@@ -78,22 +79,22 @@ Dataset Studio shows these numbers per breed: the breeder-collection panel
   `individual_id` (or cattery, exact hash, pHash ≤10, same title+author), and
   `grouped_folds` assigns whole groups to folds — an identified individual
   can never straddle train/val/test. Regression-tested.
-- Current eligible set forms 175 image groups; group-disjoint split
-  feasibility passes for every breed (min. 20 groups, Tonkinese).
+- Current eligible set forms 221 image groups; group-disjoint split
+  feasibility passes for every breed (min. 28 groups, Tonkinese).
 - **Author-held-out** feasibility counts distinct author groups per breed
-  (need ≥9 = 5 test + 3 val + 1 train): Manx 16, NFO 12, Siamese 39,
-  Siberian 11, Tonkinese 11 — feasible for all five breeds, but Siberian and
-  Tonkinese margins are thin (11 vs 9 required). Note `normalize_author`
+  (need ≥9 = 5 test + 3 val + 1 train): Manx 20, NFO 20, Siamese 40,
+  Siberian 15, Tonkinese 11 — feasible for all five breeds, but Siberian and
+  Tonkinese margins are thin. Note `normalize_author`
   keeps the first author token, so author groups are conservative
   (over-grouped, never under-grouped).
 - Unknown-identity images form singleton groups unless linked by
-  hash/title rules, so same-cat leakage among the 165 unknown images is
+  hash/title rules, so same-cat leakage among the 212 unknown images is
   possible and is the main residual risk. That is exactly what breeder
   intake with recorded animal IDs fixes going forward.
 
 ## Remaining gaps
 
-- 165/222 eligible images (74%) have no individual identity.
+- 212/272 eligible images (78%) have no individual identity.
 - No Commons-row `individual_id` exists for the Elma NFO household or other
   multi-cat series above; assigning them needs per-photo visual evidence
   recorded as new rules, not inference from author.
