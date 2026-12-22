@@ -3,7 +3,8 @@
 **Status:** evidence-backed IDs applied 2026-12-06 (65 rows changed, append-only
 log `backend/datasets/breed-v1/specimen_assignments.jsonl`). Coverage below
 refreshed 2026-12-19 after human review of the v1 queue (8 newly eligible rows,
-0 new identified specimens). No review decision, eligibility, split, training or
+0 new identified specimens); the 2026-12-22 lockbox source-evidence review
+added no assignments. No review decision, eligibility, split, training or
 production behaviour changed. The dataset is **not** frozen.
 
 ## Rule
@@ -72,6 +73,13 @@ Dataset Studio shows these numbers per breed: the breeder-collection panel
   kittens; no single-subject ID is honest.
 - Generic colour titles (`Siam chocolate point`, `Brown-mink`, …) and
   single-photo authors generally.
+- **Lockbox named subjects (2026-12-22 source-evidence review)** - Manx
+  *Lucy* (A.Davey ×2) and Tonkinese *Shugo* (Andy Atzert ×2) are same-cat
+  series confirmed by the photographers' captions, but all four rows are now
+  non-open-licensed (All Rights Reserved / CC BY-NC-SA 2.0), so no ID was
+  applied to ineligible rows. Chatelaine/Tropea photos each contain both cats,
+  so no single-subject ID is honest. No rule changed; the 19 pool individuals
+  are unchanged.
 
 ## Split safety
 

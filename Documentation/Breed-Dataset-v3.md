@@ -170,6 +170,12 @@ id, title, author, individual, cattery or pHash ≤ 10 overlap. Every row in bot
 sets was checked, not only the per-breed slices. No live verified test row has
 an `individual_id` or `cattery_id`; unique pool specimens are unchanged.
 
+The 60-row figures above predate the 2026-12-22 licence audit. Five Flickr-origin
+rows are not open-licensed at their source, so the corrected coverage is Manx
+4 images / 4 author groups (below the 5-group floor), Tonkinese 13 / 8, and
+unchanged NFO 12 / 12, Siamese 15 / 14, Siberian 11 / 11. See the audit section
+below.
+
 New test specimens are prospective only: they are harvested by
 `collect_breed_v2.py --mode lockbox` (author/hash/title exclusion against the
 training pool) or, for breeders, registered in a separate lockbox root and
@@ -289,11 +295,124 @@ reports 0 changes. Remaining before a v3 freeze:
    or rebalance/expand it before re-freezing; benchmark the expanded lockbox
    only under a separately approved plan, without tuning thresholds on it.
 
+## 2026-12-22 lockbox licence, identity and freeze re-audit
+
+**Licence audit of the 30 Flickr-origin approved rows.** All 30 were retrieved
+through Openverse (`retrieval=openverse:<breed query>`, `source=openverse`,
+`provider=flickr`); their `external_id` is the Openverse UUID, not a Flickr
+photo id, and `description_url` is empty on every one. Re-resolving all 30
+against the Openverse API returned the stored creator and licence in each case.
+Checking each photo's own Flickr page (numeric licence field) found **25 rows
+matching their stored open licence and 5 rows whose current source licence is
+not open**, so the stored licence is stale:
+
+| Breed | Author | Title | Stored | Actual (Flickr) |
+| --- | --- | --- | --- | --- |
+| Manx | A.Davey | Lucy the Cat | CC BY 2.0 | All Rights Reserved |
+| Manx | A.Davey | Kneading Cat | CC BY 2.0 | All Rights Reserved |
+| Manx | Anne Worner | May the Force Be With You | CC BY-SA 2.0 | CC BY-NC-SA 2.0 |
+| Tonkinese | Andy Atzert | Catitude | CC BY 2.0 | CC BY-NC-SA 2.0 |
+| Tonkinese | Andy Atzert | Shugo | CC BY 2.0 | CC BY-NC-SA 2.0 |
+
+Only the human reviewer can reject them, because an agent decision cannot
+override a human approval. They are excluded from every corrected figure below
+and must not be frozen or evaluated. The landing pages are recoverable from
+Openverse but were never stored, which is why the mismatch went unnoticed;
+future Openverse rows should keep `foreign_landing_page`.
+
+**Permanent exclusion mechanism.** `backend/app/data/license_exclusions.json`
+(matched by `sha256`, then `external_id`, then `id`, through
+`backend/app/services/license_exclusions.py`) now hard-blocks the 5 rows and the
+immutable frozen copy of *Shugo*. `training_eligibility`, `sync_manifest`, the
+freeze script and the training/evaluation/calibration loaders consult it, so a
+later human approval cannot make an excluded row trainable, freezable or usable
+for evaluation. The live lockbox manifest was re-synced: the human
+`review_status=verified` is preserved, but `training_eligible=false` and
+`exclusion_reason=license_not_open`. The registry never rewrites
+`reviews.jsonl` or a frozen snapshot.
+
+**Specimen identity review.** Flickr captions (source evidence, not titles)
+were read for every named Manx/Tonkinese subject in the live lockbox. Two
+same-cat series exist: Manx *Lucy* (A.Davey, 2 rows) and Tonkinese *Shugo*
+(Andy Atzert, 2 rows) - both entirely among the 5 non-open rows above.
+Chatelaine/Tropea rows show both cats in each photo ("Foster sisters", "Good
+buddies napping together"), so no single-subject ID is honest; they remain
+ambiguous/rejected. The other named rows are singletons (Ramsey, marie,
+Nubbins, Pashti, Duke) or multi-cat photos (Edison Bear/Nefarious Grey;
+Vegas/Chandel/Tuscany; Zoe and Jump) and stay unknown. **No new
+`individual_id` was assigned**; the pool's 19 identified individuals are
+unchanged.
+
+**Coverage after correction.**
+
+| Breed | Approved 60 (images / author groups) | Corrected 55 (images / author groups) | Status after correction |
+| --- | ---: | ---: | --- |
+| Manx | 7 / 6 | **4 / 4** | below the 5-group floor |
+| Norwegian Forest Cat | 12 / 12 | 12 / 12 | target met |
+| Siamese | 15 / 14 | 15 / 14 | target met |
+| Siberian | 11 / 11 | 11 / 11 | target met |
+| Tonkinese | 15 / 9 | 13 / 8 | provisional, below 10 target |
+
+All 55 remaining rows still have unknown individual identity, so specimen
+groups equal images only as an upper bound, not as evidence of distinct cats.
+Tonkinese repeats authors (`angelaathomas` 3, `Preconscious Eye` 3, `VirtKitty`
+2). Corrected Manx is 4 rows from 4 authors and 100% Flickr-origin Openverse
+(single source). `audit_breed_v3.py` against the live lockbox still reports no
+independence overlap and exit 0.
+
+**Validation diversity.** The frozen validation used by the audit (57 rows) is
+52 Wikimedia Commons + 5 Openverse/Wikimedia, i.e. 100% Wikimedia; the live
+validation partition (67) is 63 Wikimedia + 4 Flickr-origin Tonkinese rows. A
+non-Wikimedia top-up was attempted with Openverse (Flickr excluded) but the
+anonymous Openverse search quota was exhausted (HTTP 429, retry-after 1886 s),
+so no candidate was added; the dry run wrote nothing. Retry after the quota
+resets or with a registered Openverse key. Breeder-consented intake remains the
+only non-Wikimedia route that does not depend on Openverse.
+
+**Freeze decision (reaffirmed): do not promote the 60-row lockbox.** No next
+frozen test snapshot is created. `breed-v2-test-freeze-2026-12-07` stays the
+preserved 35-row measurement set and still verifies (35 images / 35 records).
+Reasons: 5 rows are not open-licensed; Manx falls below the 5-author-group floor
+without them; every test row still has unknown specimen identity; Manx is
+single-source and Tonkinese is author-concentrated; and the expanded lockbox has
+not been benchmarked. Reconsider promotion after a human rejects the 5 rows,
+Manx has at least 5 valid independent author groups, and the identity and
+source warnings are accepted or resolved. The preserved 35-row snapshot itself
+already contains one non-open row (*Shugo*, Andy Atzert, actually CC BY-NC-SA
+2.0); it is immutable, so the discrepancy is documented rather than rewritten.
+
+**Cross-dataset licence sweep (2026-12-22).**
+`backend/scripts/audit_dataset_licenses.py` checked all **470 unique manifest
+rows** (deduplicated by SHA-256) across `breed-v1`, `breed-v2-test`,
+`wild-felid-staging` and all five frozen snapshots against upstream Commons,
+Openverse/Flickr, iNaturalist and GBIF records (report
+`Documentation/Dataset-License-Audit.md`, JSON
+`backend/experiments/license-audit-2026-12-22/license-audit.json`). Result:
+**464 open, 6 non-open, 0 unknown**. The 6 non-open are the 5 registry rows plus
+Anne Worner's already-rejected *Longing*; no other active row has a non-open
+source licence. The frozen *Shugo* copy is flagged by the registry. The sweep
+verifies source metadata, not file bytes.
+
+**Collection attempts (2026-12-22).** Commons collection for the Manx/Tonkinese
+lockbox found no new independent authors (33/58 listed candidates were existing
+authors; **0 written**), and NFO training collection wrote **0** (44 already
+collected, 15 capped to existing authors, 2 lockbox authors excluded).
+Openverse anonymous search was exhausted after the first probe (HTTP 429,
+retry-after 85,744 s ≈ 24 h), and a 10-minute Openverse lockbox run wrote
+nothing before timing out. No breeder contributions exist in the repository, so
+none can be counted. The requested extra Manx/Tonkinese author groups, new NFO
+specimens and non-Wikimedia validation rows therefore **could not be obtained**;
+they need a registered Openverse key (or quota reset) or real breeder
+submissions. No image was invented, and no identity was inferred from a title.
+
 ## Remaining weaknesses
 
-- Live Manx/Tonkinese lockboxes now clear the 5-group floor (6 and 9 author
-  groups) but remain below the 10-group target; the frozen v2 snapshot still
-  has 2 and 3.
+- After the 2026-12-22 licence audit, Manx has 4 valid test author groups
+  (below the 5-group floor) and Tonkinese 8 (below the 10-group target); the
+  frozen v2 snapshot still has 2 and 3.
+- Openverse-sourced rows can carry stale licences because their upstream
+  landing page is not stored; 5 of the 30 Flickr-origin lockbox rows now have
+  non-open source licences. Always re-check the upstream page before use.
 - NFO has one identified individual across the training pool; more images do
   not fix author dependency.
 - Validation and test differ in source mix, so calibration transfer estimates
