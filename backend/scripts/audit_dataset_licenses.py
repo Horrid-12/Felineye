@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -193,6 +194,14 @@ def _composite_parts(external_id: str) -> List[str]:
     return [part for part in str(external_id or "").split(":") if part]
 
 
+_UUID_RE = re.compile(
+    r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
+
+
+def _is_openverse_id(value: str) -> bool:
+    return bool(_UUID_RE.match(str(value or "").strip()))
+
+
 def check_inaturalist(cache: Cache, row: Mapping[str, Any]) -> Dict[str, Any]:
     url = str(row.get("description_url") or "")
     observation_id = url.rstrip("/").split("/")[-1] if url else ""
@@ -276,14 +285,14 @@ def check_row(cache: Cache, row: Mapping[str, Any],
     external_id = str(row.get("external_id") or "")
     description_url = str(row.get("description_url") or "")
 
-    if source == "inaturalist" or provider == "inaturalist":
-        result.update(check_inaturalist(cache, row))
-    elif source == "gbif" or provider == "gbif":
+    if source == "gbif":
         result.update(check_gbif(cache, row))
+    elif source == "inaturalist" or provider == "inaturalist":
+        result.update(check_inaturalist(cache, row))
     else:
         title = commons_title_from_url(description_url)
         landing = description_url
-        if not title and external_id:
+        if not title and _is_openverse_id(external_id):
             record = openverse_record(cache, external_id)
             if not record.get("_error"):
                 landing = str(record.get("foreign_landing_url") or landing)
@@ -299,7 +308,7 @@ def check_row(cache: Cache, row: Mapping[str, Any],
             })
         elif provider == "flickr" or "flickr.com" in landing:
             result.update(check_flickr(cache, landing))
-        elif external_id and not result["checked_license"]:
+        elif external_id and _is_openverse_id(external_id) and not result["checked_license"]:
             record = openverse_record(cache, external_id)
             if not record.get("_error"):
                 result.update({
@@ -342,7 +351,7 @@ def run(roots: Mapping[str, Path], cache: Cache) -> Dict[str, Any]:
     for key, item in unique.items():
         row = item["row"]
         external_id = str(row.get("external_id") or "")
-        if external_id and not commons_title_from_url(str(row.get("description_url") or "")):
+        if _is_openverse_id(external_id) and not commons_title_from_url(str(row.get("description_url") or "")):
             record = openverse_record(cache, external_id)
             if not record.get("_error"):
                 landing = str(record.get("foreign_landing_url") or "")
