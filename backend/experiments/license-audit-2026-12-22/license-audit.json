@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-22T14:43:26+00:00",
+ "generated_at": "2026-12-22T15:27:35+00:00",
  "summary": {
-  "unique_rows": 470,
-  "open": 464,
+  "unique_rows": 610,
+  "open": 604,
   "non_open": 6,
   "unknown": 0,
   "registry_excluded": 5,
@@ -29,9 +29,9 @@
    "registry_excluded": 5
   },
   "wild-felid-staging": {
-   "rows": 19,
-   "unique": 19,
-   "open": 19,
+   "rows": 159,
+   "unique": 159,
+   "open": 159,
    "non_open": 0,
    "unknown": 0,
    "registry_excluded": 0
@@ -9362,9 +9362,9 @@
    "review_status": "pending",
    "stored_license": "CC BY 4.0",
    "upstream_url": "https://www.inaturalist.org/observations/264338902",
-   "checked_license": "cc-by",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
    "classification": "open",
-   "method": "inaturalist",
+   "method": "gbif",
    "registry_excluded": false,
    "registry_reason": ""
   },
@@ -9514,9 +9514,9 @@
    "review_status": "pending",
    "stored_license": "CC BY 4.0",
    "upstream_url": "https://www.inaturalist.org/observations/264339939",
-   "checked_license": "cc-by",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
    "classification": "open",
-   "method": "inaturalist",
+   "method": "gbif",
    "registry_excluded": false,
    "registry_reason": ""
   },
@@ -9533,9 +9533,9 @@
    "review_status": "pending",
    "stored_license": "CC BY 4.0",
    "upstream_url": "https://www.inaturalist.org/observations/264336982",
-   "checked_license": "cc-by",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
    "classification": "open",
-   "method": "inaturalist",
+   "method": "gbif",
    "registry_excluded": false,
    "registry_reason": ""
   },
@@ -9571,6 +9571,2666 @@
    "review_status": "pending",
    "stored_license": "CC BY",
    "upstream_url": "https://www.inaturalist.org/observations/325603605",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "5926d4f220b2e106a4e4a795271444a1708520a5816e5119809805d99b290d60",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Noé Fleury Frouart",
+   "title": "Acinonyx jubatus observation 421046443",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421046443",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "608ee8562744125f357b01644400db99976f522b15404844bb4bff59ba6b335f",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Acinonyx jubatus observation 420619294",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/420619294",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "7244aaed58777797e82f4bf08fc9c46d0b67331c024ec8454920832ee051cef6",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Lillian Faria",
+   "title": "Acinonyx jubatus observation 420266816",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/420266816",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "8e3ddbbb07d3008f1b3c2c37520ecd08d82c240106e95100affa88ce9043a6a7",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Sheelagh Halsey",
+   "title": "Acinonyx jubatus observation 417948956",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/417948956",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "135cf670d772151c9e6a5bd39db074411db67c8968111f42324e55df63c9ff21",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "olliesaunders",
+   "title": "Acinonyx jubatus GBIF occurrence 6130610550",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/336071100",
+   "checked_license": "http://creativecommons.org/licenses/by-sa/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "4735a8266b16fd78a1d3f3897c71399fc2cc6b7d469c21fe25ceb1d72d8eb65c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Jessica Utrup",
+   "title": "Caracal caracal observation 404820199",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/404820199",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "4f033150b8c0e6c784ef04369d1e5ba21eea86b53ff27f3e5ea35202c5f97ce1",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Tony Rebelo",
+   "title": "Caracal caracal observation 393583872",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA",
+   "upstream_url": "https://www.inaturalist.org/observations/393583872",
+   "checked_license": "cc-by-sa",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "8f24642bb9d4ca37b685205b5dd249b0706b8a02a70ebc1965545ca85b0d02a9",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Wessel Pretorius",
+   "title": "Caracal caracal GBIF occurrence 6130263910",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/335234512",
+   "checked_license": "http://creativecommons.org/licenses/by-sa/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "aeb70a1107ad7a3edacd54783f92022982da0b390ced690eed42c1bd45aa92a7",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Glynn Morris",
+   "title": "Caracal caracal GBIF occurrence 6178663911",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/342091915",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "42052131e77ffa4d43682ec3f2c71fab72088230f1a6e3c15235f8f3f5f44b5b",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Tony Rebelo",
+   "title": "Caracal caracal observation 393583872",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA",
+   "upstream_url": "https://www.inaturalist.org/observations/393583872",
+   "checked_license": "cc-by-sa",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "95efc3f09da86f4dae8ebfd7dda101536c26bc1a9eec1ca2d6649a56c4f37a3b",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Catopuma temminckii observation 198784491",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/198784491",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "271b08857d3774a2b35148afc0cd14009a3f97bfa5ced213959a099863638cf8",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "otomops",
+   "title": "Catopuma temminckii observation 16022366",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/16022366",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "b6a4416b4f4d608820c315df1de44da02ceb43451c451ea20466268ab75174da",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Chris D Thomas",
+   "title": "Felis bieti observation 347205547",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/347205547",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "3dbe1549d790c60a6ce1fc4fbf5c07b298ee243eb4adf99d3685246cfd3ad7b2",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Chris D Thomas",
+   "title": "Felis bieti observation 347205547",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/347205547",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "aa625981e064399bedaf8caa7673de84bd408c6fa0ba7a7ea1fb8d28cfdc3c4d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Riyan Konkath",
+   "title": "Felis chaus observation 420698723",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/420698723",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "c63722e676c4eb608748a0aef09cacb15ab25492e10645d258760d49c833f494",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Wolfgang Ahlmer",
+   "title": "Felis chaus observation 406524753",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/406524753",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "e667bbdf4199b80e88b50c462913e903d9abfff6d1921bd85ecc89b00445c7cf",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Biray Pinar",
+   "title": "Felis chaus observation 403047592",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/403047592",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "baaa7bf11a37e7be87ca366b1ffde2fc1bd0233cd8c270da98bcd04420a45c4e",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Кирилл",
+   "title": "Felis chaus GBIF occurrence 6159217786",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/338543064",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "0e3b0d80b1dafc9d8e7bed0c941b9bb00fd1a414abd51bda57c0581b3557b35c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Riyan Konkath",
+   "title": "Felis chaus observation 420698723",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/420698723",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "c71626a1d2183dc7aef0fd81ca1a8725c41a53f9e24c9d1d6fde6d0be7f903c2",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "linkie",
+   "title": "Felis lybica observation 414709553",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/414709553",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a7f44fa21cf94051cd62da688a5e51bbb762f44dfe6b6e124fbdc96e01d164ea",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Diego Rubolini",
+   "title": "Felis lybica GBIF occurrence 6130498312",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/335214029",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "f187833bd6a87873c142e04a77edff3c130d5de26e44806246c2794adf3346da",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "olliesaunders",
+   "title": "Felis lybica GBIF occurrence 6171047154",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/340564851",
+   "checked_license": "http://creativecommons.org/licenses/by-sa/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "61b20869015b69b5ed8339908e3255db31df5e6d710180abaa55c4b6d4411e4d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "le0p0ld_d",
+   "title": "Felis lybica GBIF occurrence 6185992651",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/341845905",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "82486486c97f81639502e881ade790d45943ccf6789b1d88a2a770b9fb6067e1",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "linkie",
+   "title": "Felis lybica observation 414709553",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/414709553",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "be665a3cd66b889169768174cc650fd90d380c03d13d522d77da8cfd3cd7b9d3",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Sandra Stewart",
+   "title": "Felis margarita observation 369434304",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/369434304",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "1d1013e91db4adcacfcb59d755ae07ac6507222af45e0b45e25a483484f13b0a",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Sheelagh Halsey",
+   "title": "Felis margarita observation 32780692",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/32780692",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "ca003bab2fa82350cfac57a0e276697567362ff520142f5f442729ac432bf0c7",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Sandra Stewart",
+   "title": "Felis margarita observation 369434304",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/369434304",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "c2feb40abc495bbc4ac4da3d3217e4830fe94c7770b385b80f800dd75343a549",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Valentin Moser",
+   "title": "Felis nigripes observation 193251284",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/193251284",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "c647b1065699ebda80900bd4ef568cabfbf1c84488710d9560528c256f01934c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Christiaan Viljoen",
+   "title": "Felis nigripes observation 92228758",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/92228758",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "99ce79b5adb7bcde3757cace4d1309eb5f7224d655fb3e85885f24b6e09b40b2",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Christiaan Viljoen",
+   "title": "Felis nigripes observation 92228758",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/92228758",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "b9ac845dc2851f9c6c6f785d9030c0b105dcbd7dcee55186e01bb4ed97c899b5",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Léo Souillard",
+   "title": "Felis silvestris observation 417699340",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/417699340",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "98a273ed9af10488e71d3f1f39e63fb4d543de7135c9ba4aff386f6a016484b7",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Paolo Moretti",
+   "title": "Felis silvestris GBIF occurrence 6133496443",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/336840197",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "e4482c9a22352c3148a77f615937b1afb3ccfbfe0bb1f45d5fa66aec0f60423e",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Lennart Hudel",
+   "title": "Felis silvestris GBIF occurrence 6147620988",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/337189104",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "446a40c439964f49f5f39cbe118eca0e737e48f13801ccd9f0fe685418b170c3",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Karsten Ste",
+   "title": "Felis silvestris GBIF occurrence 6171292828",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/340950893",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "ab32a0fdf44c3b36e986c8029a4f8c27b604c96c4676e3fd38b72b4f08424152",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Léo Souillard",
+   "title": "Felis silvestris observation 417699340",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/417699340",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "17ca44eec208ca45d11a570b8acbe618cb0263d2f7a9ba44da7e6117755ecb3d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Herpailurus yagouaroundi observation 401019122",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/401019122",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "8a0c46f45107a884574d27e7a081f34114a61975bf3109cf54f86963d2d3d152",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "avocat",
+   "title": "Herpailurus yagouaroundi observation 400649800",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/400649800",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "8671bc7e705a1a0947ec5cb5928489e3795a1644e8b61a05c5d6f4e211168482",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Tom Field",
+   "title": "Herpailurus yagouaroundi observation 396821383",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/396821383",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "c82f0ffc1eca4935866db18b775efe79d6aa65db9f5f785d9f944e375f5e71f4",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Guilherme Siniciato Terra Garbino",
+   "title": "Herpailurus yagouaroundi GBIF occurrence 6179071556",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/341223944",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "27a277ec09fe997b7cacbbd628b48550087ee69dc91c97baa9f310cbf7eb4867",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Rony Ristow",
+   "title": "Herpailurus yagouaroundi GBIF occurrence 6273249635",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/360601519",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "d9640cc4c17713775ed6306f59b7ca3c1b0097b8f5b33341ed40b3dc73e96185",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Duban Espinoza",
+   "title": "Leopardus colocolo observation 402198853",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/402198853",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "624864e0f22a32149a433b3a0f267d9e3d3d82488e9073c922e5e0ea454822b9",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Leopardus colocolo observation 402193456",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/402193456",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "6af46667f5909fbcfd2839a5e0a5f97b20909a2fc4884eca02c851ee5751b332",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Leopardus geoffroyi observation 412243382",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/412243382",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "72c61e7a226fec2a0e32df6626ff0acc5128a12622be7edc7f98361df8bd87d3",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "K. Musálem",
+   "title": "Leopardus geoffroyi observation 410624562",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA",
+   "upstream_url": "https://www.inaturalist.org/observations/410624562",
+   "checked_license": "cc-by-sa",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a259c7f6c61277d6d600c6487ecb8e32583823002f0f3c836b23fd386379f21b",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "David F. Belmonte",
+   "title": "Leopardus geoffroyi observation 405368803",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/405368803",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "d288e73f1659bc430cd6016afe1eb4fa85f47965e4c938fa3f4573ca9d209821",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Pablo Debece",
+   "title": "Leopardus geoffroyi GBIF occurrence 6133183087",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/336474357",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "7f0d9f8eb17821739fced898a61cb7a0ed9a2f0995ddf03b9b7fa7ba8489ca5f",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Leopardus geoffroyi observation 394842017",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/394842017",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "836bbfc70175308aab03a55adcdfc0fd9de6be5bbb9e8b2299e180c8b5dde05d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Edu Vergara",
+   "title": "Leopardus guigna observation 414325929",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/414325929",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "cd2ba1d2dcb5cbab29875f36c1a35365c0a90e945ffa6a8fec14e3b746f4cb1f",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Leopardus guigna observation 370136135",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/370136135",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "efc3f8a3b7b413a69027a607c6c765458e8f948387bdd07e2dc5726839f06272",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Ricardo Barrientos",
+   "title": "Leopardus guigna GBIF occurrence 6185328291",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "Public domain",
+   "upstream_url": "https://www.inaturalist.org/observations/345483281",
+   "checked_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "dd2ad74ea8908cd98e3d515219bc0ae35ae305dde4fcf2f83fdb0fc07388b11d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Edu Vergara",
+   "title": "Leopardus guigna observation 414325929",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/414325929",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a59b3a1c2018e635e946af286b8745e24c5b84535be582b5ce2cbf02eef9ed1d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Leopardus guigna observation 370128346",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/370128346",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "1c9ef60c9744dd0589a894318172cdac8b31934b688d06d476424b0fe49759ab",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "André Ferrari",
+   "title": "Leopardus guttulus observation 418454969",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/418454969",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "7b5f8a8e54d904fdccad377dd1eaeb0fe856b61b814c4c459ca4c8286ace3e42",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Ronaldo Pedrão",
+   "title": "Leopardus guttulus GBIF occurrence 6234209562",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/339244179",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "50157bdc8764ee454482f1e89e6d7843576d4a4f7dbd6e3313c24a4a497f91e7",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "André Ferrari",
+   "title": "Leopardus guttulus observation 418454969",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/418454969",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a103f3cc27eee0528028d23f7f70bd016efe6561010a93954e2fa1077272043e",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Ronaldo Pedrão",
+   "title": "Leopardus guttulus GBIF occurrence 6234209562",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/339244179",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "5568f5f84154a7c9c8b3e7a8138b29279d0636f7e66e0d961e3366ed8f537848",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Carlos Martínez",
+   "title": "Leopardus pardalis observation 413481740",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/413481740",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "de5ecae618071c36b531ac4691e610a5b1af03fad24fbb82fd9b088d3030459a",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Jackie Riley",
+   "title": "Leopardus pardalis observation 412170842",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/412170842",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "776d040e2a5068bae8551fdeb7c3075e5d6f2f69a1fbd3699974984e659c919c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Daniel Z",
+   "title": "Leopardus pardalis observation 410489261",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/410489261",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "71f062f38565e1f95aa85e86a777b850469f461eaa922b7781419211cdf2631d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Paul Prior",
+   "title": "Leopardus pardalis GBIF occurrence 6133585488",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/336426604",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "45545b1930ad3e299b1909ee2d4ddb9aaa9c89033c084d17b24f139f1d03dee8",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Pedro Henrique Maloso Ramos",
+   "title": "Leopardus pardalis GBIF occurrence 6163026506",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/339803329",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "c79edacd2ced21b937cf433570c2caad22a4133653ed214f694018c4a5d70bee",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Romilson Silva Lopes Junior",
+   "title": "Leopardus tigrinus observation 334529940",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/334529940",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "b7ef6aab99f79ddbef997fae9c076d1295d6b7ff76bb0fdccf7de740db3e6f2b",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Artur Alves",
+   "title": "Leopardus tigrinus observation 325899372",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/325899372",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "7f998c3fb255cba6c4f8a3bff75dc209c216db461e9f8aa8ddb7366944e0e1ce",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Romilson Silva Lopes Junior",
+   "title": "Leopardus tigrinus observation 334529940",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/334529940",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "b8c4eed99e9cad4283037a3923534c8e56895023ca41281e2fa1d7edb9f1f58a",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Artur Alves",
+   "title": "Leopardus tigrinus observation 325899372",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/325899372",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "f67668d60e77aa120bc15b756c91d34d2d10e189f7b9889eb0c03d24a0669dc8",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Martin Coronel Varela",
+   "title": "Leopardus wiedii observation 418749029",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/418749029",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "b291d84fc49f859f536d837d8be6edf8006f3006cb171b19caaba6114a4ae263",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Emma Oxford",
+   "title": "Leopardus wiedii GBIF occurrence 6413270989",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/373449263",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "9e7705c849e346bc58967562496434974f73190a386e6d36a05572cacc697597",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Juan Cruzado Cortés",
+   "title": "Leopardus wiedii GBIF occurrence 5076969539",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/262433499",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "827abf1d91cca1ee72feb0a49025d29f6647d89a69007ac40ef73be299df5c5c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Martin Coronel Varela",
+   "title": "Leopardus wiedii observation 418749029",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/418749029",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "803bda1215654eeb036d6bc0d7657ce1dbe4c890f6b3590bdcfbb714ad0e73d4",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Jalil R.",
+   "title": "Leopardus wiedii observation 408486903",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA",
+   "upstream_url": "https://www.inaturalist.org/observations/408486903",
+   "checked_license": "cc-by-sa",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "72c81fdcfbe0e333c1dbc761eb6b79baa43350e6471b561188547f94c7f7d256",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Leptailurus serval observation 420754134",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/420754134",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "34cde429f34ac971537e21fd318515acb4ef8bb0149ff46e569b76d61f1ea1b5",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "F. Bemmerlein-Lux",
+   "title": "Leptailurus serval observation 419106179",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/419106179",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "8b55aa312b824c36204c57c302ec459254baff3852d7c151c55511c103005723",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Aurelijus Narbutas",
+   "title": "Leptailurus serval observation 416869587",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/416869587",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "d0e82033dcc28281cca273357468c14643eef2380d45b0b59841f9056082adde",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Philipp Hoenle",
+   "title": "Leptailurus serval GBIF occurrence 6195769229",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "Public domain",
+   "upstream_url": "https://www.inaturalist.org/observations/348537144",
+   "checked_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a8f1843e4497c97de4bcb704c9bb9cc54ed7f9dc053f6ee1b42c413bd9465c7c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Sandra Stewart",
+   "title": "Leptailurus serval GBIF occurrence 6320535030",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/362287599",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "5f5ba6eeba53498725f4d3dc877b550199c29483848084548b129836968a2d8d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Norma Malinowski",
+   "title": "Lynx canadensis observation 421252338",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421252338",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "2f5826b2e9021010ad7e38b6faafb195ec3116b59c163fe83c2136a5c092cf02",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Ayden Valkenburg",
+   "title": "Lynx canadensis observation 421144771",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421144771",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "2eec0ec58d933222321044c047802d6558d0885d2e3c8dd7a0ac62d3f5a124ea",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Norma Malinowski",
+   "title": "Lynx canadensis observation 419488058",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/419488058",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "9212b186d787da77bc67bd7c9608461d274cc0b80c5b7636e3303854e04395f3",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Ayden Valkenburg",
+   "title": "Lynx canadensis observation 421144771",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421144771",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "ba0b355e50b2d056d163d75a9b259f9b394d482e462803b60344723cfc552e58",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Sandra Stewart",
+   "title": "Lynx lynx observation 421059473",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421059473",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "c06d7c20083a1a44e4fc0f901ccf7019e902a886012d2785c69a6890cb0f5797",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Vincent Vignon",
+   "title": "Lynx lynx observation 420910693",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/420910693",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "bfb114cc8f5293f73a2325ae9c00b5938bc876341365b2329b7c5d6d471b326e",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Александр Краснов",
+   "title": "Lynx lynx observation 419971243",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/419971243",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "951ea9ddf42134c46ba698c8111eecbe584116e743d03cd8db4f1bfdf1866fda",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "p_stipticus",
+   "title": "Lynx lynx GBIF occurrence 6147711212",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/337688683",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "937cc25091c9fec88fa9d1b8f294569e4709a59c2c7b9a0d128fefcf6adbb3d2",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Giorgio Zavattoni",
+   "title": "Lynx lynx GBIF occurrence 6159606310",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "Public domain",
+   "upstream_url": "https://www.inaturalist.org/observations/338577480",
+   "checked_license": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "ccb885bc6d66a9481d46cc96efe82bbfd000c093adc40accf7efac941cce1a8c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Gonzalo Ganda Álvarez",
+   "title": "Lynx pardinus observation 418125038",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/418125038",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "7681f07f585f502d2a6ab18f44365408c12b50bf2459863e5c9a839f4fc42e09",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Gonzalo Ganda Álvarez",
+   "title": "Lynx pardinus observation 418125038",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/418125038",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "b6d2d63eab4ec32c9fc6ce2f5236ef47f879010917e443f9dfd02ad314495159",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Natasha Haggard",
+   "title": "Lynx rufus observation 421275228",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421275228",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "8b79a829e1e70570939e694d1d95b279997c4b2a289818443acbfe13266de4ef",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "F. LaBry",
+   "title": "Lynx rufus observation 421148181",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421148181",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "0633868d9ef90ac91f2f77069f9a0957f4086e08965b8f7c687ca3722185cc89",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "eml23",
+   "title": "Lynx rufus GBIF occurrence 6129908496",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/334503757",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "da7df236443d15399185879ea437ea986ff24818878529bef25f0517b108c88d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Colin Croft",
+   "title": "Lynx rufus GBIF occurrence 6129973989",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/335441020",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "efbb19db23b8d8dfe946ef3c5906f7de40b40d431f0e6f7d1f902c02536edf00",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "F. LaBry",
+   "title": "Lynx rufus observation 421148181",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421148181",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "18efca1b13865e4601dc6a049dc4dfd9290506d53f74584f54a429d56713e280",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "John Witton",
+   "title": "Neofelis diardi observation 272596660",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/272596660",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "177dc849a63649043973a9091ba912d56676a47dbf8967676b94565a9fb2e178",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "John Witton",
+   "title": "Neofelis diardi observation 272596660",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/272596660",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a387d02df3a1926aa5f88be40a919b76f7ef76892cf061ddaf453f85bfcad030",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Ian Dugdale",
+   "title": "Neofelis nebulosa observation 302041475",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/302041475",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "0b5d9866c2d8f32c6d15c1e9ba18550d610c1118b23ea5d69b6b48a60cf5d97e",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Ronith Urs",
+   "title": "Neofelis nebulosa GBIF occurrence 5206603388",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/213349835",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "2c2cffd29ef8feb06415710fbd519b9b6467a13b4fd2daf3e900f7c4d5147186",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Nathan Ruser",
+   "title": "Neofelis nebulosa GBIF occurrence 4950511616",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/203441507",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "1c04d12576f8eed250028b9190c5cb60b88f0e14a60dc74b2a01a978e67eb9c8",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Ian Dugdale",
+   "title": "Neofelis nebulosa observation 302041475",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/302041475",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "c4a29618eae3a22d87d74fd1ec5bf8a442c9f04b831d4628feffa61f186f309b",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Nathan Ruser",
+   "title": "Neofelis nebulosa GBIF occurrence 4950511616",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/203441507",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "79b7cb91b11bb0c69f8e4ec77be9a6923496f8f5a1dbaa42a8345ce5a6461634",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Noé Fleury Frouart",
+   "title": "Panthera leo observation 421046448",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421046448",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "717920e6bbf46e719aac8091ac28ba368fce3245f530dff6e529c08d55dd5a49",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Panthera leo observation 420629513",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/420629513",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "9311bc37a6c280358e0e2f5e5f9655bd5a7d5c43faf9d061e9e5396c5d111734",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Lillian Faria",
+   "title": "Panthera leo observation 420328080",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/420328080",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "aa655f2937e3fb75370c09c51dc0c1620c54ee72e6b711722ccdceb9f75e5b62",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Eric Watts",
+   "title": "Panthera leo GBIF occurrence 6130121570",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/336092831",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "b630103959682c983dc915c567d048aa0d8e70ba8458776397a9d1a8dc4fc8d0",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Shedron Mukhumo",
+   "title": "Panthera leo GBIF occurrence 6130151433",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/334867650",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "540f54499c8a26e1ab4d78169f4fcb213c0193fa3d2c29fd09b1e5cd1de667f5",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Diogo Luiz",
+   "title": "Panthera onca observation 419874348",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/419874348",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "800853b567a2f42ae57a451dc5e5ee4693c982f7fa3592cf64c712e90e29070c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Valentin Moser",
+   "title": "Panthera onca observation 417133270",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/417133270",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "539824f83c9e93dd4ab1fbcab1b17fbc3861aa93f96bc981fcbef74413d8c91e",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Miguel A. Paixão",
+   "title": "Panthera onca GBIF occurrence 6129956519",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/333796888",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "63266425c8cbcb3fbc9b2fb5197cf6b4a131596c6b32f0aa0da07eca45890116",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Mario Cohn-Haft",
+   "title": "Panthera onca GBIF occurrence 6131304605",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/333383494",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "893a38cec72411f902284f194859ecb6ea9a82edb68417d128df659c094b8028",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Paul Prior",
+   "title": "Panthera onca GBIF occurrence 6133428536",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/336979292",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "5a9a475240758552e24b1aa89a63c097f972784fe783866db680aa0bcf7dcde5",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Tony Rebelo",
+   "title": "Panthera pardus observation 421084916",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA",
+   "upstream_url": "https://www.inaturalist.org/observations/421084916",
+   "checked_license": "cc-by-sa",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "9974de6f1c91cad975f363a54b898d00cc595ce383a389fcc6946ab63d7d0cae",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Gabriel Porritt",
+   "title": "Panthera pardus observation 420982518",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/420982518",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "274dcc32c5da0b6dc3c93df33229176992a37f1c57f3fc8407a97209797bb1a4",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Lillian Faria",
+   "title": "Panthera pardus observation 420266859",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/420266859",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "d020963ed43d911bd3d01d0690f5be5b0372d688ce54afc05616c4afb3de7538",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Theo Busschau",
+   "title": "Panthera pardus observation 419999150",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/419999150",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "5dd33526ea2cc821d8649a2f8c61e7b24d7af2b553a0e60a51dfe8ffe996a15c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Eric Watts",
+   "title": "Panthera pardus GBIF occurrence 6130169837",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/336224836",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "33b856aef0b484971cb03a5271233ab699b251a2de6eb370cff9b5758d1d2b5b",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Kudaibergen Amirekul",
+   "title": "Panthera tigris observation 409459652",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA",
+   "upstream_url": "https://www.inaturalist.org/observations/409459652",
+   "checked_license": "cc-by-sa",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "180023bd7b02031d5358cfa2a4196504889e5a9ff3d7a39f4321edffafa54074",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Ahirbudhnyan M",
+   "title": "Panthera tigris observation 392568706",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/392568706",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "62e2f35e3814ec2f686fd7b92622bda9290a8c4bd74da27f859a817fdda42991",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Vikas D Prasad",
+   "title": "Panthera tigris observation 388095458",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA",
+   "upstream_url": "https://www.inaturalist.org/observations/388095458",
+   "checked_license": "cc-by-sa",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a478be907334f294ef91d3c31fc2972339d9bdde1ba8952ce996a52f1e5c5c6d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "lunarjade",
+   "title": "Panthera tigris GBIF occurrence 6133427227",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/336941840",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "aaa36f4d355e30ce5a213a174f9cb8d165c6bb2b11bb00f83082a869425cd7e0",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Vikas D Prasad",
+   "title": "Panthera tigris observation 388095458",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA",
+   "upstream_url": "https://www.inaturalist.org/observations/388095458",
+   "checked_license": "cc-by-sa",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "f674e172a3d488107d57a819b96c17988343d516fba4ca40408c36ad02080043",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Pardofelis marmorata observation 245341511",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/245341511",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "6546c212e385ac621bf74adf3cef2e9b87470dad0092349e3ad12610db2c954c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Prionailurus bengalensis observation 409168388",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/409168388",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a2c9769b6d8da6b02e60644d4ad756e4117a96b240afd1bcf4b4c8b221b3e998",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "insect ID",
+   "title": "Prionailurus bengalensis observation 384021640",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/384021640",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "8d86cf70fa608ebf02cb41f02909dd47f6ccad8253a1fe361a1290359bd5c568",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Forest Botial-Jarvis",
+   "title": "Prionailurus bengalensis GBIF occurrence 6185808779",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/344599122",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "62b33550ce0e8f458cc9297c04680734ac34cb01b447411894fec08a1be8b36d",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Jay Paroline",
+   "title": "Prionailurus bengalensis GBIF occurrence 6184803958",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/343952835",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "f326bcac51d3c036ddb1e1d5afde705d50a7a384f1b9fadc977bb907754de3d1",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Prionailurus bengalensis observation 409168388",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/409168388",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "c23b8d86f69fbdca09e9a165e0f000d0779c3b57ceee2f2344a17d953ffd9e75",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Rob Foster",
+   "title": "Prionailurus javanensis observation 412990372",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/412990372",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "3ff6497554c4004a7d39143ce19c559aebd27fa022efd224315c6da79d182a2c",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Barry Stewart",
+   "title": "Prionailurus javanensis GBIF occurrence 6579255632",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/405456526",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "36d1830f3257e818e917e227cf44843f4747ad380cf5cab2d671e2c09d0334cb",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Rob Foster",
+   "title": "Prionailurus javanensis observation 412990372",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/412990372",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "5d3f885c8a74c6bfab32ccb88b27c66207e05d7406498d64d6ed921dc5487a07",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Barry Stewart",
+   "title": "Prionailurus javanensis GBIF occurrence 6907219757",
+   "source": "gbif",
+   "provider": "iNaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY 4.0",
+   "upstream_url": "https://www.inaturalist.org/observations/412673631",
+   "checked_license": "http://creativecommons.org/licenses/by/4.0/",
+   "classification": "open",
+   "method": "gbif",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "5e3952be0ae7a584b88329bb219fbfea94adb5fdc309d4769360c2e6eab3b587",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Thibaud Aronson",
+   "title": "Prionailurus planiceps observation 74063369",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY-SA",
+   "upstream_url": "https://www.inaturalist.org/observations/74063369",
+   "checked_license": "cc-by-sa",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a794d4737c2aca0b894ddde0ae0dddc6e1bcb247136535d73cc9cbb7e591a9d2",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "desertnaturalist",
+   "title": "Prionailurus rubiginosus observation 411481038",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/411481038",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "2e32b57fe62f992bd73f5891183d43a6cc92baf693886843c0e82df5aadcefd2",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Srivatsan Ramkumar",
+   "title": "Prionailurus rubiginosus observation 397359171",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/397359171",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "c26fc83b98eba2e9ba6b5af703697d9bc3039c92159aacc503f37d125471e977",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "desertnaturalist",
+   "title": "Prionailurus rubiginosus observation 411481038",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/411481038",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "90ba07dd19ffc5e7ee62a2bbe9e9ad28a3ea221a0f09c96c85f5e72db51e8492",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Srivatsan Ramkumar",
+   "title": "Prionailurus rubiginosus observation 397359171",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/397359171",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "e4e89eecf772a834538dd7c72da6704cad05176b261df700418881ff108308d9",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Wolfgang Ahlmer",
+   "title": "Prionailurus viverrinus observation 406524750",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/406524750",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "09932aff5d626ff132b58b45f57b17bacc6a719444ad901417d761a113d9b710",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Tim",
+   "title": "Prionailurus viverrinus observation 378753221",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/378753221",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "d267cddd079f3963f9e1d07056afd78b23e5f3b3d0114e7a5b50b7cf8c810b01",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Prionailurus viverrinus observation 378204616",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/378204616",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "10973f710de656bd98ee76bd949daa18c551e7ab07933bbabb40acda9845d455",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Wolfgang Ahlmer",
+   "title": "Prionailurus viverrinus observation 406524750",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/406524750",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "7629a6b4e9ab6a3c11db758f49011fd8d86bf3de215bd2eaa1c10b4ee6cc3f21",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "no rights reserved",
+   "title": "Prionailurus viverrinus observation 378204616",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC0 1.0",
+   "upstream_url": "https://www.inaturalist.org/observations/378204616",
+   "checked_license": "cc0",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a0c3de3379ae47a3636bcf45ed3b9d1829c60d27e92ed962bb00839192e49aef",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Colin Croft",
+   "title": "Puma concolor observation 421148985",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421148985",
+   "checked_license": "cc-by",
+   "classification": "open",
+   "method": "inaturalist",
+   "registry_excluded": false,
+   "registry_reason": ""
+  },
+  {
+   "key": "a057e6d395a003c3a93e9ae60ce5c536efec317aa5ad59eeb691bf09c8369491",
+   "roots": [
+    "wild-felid-staging"
+   ],
+   "breed_id": null,
+   "author": "Colin Croft",
+   "title": "Puma concolor observation 421148985",
+   "source": "inaturalist",
+   "provider": "inaturalist",
+   "review_status": "pending",
+   "stored_license": "CC BY",
+   "upstream_url": "https://www.inaturalist.org/observations/421148985",
    "checked_license": "cc-by",
    "classification": "open",
    "method": "inaturalist",

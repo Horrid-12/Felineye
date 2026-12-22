@@ -1,8 +1,9 @@
 # Wild Felidae staging
 
 Pilot collection written by `backend/scripts/collect_wild_felids.py` on
-2026-12-16: 19 rows (Pallas's cat / manul 8, snow leopard 11) from
-research-grade iNaturalist observations and GBIF human-observation media.
+2026-12-16 (19 rows: Pallas's cat / manul 8, snow leopard 11), then expanded on
+2026-12-22 to **159 rows across 37 species** from research-grade iNaturalist
+observations and GBIF human-observation media (iNaturalist 116, GBIF 43).
 
 - `manifest.jsonl` is tracked; `images/` is gitignored.
 - Every row is `review_status=pending`, `training_eligible=false`,

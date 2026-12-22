@@ -1,13 +1,13 @@
 # Dataset Licence Audit
 
-Generated 2026-12-22T14:43:26+00:00 by `backend/scripts/audit_dataset_licenses.py` (read-only).
+Generated 2026-12-22T15:27:35+00:00 by `backend/scripts/audit_dataset_licenses.py` (read-only).
 
 Each manifest row was deduplicated by SHA-256 and its stored licence checked against the upstream source: Wikimedia Commons metadata, the Openverse record plus Flickr photo page, or iNaturalist/GBIF records. Frozen snapshots are included as copies; the registry flags rows that must never be used again.
 
 ## Summary
 
-- Unique rows: **470**
-- Open at source: **464**
+- Unique rows: **610**
+- Open at source: **604**
 - Non-open at source: **6**
 - Unverified/unknown: **0**
 - Permanently excluded by registry: **5**
@@ -21,7 +21,7 @@ Each manifest row was deduplicated by SHA-256 and its stored licence checked aga
 | `frozen/breed-v2-test-freeze-2026-12-07` | 35 | 35 | 34 | 1 | 0 | 1 |
 | `frozen/breed-v2-train-freeze-2026-12-07` | 185 | 185 | 185 | 0 | 0 | 0 |
 | `frozen/breed-v2-val-freeze-2026-12-07` | 57 | 57 | 57 | 0 | 0 | 0 |
-| `wild-felid-staging` | 19 | 19 | 19 | 0 | 0 | 0 |
+| `wild-felid-staging` | 159 | 159 | 159 | 0 | 0 | 0 |
 
 ## Non-open source licences
 
