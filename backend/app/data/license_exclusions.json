@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "updated": "2026-12-22",
+  "note": "Permanent licence exclusions. Any manifest row matching an entry by sha256, external_id or id is never training-eligible, frozen, exported or evaluated, regardless of human review status. The registry only records source-licence evidence; it does not rewrite reviews.jsonl or immutable frozen snapshots.",
+  "entries": [
+    {
+      "sha256": "45620d92db0d4b52f0d96c8b1a8579869cac16d616259bb97155f80e91f70f64",
+      "external_id": "aeb9f966-3e28-4bb8-8d61-39e0817efc10",
+      "source_url": "https://www.flickr.com/photos/40595948@N00/531150195",
+      "breed_id": "manx",
+      "author": "A.Davey",
+      "title": "Lucy the Cat",
+      "stored_license": "CC BY 2.0",
+      "source_license": "All Rights Reserved",
+      "reason": "Flickr photo page reports All Rights Reserved (numeric licence 0); stored Openverse licence is stale.",
+      "evidence": "Flickr photo page numeric license=0, checked 2026-12-22",
+      "datasets": ["breed-v2-test"],
+      "recorded_at": "2026-12-22",
+      "recorded_by": "opencode"
+    },
+    {
+      "sha256": "a81f769036381fe2c4e100ddbe655707877161bb0a14f7f4e5af697734bc040c",
+      "external_id": "c42ea40b-0ff4-4409-a830-942bcbaffb37",
+      "source_url": "https://www.flickr.com/photos/40595948@N00/2131369949",
+      "breed_id": "manx",
+      "author": "A.Davey",
+      "title": "Kneading Cat",
+      "stored_license": "CC BY 2.0",
+      "source_license": "All Rights Reserved",
+      "reason": "Flickr photo page reports All Rights Reserved (numeric licence 0); stored Openverse licence is stale.",
+      "evidence": "Flickr photo page numeric license=0, checked 2026-12-22",
+      "datasets": ["breed-v2-test"],
+      "recorded_at": "2026-12-22",
+      "recorded_by": "opencode"
+    },
+    {
+      "sha256": "5c63b2c0a76e23038a8e52629c03b98908aef192a9dba4285dda8cda65258b52",
+      "external_id": "7a930575-83ba-4901-b7eb-00bcb88d5b73",
+      "source_url": "https://www.flickr.com/photos/28652129@N06/5328430533",
+      "breed_id": "manx",
+      "author": "Anne Worner",
+      "title": "May the Force Be With You",
+      "stored_license": "CC BY-SA 2.0",
+      "source_license": "CC BY-NC-SA 2.0",
+      "reason": "Flickr photo page reports CC BY-NC-SA 2.0 (numeric licence 1); stored Openverse licence is stale.",
+      "evidence": "Flickr photo page numeric license=1, checked 2026-12-22",
+      "datasets": ["breed-v2-test"],
+      "recorded_at": "2026-12-22",
+      "recorded_by": "opencode"
+    },
+    {
+      "sha256": "7c8cd5651a7ad5d06e28c4942f70017087882a75f48aa1ac6da75600ac155f32",
+      "external_id": "73998b12-0c2d-4dec-907f-d2ca108433f3",
+      "source_url": "https://www.flickr.com/photos/62538557@N06/6786423315",
+      "breed_id": "tonkinese",
+      "author": "Andy Atzert",
+      "title": "Catitude",
+      "stored_license": "CC BY 2.0",
+      "source_license": "CC BY-NC-SA 2.0",
+      "reason": "Flickr photo page reports CC BY-NC-SA 2.0 (numeric licence 1); stored Openverse licence is stale.",
+      "evidence": "Flickr photo page numeric license=1, checked 2026-12-22",
+      "datasets": ["breed-v2-test"],
+      "recorded_at": "2026-12-22",
+      "recorded_by": "opencode"
+    },
+    {
+      "sha256": "b845bd4c4aef8739d09a18ac099267185c57279010bc741a2eb31c3bb84b28de",
+      "external_id": "be59680a-768e-4b2e-875c-2f8b90ed5ed4",
+      "source_url": "https://www.flickr.com/photos/62538557@N06/6019921420",
+      "breed_id": "tonkinese",
+      "author": "Andy Atzert",
+      "title": "Shugo",
+      "stored_license": "CC BY 2.0",
+      "source_license": "CC BY-NC-SA 2.0",
+      "reason": "Flickr photo page reports CC BY-NC-SA 2.0 (numeric licence 1); stored Openverse licence is stale. The immutable 35-row frozen test snapshot contains the same sha256 and must not be used for evaluation.",
+      "evidence": "Flickr photo page numeric license=1, checked 2026-12-22",
+      "datasets": ["breed-v2-test", "frozen/breed-v2-test-freeze-2026-12-07"],
+      "recorded_at": "2026-12-22",
+      "recorded_by": "opencode"
+    }
+  ]
+}

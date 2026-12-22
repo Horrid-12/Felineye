@@ -17,6 +17,7 @@ from typing import Any, Dict, Iterable, List
 
 from .breed_dataset import dhash64, hamming, sha256_bytes, validate_image_bytes
 from .breed_evidence import evidence_summary
+from .license_exclusions import is_license_excluded
 from .breed_review import (
     image_status, load_asset_type_overrides, load_reviews, training_eligibility,
 )
@@ -429,7 +430,8 @@ def eligible_manifest_rows(
             or "unknown"
         )
         status = image_status(reviews, row["id"])
-        allowed, _ = training_eligibility(asset, status, consented)
+        allowed, _ = training_eligibility(
+            asset, status, consented, license_excluded=is_license_excluded(row))
         if allowed:
             eligible.append(row)
     return eligible

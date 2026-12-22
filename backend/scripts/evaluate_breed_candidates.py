@@ -26,13 +26,14 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 from backend.app.config import settings  # noqa: E402
+from backend.app.services.license_exclusions import filter_license_excluded  # noqa: E402
 from backend.app.services.breed_training_audit import normalize_title, read_jsonl  # noqa: E402
 from backend.app.services.breed_v2_collection import author_matches_any  # noqa: E402
 import train_breed_experiment as experiment  # noqa: E402
 
 
 def _load_split(name: str, root: Path) -> Dict[str, Any]:
-    manifest = read_jsonl(root / "manifest.jsonl")
+    manifest = filter_license_excluded(read_jsonl(root / "manifest.jsonl"))
     version = {}
     version_path = root / "dataset_version.json"
     if version_path.exists():

@@ -17,12 +17,19 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Sequence
 
 import numpy as np
 from PIL import Image
+
+REPO = Path(__file__).resolve().parents[2]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+from backend.app.services.license_exclusions import filter_license_excluded  # noqa: E402
 
 SEED = 20261207
 BIOCLIP_MODEL = "hf-hub:imageomics/bioclip"
@@ -34,7 +41,7 @@ def _read_jsonl(path: Path) -> List[Dict[str, Any]]:
 
 def _load_split(name: str, root: Path) -> Dict[str, Any]:
     return {"name": name, "root": root,
-            "rows": _read_jsonl(root / "manifest.jsonl")}
+            "rows": filter_license_excluded(_read_jsonl(root / "manifest.jsonl"))}
 
 
 def main(argv: list[str] | None = None) -> int:

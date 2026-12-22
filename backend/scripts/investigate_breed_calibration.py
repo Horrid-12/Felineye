@@ -31,6 +31,7 @@ from backend.app.services.breed_abstention import (  # noqa: E402
     truth_of,
 )
 from backend.app.services.breed_dataset import load_manifest  # noqa: E402
+from backend.app.services.license_exclusions import filter_license_excluded  # noqa: E402
 from backend.app.services.breed_v3 import (  # noqa: E402
     calibration_diagnostics, source_shift,
 )
@@ -60,7 +61,8 @@ def _model_records(experiment: Path) -> Dict[str, Dict[str, Any]]:
 
 
 def _metadata(root: Path) -> Dict[str, Dict[str, Any]]:
-    return {row["id"]: row for row in load_manifest(root / "manifest.jsonl")}
+    return {row["id"]: row for row in filter_license_excluded(
+        load_manifest(root / "manifest.jsonl"))}
 
 
 def _join(records: Sequence[Mapping[str, Any]],

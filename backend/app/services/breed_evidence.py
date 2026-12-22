@@ -30,6 +30,7 @@ from typing import Any, Dict, List
 
 from .breed_dataset import load_manifest
 from .breed_review import image_status, load_reviews, training_eligibility
+from .license_exclusions import is_license_excluded
 from .breed_training_audit import (
     MIN_TEST_GROUPS_PER_BREED,
     MIN_VAL_GROUPS_PER_BREED,
@@ -187,7 +188,8 @@ def build_readiness_report(dataset_root: Path) -> Dict[str, Any]:
     for r in rows:
         ok, _ = training_eligibility(r.get("asset_type", "unknown"),
                                      image_status(reviews, r["id"]),
-                                     r.get("consent_active", True))
+                                     r.get("consent_active", True),
+                                     license_excluded=is_license_excluded(r))
         if ok != bool(r.get("training_eligible")):
             eligibility_mismatches.append(r["id"])
     missing_files = [r["id"] for r in rows

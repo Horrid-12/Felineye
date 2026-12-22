@@ -19,6 +19,7 @@ from typing import Any, Dict, Iterable, List
 
 from .breed_dataset import CATEGORY_BY_BREED, load_manifest
 from .breeder_collection import consent_active
+from .license_exclusions import is_license_excluded
 from .breed_review import (
     ASSET_TYPE_LOG, ASSET_TYPES, TRAINING_ELIGIBLE_ASSET_TYPES,
     image_status, load_asset_type_overrides, load_reviews, training_eligibility,
@@ -86,6 +87,7 @@ def _breed_gap(breed: str, rows: List[Dict[str, Any]], reviews: List[Dict[str, A
             asset,
             status,
             consent_active(dataset_root, row.get("contributor_id")),
+            license_excluded=is_license_excluded(row),
         )
         if ok:
             eligible += 1

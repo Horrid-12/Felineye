@@ -28,6 +28,10 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from backend.app.services.breed_review import image_status, training_eligibility  # noqa: E402
+from backend.app.services.license_exclusions import (  # noqa: E402
+    EXCLUSION_REASON_LICENSE,
+    is_license_excluded,
+)
 from backend.app.services.breed_training_audit import (  # noqa: E402
     DEFAULT_FREEZE_VERSION,
     freeze_dataset,
@@ -69,6 +73,10 @@ def freeze(source_root: Path, destination_root: Path, version: str,
     eligible = []
     excluded = []
     for row in manifest:
+        if is_license_excluded(row):
+            # Permanent source-licence exclusion, even if a human approved it.
+            excluded.append({"id": row["id"], "reason": EXCLUSION_REASON_LICENSE})
+            continue
         if str(row.get("breed_identification_status") or "").lower() == "ambiguous":
             excluded.append({"id": row["id"], "reason": "ambiguous_breed_identification"})
             continue

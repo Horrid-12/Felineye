@@ -16,6 +16,11 @@ import time
 from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
+from .license_exclusions import (
+    EXCLUSION_REASON_LICENSE,
+    is_license_excluded,
+)
+
 DECISIONS = ("approved", "rejected", "ambiguous")
 # Reviewer handles treated as automated/agent reviewers. A human decision
 # supersedes them; an agent decision can never supersede a human one.
@@ -165,9 +170,16 @@ def training_eligibility(
     asset_type: str,
     review_status: str,
     consent_active: bool = True,
+    license_excluded: bool = False,
 ) -> tuple[bool, str | None]:
     """Training only needs verified photographic assets. Unknown stays
-    unverified; non-photographic types keep metadata with an exclusion reason."""
+    unverified; non-photographic types keep metadata with an exclusion reason.
+
+    ``license_excluded`` is a hard source-licence exclusion (see
+    ``license_exclusions``); it overrides a verified review.
+    """
+    if license_excluded:
+        return False, EXCLUSION_REASON_LICENSE
     if not consent_active:
         return False, "consent_revoked"
     asset_type = (asset_type or "unknown").strip().lower()
@@ -191,6 +203,7 @@ def training_export_rows(rows: List[Dict[str, Any]], reviews: List[Dict[str, Any
             r.get("asset_type", "unknown"),
             st,
             r.get("consent_active", True),
+            license_excluded=is_license_excluded(r),
         )
         if eligible:
             out.append(r)
@@ -343,6 +356,13 @@ def sync_manifest(dataset_root: Path) -> int:
         r["asset_type"] = asset_type
         active_consent = consent_active(dataset_root, r.get("contributor_id"))
         r["consent_active"] = active_consent
+        if is_license_excluded(r):
+            # Permanent source-licence exclusion: overrides any human approval.
+            r["training_eligible"] = False
+            r["exclusion_reason"] = EXCLUSION_REASON_LICENSE
+            if st == "verified":
+                verified += 1
+            continue
         if str(r.get("breed_identification_status") or "").lower() == "ambiguous":
             # An explicitly ambiguous breed ID can never become confirmed
             # training data, even if a reviewer approves the photograph.

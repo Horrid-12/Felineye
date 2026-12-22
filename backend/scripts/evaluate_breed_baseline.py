@@ -29,6 +29,7 @@ if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
 from backend.app.config import settings  # noqa: E402
+from backend.app.services.license_exclusions import filter_license_excluded  # noqa: E402
 from backend.app.services.breed_training_audit import (  # noqa: E402
     DEFAULT_FREEZE_VERSION,
     classification_metrics,
@@ -74,7 +75,7 @@ def abstention_category(scores: List[Any]) -> str:
 
 
 def evaluate(frozen_root: Path) -> Dict[str, Any]:
-    rows = read_jsonl(frozen_root / "manifest.jsonl")
+    rows = filter_license_excluded(read_jsonl(frozen_root / "manifest.jsonl"))
     classifier = BreedClassifier(
         settings.breed_model_path,
         settings.breed_labels_path,

@@ -309,11 +309,13 @@ def candidates(
         if search and search.lower() not in (r.get("title", "") + " " + r.get("author", "")).lower():
             continue
         from ..services.breed_review import training_eligibility
+        from ..services.license_exclusions import is_license_excluded
         active_consent = consent_active(_root(), r.get("contributor_id"))
         eligible, exclusion = training_eligibility(
             r.get("asset_type", "unknown"),
             st,
             active_consent,
+            license_excluded=is_license_excluded(r),
         )
         items.append({
             "id": r["id"], "breed_id": r["breed_id"], "status": st,

@@ -43,6 +43,7 @@ REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from backend.app.services.license_exclusions import filter_license_excluded  # noqa: E402
 from backend.app.services.breed_training_audit import (  # noqa: E402
     DEFAULT_FREEZE_VERSION,
     build_image_groups,
@@ -236,7 +237,7 @@ def run_experiment(
     smoke_test: bool = False,
     group_by_author: bool = False,
 ) -> Dict[str, Any]:
-    rows = read_jsonl(frozen_root / "manifest.jsonl")
+    rows = filter_license_excluded(read_jsonl(frozen_root / "manifest.jsonl"))
     dataset_version = json.loads(
         (frozen_root / "dataset_version.json").read_text(encoding="utf-8")
     )

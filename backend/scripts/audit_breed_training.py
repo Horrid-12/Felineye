@@ -24,6 +24,7 @@ REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
+from backend.app.services.license_exclusions import filter_license_excluded  # noqa: E402
 from backend.app.services.breed_training_audit import (  # noqa: E402
     DEFAULT_FREEZE_VERSION,
     build_audit,
@@ -40,7 +41,7 @@ def run(frozen_root: Path) -> dict:
     manifest_path = frozen_root / "manifest.jsonl"
     if not manifest_path.exists():
         raise FileNotFoundError(f"no frozen manifest at {manifest_path}")
-    rows = read_jsonl(manifest_path)
+    rows = filter_license_excluded(read_jsonl(manifest_path))
     quality_snapshot = frozen_root / "quality_audit_snapshot.json"
     flags: dict[str, list[str]] = {}
     if quality_snapshot.exists():
