@@ -70,6 +70,22 @@ def _write_tracking(staging_root: Path) -> None:
             "license": row.get("license"),
             "description_url": row.get("description_url"),
             "file": row.get("file"),
+            "breed_evidence": {
+                "title": row.get("title"),
+                "description": row.get("source_description") or "",
+                "categories": row.get("categories") or [],
+                "category_hint": row.get("category_hint"),
+                "retrieval": row.get("retrieval"),
+                "diversity_tags": row.get("diversity_tags") or {},
+                "label_confidence": row.get("label_confidence") or "unverified",
+            },
+            "specimen": {
+                "individual_id": individual,
+                "cattery_id": cattery,
+                "asset_type": row.get("asset_type"),
+                "quality_flags": row.get("quality_flags") or [],
+                "review_status": status,
+            },
             "stages": {
                 "collection": {
                     "status": "collected",
@@ -114,14 +130,17 @@ def main(argv: list[str] | None = None) -> int:
     exclusion_rows = _exclusion_rows(staging_root)
     breeds = [b.strip() for b in args.breeds.split(",") if b.strip()]
     print(f"exclusion_rows={len(exclusion_rows)} staging_root={staging_root}")
-    commons_client = CommonsClient(min_interval=1.2, image_interval=0.6) if args.sources in ("commons", "all") else None
+    commons_client = CommonsClient(min_interval=2.0, image_interval=0.6, retries=4) if args.sources in ("commons", "all") else None
     openverse_client = OpenverseClient(min_interval=2.0) if args.sources in ("openverse", "all") else None
     summary: Dict[str, Any] = {}
     for breed in breeds:
         candidates: List[Dict[str, Any]] = []
         openverse_urls = set()
         if commons_client is not None:
-            candidates.extend(list_commons_candidates(commons_client, breed, limit=args.commons_limit, depth=5, max_categories=250))
+            candidates.extend(list_commons_candidates(
+                commons_client, breed, limit=args.commons_limit, depth=5,
+                max_categories=250, search_pages=1,
+            ))
         if openverse_client is not None:
             ov = list_openverse_candidates(openverse_client, breed, limit=args.openverse_limit)
             openverse_urls.update(str(c.get("url") or "") for c in ov)
@@ -142,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
                 normalize_title(str(r.get("title") or "")) for r in exclusion_rows
             }
         ]
-        print(f"== {breed}: listed={len(deduped)} fresh_after_exclusions={len(fresh)}")
+        print(f"== {breed}: listed={len(deduped)} fresh_after_exclusions={len(fresh)}", flush=True)
         if args.dry_run:
             summary[breed] = {
                 "listed": len(deduped), "fresh": len(fresh),

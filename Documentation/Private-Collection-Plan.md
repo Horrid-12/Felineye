@@ -264,4 +264,5 @@ No individual contacts, partnerships, partnerships-in-progress, or consent recor
 - `backend/app/services/breeder_collection.py`, `specimen_identity.py`, `breed_evidence.py`, `collection_gap.py`, `breed_v3.py`.
 - `backend/app/data/license_exclusions.json` — permanent licence exclusions.
 - `Documentation/Source-Validation.md` — 2026-12-24 read-only source validation and staging result.
+- `Documentation/Private-Collection-Run-2026-12-24.md` — targeted collection run results, candidates, rejections and gaps.
 - `backend/scripts/stage_private_candidates.py` — separate candidate staging root plus four-stage `tracking.jsonl` (collection, human verification, specimen identification, training eligibility).

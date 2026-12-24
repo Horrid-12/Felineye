@@ -358,9 +358,21 @@ class CommonsClient:
         raise RuntimeError(f"request failed after {self.retries} attempts: {last}")
 
     def api(self, params: Dict[str, Any]) -> Dict[str, Any]:
-        self._throttle()
-        self.requests += 1
-        return json.loads(self._open(COMMONS_API + "?" + urllib.parse.urlencode(params)).decode("utf-8"))
+        transient = {"cirrussearch-too-busy-error", "maxlag", "ratelimited", "ratelimit"}
+        last_error: Any = None
+        for attempt in range(self.retries):
+            self._throttle()
+            self.requests += 1
+            data = json.loads(self._open(COMMONS_API + "?" + urllib.parse.urlencode(params)).decode("utf-8"))
+            error = data.get("error")
+            if not error:
+                return data
+            last_error = error
+            if str(error.get("code") or "") in transient and attempt + 1 < self.retries:
+                time.sleep(2 * (attempt + 1))
+                continue
+            break
+        raise RuntimeError(f"Commons API error: {last_error}")
 
     def download(self, url: str, destination: Path) -> None:
         self._throttle_download()

@@ -274,7 +274,11 @@ def _commons_candidate(page: Mapping[str, Any], retrieval: str,
         return None
     meta = info.get("extmetadata", {}) or {}
     description = clean(meta.get("ImageDescription", {}).get("value"))
-    categories = [str(c.get("*", "")).removeprefix("Category:") for c in page.get("categories", [])]
+    categories = [
+        str(c.get("title") or c.get("*") or "").removeprefix("Category:")
+        for c in page.get("categories", [])
+    ]
+    categories = [category_name for category_name in categories if category_name]
     blob = " ".join([title, description, " ".join(categories)])
     if retrieval.startswith("search"):
         if not (title_mentions_breed(blob, breed_id, category) and title_has_cat_context(blob)):
@@ -367,7 +371,7 @@ def list_commons_candidates(
         params: Dict[str, Any] = {
             "action": "query", "generator": "search",
             "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": 6,
-            "gsrlimit": min(500, max(100, limit // 2)),
+            "gsrlimit": min(100, max(50, limit // 2)),
             "prop": _COMMONS_PROPS, "cllimit": 500,
             "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 960,
             "format": "json",
@@ -377,7 +381,12 @@ def list_commons_candidates(
             page_params = dict(params)
             if offset is not None:
                 page_params["gsroffset"] = offset
-            data = _commons_pages(client, page_params)
+            try:
+                data = _commons_pages(client, page_params)
+            except RuntimeError as exc:
+                if "cirrussearch-too-busy-error" in str(exc):
+                    break
+                raise
             add_pages(data, "search", [category])
             offset = (data.get("continue") or {}).get("gsroffset")
             if offset is None or len(found) >= limit:

@@ -24,6 +24,12 @@ def test_tracking_keeps_stages_separate(tmp_path):
             "training_eligible": False,
             "individual_id": None,
             "cattery_id": None,
+            "source_description": "Black tabby Norwegian Forest Cat indoors",
+            "categories": ["Black tabby Norwegian Forest Cats"],
+            "category_hint": "Norwegian Forest cats",
+            "retrieval": "search:Norwegian Forest cat",
+            "diversity_tags": {"coat_pattern": ["tabby"], "age": ["kitten"]},
+            "label_confidence": "unverified",
         },
         {
             "id": "manx-2",
@@ -57,6 +63,9 @@ def test_tracking_keeps_stages_separate(tmp_path):
     first = next(item for item in tracked if item["candidate_id"] == "manx-1")
     assert first["stages"]["collection"]["status"] == "collected"
     assert first["stages"]["human_verification"]["status"] == "pending"
+    assert first["breed_evidence"]["categories"] == ["Black tabby Norwegian Forest Cats"]
+    assert first["breed_evidence"]["description"] == "Black tabby Norwegian Forest Cat indoors"
+    assert first["specimen"]["individual_id"] is None
     assert first["stages"]["specimen_identification"]["status"] == "unidentified"
     assert first["stages"]["training_eligibility"]["status"] == "ineligible"
 

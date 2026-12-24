@@ -157,6 +157,21 @@ def test_commons_candidate_allows_kittens_but_rejects_foreign_breeds():
     foreign = json.loads(json.dumps(page))
     foreign["title"] = "File:Maine Coon Tonkinese mix.jpg"
     assert _commons_candidate(foreign, "subcategory", ["Tonkinese"], "tonkinese", "Tonkinese") is None
+    localized = {
+        "title": "File:Noorse-boskat wikipedia 1.JPG",
+        "categories": [{"ns": 14, "title": "Category:Norwegian Forest Cat portraits"}],
+        "imageinfo": [{"mime": "image/jpeg", "width": 480, "height": 640,
+                       "thumburl": "thumb", "descriptionurl": "desc",
+                       "extmetadata": {"Artist": {"value": "Wieke de Rijk"},
+                                       "LicenseShortName": {"value": "CC BY 2.5"},
+                                       "ImageDescription": {"value": "Noorse Boskat, head"}}}],
+    }
+    localized_candidate = _commons_candidate(
+        localized, "search:norwegian forest cat", ["Norwegian Forest Cat"],
+        "norwegian-forest-cat", "Norwegian Forest Cat",
+    )
+    assert localized_candidate is not None
+    assert "Norwegian Forest Cat portraits" in localized_candidate["categories"]
 
 
 def test_openverse_listing_excludes_flickr_provider_and_maps_licence():
