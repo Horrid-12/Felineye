@@ -61,6 +61,7 @@ backend/tests/fixtures/breed-validation/report.json
 # Breed dataset candidates (images gitignored; manifest tracked for provenance)
 backend/datasets/breed-v1/images/
 backend/datasets/breed-v2-test/images/
+backend/datasets/private-candidate-staging/images/
 backend/datasets/wild-felid-staging/images/
 # Frozen audit snapshots carry copies of the same licensed images; the frozen
 # manifest, checksums and reports are tracked, the bytes stay out of git.
