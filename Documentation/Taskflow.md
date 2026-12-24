@@ -243,6 +243,8 @@
 - [X] Add breed support only with evidence appropriate to breed-level claims: a separate dedicated classifier, conservative thresholds, explicit abstention classes, and a "not pedigree verification" disclosure.
 - [X] Independently measure breed accuracy and coverage across all 22 catalogue breeds on a reproducible real-photo sample; the source model's ~77% figure is not a substitute. The sample is small and public-photo biased, so a larger held-out benchmark remains open.
 - [ ] Expand the breed validation sample beyond 4 photos per breed and publish per-breed precision, not only aggregate top-1/top-3.
+- [X] Write the internal private collection strategy and source-discovery report (`Documentation/Private-Collection-Plan.md`): per-breed specimen/evidence gaps, required independent cats, photographic variations, licensing/consent requirements, private-source candidates, intake audit and blockers. No outreach, contact, freeze or model change.
+- [ ] Acquire real consented Manx/NFO/Tonkinese contributions and non-Flickr validation rows; Manx remains below the 5-group test floor (4 valid groups), NFO has 1 identified pool cat, Tonkinese test has 8 author groups, and Openverse anonymous quota is exhausted with no registered key. Blocked until real submissions/consent or key/quota reset.
 
 **Exit criteria:** The documentation accurately describes the implementation, including its limits.
 
