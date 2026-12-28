@@ -306,7 +306,7 @@ npm test --prefix frontend
 npm run build --prefix frontend      # tsc -b && vite build
 ```
 
-**Verified on 2026-12-21:** 220 backend tests passed (1 expected xfail, including 18 real-weight tests), 65 frontend tests passed, and the production build succeeded.
+**Verified on 2026-12-28:** 232 backend tests passed (1 expected xfail, including 18 real-weight tests), 65 frontend tests passed, and the production build succeeded.
 
 ---
 
@@ -327,6 +327,9 @@ npm run build --prefix frontend      # tsc -b && vite build
 - [Breeder Collection Workflow](Documentation/Breeder-Collection-Workflow.md) — consent-gated Manx/Tonkinese-first intake, animal/breeder IDs, provenance, Dataset Studio review and collection progress.
 - [Specimen Identity](Documentation/Specimen-Identity.md) — evidence-backed individual IDs for breed-v1, coverage (60/272 eligible images identified across 19 individuals), deliberate unknowns, and group-safe split guarantees.
 - [Dataset Readiness Audit](Documentation/Dataset-Readiness-Audit.md) — breed-evidence tiers, provenance/sync checks, split readiness and the current unfrozen 272-record freeze proposal (`breed-v1-proposed`).
+- [Dataset License Audit](Documentation/Dataset-License-Audit.md) — cross-dataset licence sweep across breed, wild-staging and frozen roots.
+- [Private Collection Plan](Documentation/Private-Collection-Plan.md) — current roadmap reference for consented breed collection, specimen gaps and source options.
+- [Source Validation](Documentation/Source-Validation.md) — read-only probe of candidate private sources and their licence/consent limits.
 - `Documentation/Decisions.md` and `AGENTS.md` — decision log and repo-specific guidance for coding agents. These files are gitignored and local-only; they are not published to GitHub.
 
 ---
