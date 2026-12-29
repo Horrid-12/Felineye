@@ -94,3 +94,4 @@ CODEBASE_GUIDE.md
 Documentation/Breed-Model-Benchmark.md
 backend/datasets/breed-v1/quality_audit.json
 backend/datasets/breed-v1/metadata_repair.json
+backend/datasets/private-candidate-staging/review_gallery.html
