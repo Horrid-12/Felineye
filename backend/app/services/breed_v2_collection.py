@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import time
 import urllib.error
@@ -26,6 +27,7 @@ from collections import Counter, deque
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set
 
+from ..config import settings
 from .breed_dataset import (
     ALLOWED_MIMES, CATEGORY_BY_BREED, COMMONS_API, NON_PHOTO_CATEGORY_PATTERN,
     USER_AGENT, clean, colour_profile, dhash64, guess_asset_type, hamming,
@@ -398,10 +400,27 @@ class OpenverseClient:
     """Throttled Openverse image search/download client."""
 
     API = "https://api.openverse.org/v1/images/"
+    TOKEN_URL = "https://api.openverse.org/v1/auth_tokens/token/"
 
-    def __init__(self, min_interval: float = 1.0, retries: int = 4):
+    def __init__(
+        self,
+        min_interval: float = 1.0,
+        retries: int = 4,
+        client_id: Optional[str] = None,
+        client_secret: Optional[str] = None,
+    ):
         self.min_interval = min_interval
         self.retries = retries
+        self.client_id = (
+            client_id if client_id is not None
+            else os.getenv("OPENVERSE_CLIENT_ID") or settings.openverse_client_id
+        )
+        self.client_secret = (
+            client_secret if client_secret is not None
+            else os.getenv("OPENVERSE_CLIENT_SECRET") or settings.openverse_client_secret
+        )
+        self._access_token = ""
+        self._token_expires_at = 0.0
         self._last_call = 0.0
         self.requests = 0
         self.downloads = 0
@@ -412,8 +431,19 @@ class OpenverseClient:
             time.sleep(self.min_interval - elapsed)
         self._last_call = time.monotonic()
 
-    def _open(self, url: str, *, timeout: int = 60) -> bytes:
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    def _open(
+        self,
+        url: str,
+        *,
+        timeout: int = 60,
+        headers: Optional[Mapping[str, str]] = None,
+        data: Optional[bytes] = None,
+        method: Optional[str] = None,
+    ) -> bytes:
+        req = urllib.request.Request(
+            url, data=data, headers={"User-Agent": USER_AGENT, **(headers or {})}, method=method
+        )
+        authed = bool(headers and headers.get("Authorization"))
         last: Optional[Exception] = None
         for attempt in range(self.retries):
             try:
@@ -423,21 +453,70 @@ class OpenverseClient:
             except urllib.error.HTTPError as exc:
                 last = exc
                 if exc.code == 401:
+                    if authed:
+                        raise
                     # Openverse returns 401 for anonymous burst throttling.
                     time.sleep(10 * (attempt + 1))
                     continue
                 if exc.code not in (429, 500, 502, 503, 504):
                     raise
-                time.sleep(int(exc.headers.get("Retry-After", 10)) + 2 * (attempt + 1))
+                retry_after = int(exc.headers.get("Retry-After", 10))
+                if retry_after > 120:
+                    raise RuntimeError(f"Openverse rate limited for {retry_after}s") from exc
+                time.sleep(retry_after + 2 * (attempt + 1))
             except urllib.error.URLError as exc:
                 last = exc
                 time.sleep(3 * (attempt + 1))
         raise RuntimeError(f"request failed after {self.retries} attempts: {last}")
 
+    def _fetch_token(self) -> str:
+        payload = urllib.parse.urlencode({
+            "grant_type": "client_credentials",
+            "client_id": self.client_id,
+            "client_secret": self.client_secret,
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            self.TOKEN_URL,
+            data=payload,
+            method="POST",
+            headers={
+                "User-Agent": USER_AGENT,
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:  # noqa: S310
+            data = json.loads(resp.read().decode("utf-8"))
+        token = str(data.get("access_token") or "")
+        if not token:
+            raise RuntimeError("Openverse token response missing access_token")
+        expires_in = int(data.get("expires_in") or 0)
+        self._token_expires_at = (
+            time.monotonic() + max(expires_in - 60, 1) if expires_in else 0.0
+        )
+        self._access_token = token
+        return token
+
+    def _auth_headers(self) -> Dict[str, str]:
+        if not (self.client_id and self.client_secret):
+            return {}
+        if not self._access_token or (
+            self._token_expires_at and time.monotonic() >= self._token_expires_at
+        ):
+            self._fetch_token()
+        return {"Authorization": f"Bearer {self._access_token}"}
+
     def api(self, params: Mapping[str, Any]) -> Dict[str, Any]:
         self.requests += 1
         url = self.API + "?" + urllib.parse.urlencode(params)
-        return json.loads(self._open(url).decode("utf-8"))
+        for attempt in range(2):
+            headers = self._auth_headers()
+            try:
+                return json.loads(self._open(url, headers=headers).decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                if exc.code != 401 or not headers or attempt:
+                    raise
+                self._access_token = ""
+                self._token_expires_at = 0.0
 
     def download(self, url: str, destination: Path) -> None:
         self.downloads += 1

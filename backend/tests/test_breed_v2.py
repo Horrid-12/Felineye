@@ -3,6 +3,8 @@ import hashlib
 import io
 import json
 import random
+import time
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -10,6 +12,7 @@ from PIL import Image, ImageDraw
 
 from backend.app.services.breed_dataset import append_manifest, dhash64, hamming, load_manifest
 from backend.app.services.breed_v2_collection import (
+    OpenverseClient,
     _commons_candidate,
     author_matches_any,
     author_key,
@@ -205,6 +208,30 @@ def test_openverse_listing_excludes_flickr_provider_and_maps_licence():
     assert rows[0]["source"] == "openverse"
     assert rows[0]["provider"] == "wordpress"
     assert set(rows[0]["diversity_tags"]["lighting_setting"]) == {"daylight", "indoor"}
+
+
+def test_openverse_client_authenticates_and_refreshes_on_401(monkeypatch):
+    client = OpenverseClient(min_interval=0, client_id="id", client_secret="secret")
+    tokens = iter(["token-1", "token-2"])
+
+    def fake_fetch():
+        client._access_token = next(tokens)
+        client._token_expires_at = time.monotonic() + 3600
+        return client._access_token
+
+    monkeypatch.setattr(client, "_fetch_token", fake_fetch)
+    seen_auth = []
+
+    def fake_open(url, *, headers=None, **kwargs):
+        seen_auth.append((headers or {}).get("Authorization"))
+        if len(seen_auth) == 1:
+            raise urllib.error.HTTPError(url, 401, "Unauthorized", {}, None)
+        return b'{"results": []}'
+
+    monkeypatch.setattr(client, "_open", fake_open)
+    assert client.api({"q": "Manx cat"}) == {"results": []}
+    assert seen_auth == ["Bearer token-1", "Bearer token-2"]
+
 
 def _partition_row(i, breed, author):
     digest = hashlib.sha256(f"{breed}-{author}-{i}".encode()).hexdigest()

@@ -158,6 +158,8 @@ class Settings(BaseModel):
     # Smithsonian Open Access is supplementary; a registered key is recommended
     # for volume, while the public DEMO_KEY fallback keeps light runs keyless.
     smithsonian_api_key: str = os.getenv("SMITHSONIAN_API_KEY", "DEMO_KEY")
+    openverse_client_id: str = os.getenv("OPENVERSE_CLIENT_ID", "")
+    openverse_client_secret: str = os.getenv("OPENVERSE_CLIENT_SECRET", "")
     request_timeout_seconds: float = 8.0
 
 
